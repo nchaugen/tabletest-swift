@@ -225,3 +225,19 @@ enum Note: Hashable, CaseIterable, Sendable {
 extension Tag {
     @Tag static var calendar: Self
 }
+
+/// An app type with the name that a one-word title has.
+struct Shelf: Equatable {
+    let year: Int
+}
+
+/// A one-word title names no type in the suite, so the body can still use an app type of that name.
+struct OneWordTitleExamples {
+    @TableTest("Shelf", table: """
+        Year
+        2004
+        """)
+    func keepsTheAppType(year: Int) {
+        #expect(Shelf(year: year) == Shelf(year: year))
+    }
+}

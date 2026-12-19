@@ -358,6 +358,55 @@ struct ExpansionTests {
         )
     }
 
+    @Test("Names the type after the function when the title is one word")
+    func keepsAOneWordTitleOutOfTheTypeName() {
+        assertTableTestExpansion(
+            """
+            struct YearTests {
+                @TableTest("Year", table: \"\"\"
+                    Year | Leap?
+                    2004 | true
+                    \"\"\")
+                func knowsALeapYear(year: Int, leap: Bool) {}
+            }
+            """,
+            expandedSource: #"""
+            struct YearTests {
+                func knowsALeapYear(year: Int, leap: Bool) {}
+
+                struct knowsALeapYear {
+                    #if TABLETEST_REPORTING
+                    @Test("TableTest manifest")
+                    func tableTestManifest() throws {
+                        try TableTestReporting.recordManifest(
+                            table: "Year | Leap?\n2004 | true",
+                            parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
+                            source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 31, indentation: 8, isMultiline: true),
+                            methodName: "knowsALeapYear",
+                            title: "Year"
+                        )
+                    }
+                    #endif
+
+                    @Test("Year", arguments: try TableTestRows.make(
+                    table: "Year | Leap?\n2004 | true",
+                    parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
+                    source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 31, indentation: 8, isMultiline: true)
+                    ))
+                    func scenarios(_ row: TableTestRow) async throws {
+                        let suite = try await TableTestRows.suite(YearTests())
+                        do throws(TableCellError) {
+                            try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                        } catch {
+                            Issue.record(error, sourceLocation: error.sourceLocation)
+                        }
+                    }
+                }
+            }
+            """#
+        )
+    }
+
     @Test("Takes the title from a raw identifier")
     func takesTheTitleFromARawIdentifier() {
         assertTableTestExpansion(

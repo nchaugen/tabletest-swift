@@ -10,7 +10,8 @@ import TableTestSyntax
 ///
 /// The expansion is a nested type that holds the `@Test` function `scenarios`, so the Xcode
 /// test tree reads `Suite > title > scenarios(_:) > case`. The type takes the test's title as a
-/// raw identifier, or else the function's name. A `@Test`
+/// raw identifier, or else the function's name. A one-word title is a plain identifier, which
+/// would hide an app type of that name in the suite, so it also gives the function's name. A `@Test`
 /// written directly beside the function does not compile, because a nested macro expansion does
 /// not see the enclosing type. The `@Test` function cannot share the type's name: Swift Testing
 /// creates the suite instance by the type's name, which inside the type would name the function.
@@ -142,8 +143,6 @@ public struct TableTestMacro: PeerMacro {
         }
     }
 
-    /// The test's title as a raw identifier, so Xcode shows the title. Else the function's own
-    /// name; for a static function, which cannot share its name with a type, `__tabletest_<name>`.
     /// The `description:` argument of the manifest call: the doc comment above the function, or
     /// nothing when it has none.
     private static func descriptionArgument(of declaration: some DeclSyntaxProtocol) -> String {
@@ -160,12 +159,16 @@ public struct TableTestMacro: PeerMacro {
         return ",\n            suiteDescription: \(StringLiteralExprSyntax(content: text))"
     }
 
+    /// The test's title as a raw identifier, so Xcode shows the title. Else the function's own
+    /// name: for a table with no title, and for a title that is one word or that a raw identifier
+    /// cannot hold. For a static function, which cannot share its name with a type,
+    /// `__tabletest_<name>`.
     private static func typeName(for function: FunctionDeclSyntax, title: StringLiteralExprSyntax?) -> String {
         let name = function.name.text
         if function.isStatic {
             return name.hasPrefix("`") ? "`__tabletest_\(name.withoutBackticks)`" : "__tabletest_\(name)"
         }
-        if let title = title?.representedLiteralValue, title.canBeRawIdentifier {
+        if let title = title?.representedLiteralValue, title.canBeRawIdentifier, !title.isPlainIdentifier {
             return "`\(title)`"
         }
         return name
@@ -237,6 +240,12 @@ extension String {
         }.joined(separator: " ")
         guard let initial = title.first else { return self }
         return initial.uppercased() + title.dropFirst()
+    }
+
+    /// Whether the text is a name with no backticks: letters, digits and underscores only. A type
+    /// with such a name hides an app type of the same name in the suite.
+    var isPlainIdentifier: Bool {
+        unicodeScalars.allSatisfy { $0.properties.isXIDContinue || $0 == "_" }
     }
 
     /// Whether the text can stand between backticks as a name: it holds a letter or a digit, and

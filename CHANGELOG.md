@@ -3,7 +3,11 @@
 ## [Unreleased]
 
 ### Changed
+- **Breaking:** a table with a title of one word, such as `@TableTest("Year", table: …)`, has the name of its function in its test ID, not the title: `YearTests/knowsALeapYear/scenarios(_:)`. Before, the macro declared a type `Year` in the suite, and that type hid an app type of the same name. The title is still the display name and the title in a report.
 - A table with no title takes a title from its function name: `knowsALeapYear` gives `Knows a leap year` in Swift Testing and in an exported report. An acronym keeps its capitals, and a raw identifier with spaces keeps its spelling. The test ID does not change.
+
+### Documentation
+- The README says that a display name is part of the test ID, and that two tables in one type cannot have the same display name or the same function base name.
 
 ## [0.3.0] - 2026-11-25
 

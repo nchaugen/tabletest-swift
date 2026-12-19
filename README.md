@@ -26,7 +26,7 @@ struct LeapYearTests {
 - **Specified**: the table format has its own specification,
   [tabletest-spec](https://github.com/nchaugen/tabletest-spec), with conformance fixtures.
 
-**Status:** unpublished, in development.
+**Status:** before 1.0. A minor release can change the API, and the changelog names each change.
 
 **Latest updates:** see the [changelog](CHANGELOG.md).
 
@@ -134,9 +134,15 @@ The function can be `static`, `async` and `throws`, and the type's `init` can be
 `throws`. To call main-actor code, put `@MainActor` on the type. A function name can be a raw
 identifier, for example ``func `knows a leap year`(year: Int, leap: Bool)``.
 
-In Xcode the test navigator shows each row as its own result. For example, the generated
-type and function appear as `LeapYearTests > knowsALeapYear > scenarios(_:) > Divisible by 4`.
-A row with no scenario shows its cells, `2004 | true`.
+In Xcode the test navigator shows each row as its own result, under the display name of the
+table: ``LeapYearTests > `Leap years, by rule` > scenarios(_:) > Divisible by 4``. A row with no
+scenario shows its cells, `2004 | true`. A table with no display name shows the name of its
+function, and so does a table whose display name is one word.
+
+The display name is part of the test ID: ``LeapYearTests/`Leap years, by rule`/scenarios(_:)``.
+A new display name gives the table a new test ID. Xcode then starts a new history for the table,
+and a test plan or an `-only-testing:` filter must take the new ID. A display name of one word
+is not part of the test ID.
 
 Xcode merges the cases of a test that have the same name into one result. So when two cases of
 a table have the same name, each of them adds its row and case number:
@@ -575,6 +581,11 @@ The macro checks the table when the tests compile, and reports an error at the l
 - `Failed to parse ... in row ...` for a cell that is not a valid value, such as `[true`
 - `@TableTest applies only to a function inside a type`
 - `@TableTest needs a table without string interpolation`
+
+Two tables in one type cannot have the same display name, or functions with the same base name,
+such as `parses(number:)` and `parses(text:)`. The compiler reports
+`invalid redeclaration`, and the error points into the macro expansion. Give one of the tables
+another display name.
 
 A cell that does not convert fails only its own row, and the result points at the row:
 ``Row 2, column 'Year': Cannot convert `200x` to Int``.
