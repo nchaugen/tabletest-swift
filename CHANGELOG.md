@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
 ### Changed
 - **Breaking:** `import TableTest` no longer brings in the parser's types `Table`, `Row`, `Cell`, `TableParser`, `ColumnLayout`, `TableFitError` and `TableParseError`. An app type named `Table`, `Row` or `Cell` was ambiguous in a test file. `TableValue` and `TableMapEntry` stay, so a conversion needs no change. A file that uses another parser type adds `import TableTestParser`.
 - **Breaking:** a table with a title of one word, such as `@TableTest("Year", table: …)`, has the name of its function in its test ID, not the title: `YearTests/knowsALeapYear/scenarios(_:)`. Before, the macro declared a type `Year` in the suite, and that type hid an app type of the same name. The title is still the display name and the title in a report.
