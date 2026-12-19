@@ -112,9 +112,13 @@ func leapYearsByRule(year: Int, leap: Bool) {
 
 | Form | Use |
 |---|---|
-| `@TableTest("""…""")` | The test has the name of the function. |
+| `@TableTest("""…""")` | The test uses a title derived from the function name. |
 | `@TableTest("Title", traits…, table: """…""")` | A display name and Swift Testing traits, as `@Test` takes them. |
 | `@TableTest(traits…, table: """…""")` | Traits and no display name. |
+
+Without a display name, the macro turns a function name such as `knowsALeapYear` into
+`Knows a leap year` for Swift Testing and the report. An explicit display name or a raw
+identifier that contains spaces keeps its spelling.
 
 The table follows these rules:
 
@@ -130,8 +134,8 @@ The function can be `static`, `async` and `throws`, and the type's `init` can be
 `throws`. To call main-actor code, put `@MainActor` on the type. A function name can be a raw
 identifier, for example ``func `knows a leap year`(year: Int, leap: Bool)``.
 
-In Xcode the test navigator shows each row as its own result, under the title of the test, or
-else the name of the function: `LeapYearTests > knowsALeapYear > scenarios(_:) > Divisible by 4`.
+In Xcode the test navigator shows each row as its own result. For example, the generated
+type and function appear as `LeapYearTests > knowsALeapYear > scenarios(_:) > Divisible by 4`.
 A row with no scenario shows its cells, `2004 | true`.
 
 Xcode merges the cases of a test that have the same name into one result. So when two cases of

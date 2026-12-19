@@ -66,7 +66,8 @@ public struct TableTestMacro: PeerMacro {
         let parameterList = function.parameters
             .map { "TableParameter((\($0.type.trimmedDescription)).self)" }
             .joined(separator: ", ")
-        let title = arguments.displayName?.trimmedDescription ?? "\"\(name.withoutBackticks)\""
+        let title = arguments.displayName?.trimmedDescription
+            ?? StringLiteralExprSyntax(content: name.withoutBackticks.asTestTitle).trimmedDescription
         let tableArguments = """
                 table: \(StringLiteralExprSyntax(content: table)),
                 parameters: [\(parameterList)],
@@ -209,6 +210,33 @@ extension FunctionDeclSyntax {
 extension String {
     var withoutBackticks: String {
         filter { $0 != "`" }
+    }
+
+    /// Forms a sentence-case title from an identifier and preserves phrases written as raw identifiers.
+    var asTestTitle: String {
+        guard !contains(where: \.isWhitespace) else { return self }
+        let characters = Array(self)
+        var words: [String] = []
+        var word = ""
+        for (index, character) in characters.enumerated() {
+            let startsCapitalisedWord = character.isUppercase && word.last.map { previous in
+                previous.isLowercase || previous.isNumber
+                    || (previous.isUppercase && index + 1 < characters.count && characters[index + 1].isLowercase)
+            } == true
+            if character == "_" || startsCapitalisedWord {
+                if !word.isEmpty { words.append(word) }
+                word = ""
+            }
+            if character != "_" { word.append(character) }
+        }
+        if !word.isEmpty { words.append(word) }
+
+        let title = words.map { word in
+            let isAcronym = word.count > 1 && !word.contains(where: \.isLowercase)
+            return isAcronym ? word : word.lowercased()
+        }.joined(separator: " ")
+        guard let initial = title.first else { return self }
+        return initial.uppercased() + title.dropFirst()
     }
 
     /// Whether the text can stand between backticks as a name: it holds a letter or a digit, and

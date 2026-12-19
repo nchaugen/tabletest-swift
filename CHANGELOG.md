@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- A table with no title takes a title from its function name: `knowsALeapYear` gives `Knows a leap year` in Swift Testing and in an exported report. An acronym keeps its capitals, and a raw identifier with spaces keeps its spelling. The test ID does not change.
+
 ## [0.3.0] - 2026-11-25
 
 ### Added

@@ -7,7 +7,7 @@ import Testing
 /// `TestModule` and a file named `test.swift`.
 @Suite("Expansion")
 struct ExpansionTests {
-    @Test("Names the nested test type after the function")
+    @Test("Derives a readable title from the function name")
     func callsAnInstanceFunction() {
         assertTableTestExpansion(
             """
@@ -32,12 +32,12 @@ struct ExpansionTests {
                             parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                             source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true),
                             methodName: "knowsALeapYear",
-                            title: "knowsALeapYear"
+                            title: "Knows a leap year"
                         )
                     }
                     #endif
 
-                    @Test("knowsALeapYear", arguments: try TableTestRows.make(
+                    @Test("Knows a leap year", arguments: try TableTestRows.make(
                     table: "Year | Leap?\n2004 | true",
                     parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true)
@@ -135,13 +135,13 @@ struct ExpansionTests {
                             parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                             source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 4, column: 16, indentation: 8, isMultiline: true),
                             methodName: "knowsALeapYear",
-                            title: "knowsALeapYear",
+                            title: "Knows a leap year",
                             description: "Divisible by 4, except by 100,\nunless by 400."
                         )
                     }
                     #endif
 
-                    @Test("knowsALeapYear", arguments: try TableTestRows.make(
+                    @Test("Knows a leap year", arguments: try TableTestRows.make(
                     table: "Year | Leap?\n2004 | true",
                     parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 4, column: 16, indentation: 8, isMultiline: true)
@@ -186,13 +186,13 @@ struct ExpansionTests {
                             parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                             source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 3, column: 16, indentation: 8, isMultiline: true),
                             methodName: "knowsALeapYear",
-                            title: "knowsALeapYear",
+                            title: "Knows a leap year",
                             suiteDescription: "Leap years by the Gregorian rules."
                         )
                     }
                     #endif
 
-                    @Test("knowsALeapYear", arguments: try TableTestRows.make(
+                    @Test("Knows a leap year", arguments: try TableTestRows.make(
                     table: "Year | Leap?\n2004 | true",
                     parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 3, column: 16, indentation: 8, isMultiline: true)
@@ -237,12 +237,12 @@ struct ExpansionTests {
                             parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                             source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 3, column: 16, indentation: 8, isMultiline: true),
                             methodName: "knowsALeapYear",
-                            title: "knowsALeapYear"
+                            title: "Knows a leap year"
                         )
                     }
                     #endif
 
-                    @Test("knowsALeapYear", arguments: try TableTestRows.make(
+                    @Test("Knows a leap year", arguments: try TableTestRows.make(
                     table: "Year | Leap?\n2004 | true",
                     parameters: [TableParameter((Int).self), TableParameter((Bool).self)],
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 3, column: 16, indentation: 8, isMultiline: true)
