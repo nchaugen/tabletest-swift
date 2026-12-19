@@ -4,6 +4,7 @@ import TableTestParser
 import Testing
 
 /// Builds the companion attachment that report exporters read in a reporting build.
+@_documentation(visibility: private)
 public enum TableTestReporting {
     /// Records the source table and planned cases without running the test body or its traits.
     public static func recordManifest(

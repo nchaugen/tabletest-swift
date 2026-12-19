@@ -5,6 +5,8 @@
 ### Changed
 - **Breaking:** `import TableTest` no longer brings in the parser's types `Table`, `Row`, `Cell`, `TableParser`, `ColumnLayout`, `TableFitError` and `TableParseError`. An app type named `Table`, `Row` or `Cell` was ambiguous in a test file. `TableValue` and `TableMapEntry` stay, so a conversion needs no change. A file that uses another parser type adds `import TableTestParser`.
 - **Breaking:** a table with a title of one word, such as `@TableTest("Year", table: …)`, has the name of its function in its test ID, not the title: `YearTests/knowsALeapYear/scenarios(_:)`. Before, the macro declared a type `Year` in the suite, and that type hid an app type of the same name. The title is still the display name and the title in a report.
+- The declarations that only the generated code calls are out of the documentation: `TableTestRows`, `TableTestRow.decode`, `TableParameter`, `TableSource`, `TableCellError` and `TableTestReporting`. Any release can change them.
+- The package accepts swift-syntax 604: the range is `602.0.0..<605.0.0`.
 - A table with no title takes a title from its function name: `knowsALeapYear` gives `Knows a leap year` in Swift Testing and in an exported report. An acronym keeps its capitals, and a raw identifier with spaces keeps its spelling. The test ID does not change.
 
 ### Documentation

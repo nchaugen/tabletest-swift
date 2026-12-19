@@ -34,7 +34,7 @@ struct LeapYearTests {
 an Xcode project that uses the package, with an app target and hosted tests.
 
 **Requirements:** Swift 6.2 or later (Xcode 26 or later); macOS 13 or iOS 16 or later. The package depends on
-swift-syntax `602.0.0..<604.0.0`.
+swift-syntax `602.0.0..<605.0.0`.
 
 ## Contents
 
@@ -147,6 +147,11 @@ is not part of the test ID.
 Xcode merges the cases of a test that have the same name into one result. So when two cases of
 a table have the same name, each of them adds its row and case number:
 `Check leap years (Year = 2004) [1.1]` and `Check leap years (Year = 2004) [2.1]`.
+
+The code that the macro generates calls public declarations of the library: `TableTestRows`,
+`TableTestRow.decode`, `TableParameter`, `TableSource`, `TableCellError` and
+`TableTestReporting`. They are for the macro, and any release can change them. Do not call them
+from your code.
 
 ## Value formats
 

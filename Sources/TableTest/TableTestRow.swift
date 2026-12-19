@@ -2,6 +2,7 @@ import TableTestParser
 import Testing
 
 /// Where a table literal is in the source, so that a row can point at its own line.
+@_documentation(visibility: private)
 public struct TableSource: Sendable {
     public let fileID: String
     public let filePath: String
@@ -39,6 +40,7 @@ public struct TableSource: Sendable {
 }
 
 /// One parameter of the function that a table is attached to.
+@_documentation(visibility: private)
 public struct TableParameter: Sendable {
     /// Whether the parameter takes a whole set cell, rather than one test case for each element.
     let takesSet: Bool
@@ -92,6 +94,7 @@ public struct TableTestError: Error, CustomStringConvertible, Sendable {
 }
 
 /// Builds the test cases of a table.
+@_documentation(visibility: private)
 public enum TableTestRows {
     /// The suite instance that runs a row. The expansion writes `try await` before it, which a
     /// suite `init` that neither throws nor suspends would otherwise warn about; a suite `init`
@@ -261,19 +264,23 @@ public struct TableTestRow: Sendable, CustomTestStringConvertible, CustomTestArg
         cells.first?.location
     }
 
+    @_documentation(visibility: private)
     public func decode<T: Decodable>(_ column: Int, as type: T.Type) throws(TableCellError) -> T {
         try converting(column) { try TableValueDecoding.decode($0, as: T.self) }
     }
 
     /// Converts a cell to a raw-value enum, an enum with no raw value, or a collection of them.
+    @_documentation(visibility: private)
     public func decode<T>(_ column: Int, as type: T.Type) throws(TableCellError) -> T {
         try converting(column) { try TableValueDecoding.convert($0, to: T.self) }
     }
 
+    @_documentation(visibility: private)
     public func decode<T: TableValueDecodable>(_ column: Int, as type: T.Type) throws(TableCellError) -> T {
         try converting(column) { try TableValueDecoding.decode($0, as: T.self) }
     }
 
+    @_documentation(visibility: private)
     public func decode<T: Decodable & TableValueDecodable>(_ column: Int, as type: T.Type) throws(TableCellError) -> T {
         try converting(column) { try TableValueDecoding.decode($0, as: T.self) }
     }
@@ -293,6 +300,7 @@ public struct TableTestRow: Sendable, CustomTestStringConvertible, CustomTestArg
 }
 
 /// A cell that does not convert to the type of its parameter.
+@_documentation(visibility: private)
 public struct TableCellError: Error, CustomStringConvertible, Sendable {
     /// The header of the cell's column.
     public let column: String
