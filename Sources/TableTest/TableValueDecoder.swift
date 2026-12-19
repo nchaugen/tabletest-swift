@@ -1,4 +1,5 @@
 import Foundation
+import TableTestParser
 
 /// Converts the parsed value of a cell to a Swift type by the first route that applies: the
 /// type's own ``TableValueDecodable`` conformance, a built-in conversion, the raw value of an

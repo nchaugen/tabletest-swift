@@ -1,5 +1,13 @@
 import Foundation
-@_exported import TableTestParser
+import TableTestParser
+
+/// The parsed value of a table cell. A file that imports `TableTest` gets this name and
+/// ``TableMapEntry``, and no other parser type: a name such as `Table`, `Row` or `Cell` stays
+/// free for an app type.
+public typealias TableValue = TableTestParser.TableValue
+
+/// One entry of a map cell, in the order of the table text.
+public typealias TableMapEntry = TableTestParser.TableMapEntry
 
 /// A type that converts itself from the parsed value of a table cell.
 ///

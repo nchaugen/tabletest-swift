@@ -1,5 +1,6 @@
 import Foundation
 import TableTestManifest
+import TableTestParser
 import Testing
 
 /// Builds the companion attachment that report exporters read in a reporting build.

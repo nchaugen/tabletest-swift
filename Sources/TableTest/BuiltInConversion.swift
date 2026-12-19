@@ -1,4 +1,5 @@
 import Foundation
+import TableTestParser
 
 /// The conversions the library has for types whose `Decodable` reading does not fit a cell, or
 /// that are not `Decodable`.

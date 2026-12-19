@@ -1,4 +1,5 @@
 import Foundation
+import TableTestParser
 
 /// An enum case as Swift spells it in a cell: `nonVintage`, `year(2025)`,
 /// `month(year: 2025, month: 3)`. A value with no label takes the key `_0`, `_1`, and so on, by

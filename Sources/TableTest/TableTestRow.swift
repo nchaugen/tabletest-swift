@@ -1,3 +1,4 @@
+import TableTestParser
 import Testing
 
 /// Where a table literal is in the source, so that a row can point at its own line.

@@ -46,9 +46,10 @@ let package = Package(
         .target(name: "TableTestManifest", dependencies: ["TableTestParser"]),
         .target(name: "TableTestReport", dependencies: ["TableTestManifest"]),
         .target(name: "SpecFixtures", dependencies: ["TableTestParser"], path: "Tests/SpecFixtures"),
+        .target(name: "AppTypeNames", path: "Tests/AppTypeNames"),
         .testTarget(
             name: "TableTestTests",
-            dependencies: ["TableTest", "TableTestManifest", "TableTestParser", "SpecFixtures"],
+            dependencies: ["TableTest", "TableTestManifest", "TableTestParser", "SpecFixtures", "AppTypeNames"],
             resources: [.copy("Fixtures")]
         ),
         .testTarget(

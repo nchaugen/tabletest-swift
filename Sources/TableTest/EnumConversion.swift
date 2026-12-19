@@ -1,3 +1,5 @@
+import TableTestParser
+
 /// Converts a cell to a type that is neither `Decodable` nor ``TableValueDecodable``: a
 /// raw-value enum, an enum with no raw value, a `LosslessStringConvertible` type, and an
 /// optional, list, set or map of them.

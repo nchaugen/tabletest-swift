@@ -1,4 +1,5 @@
 import Foundation
+import TableTestParser
 
 extension TableValue {
     /// Reads a map cell field by field, for a ``TableValueDecodable`` conversion whose cell names

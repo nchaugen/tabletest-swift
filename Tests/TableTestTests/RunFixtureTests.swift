@@ -1,5 +1,6 @@
 import Foundation
 import SpecFixtures
+import TableTestParser
 import Testing
 @testable import TableTest
 
