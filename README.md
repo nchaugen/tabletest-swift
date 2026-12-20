@@ -757,9 +757,16 @@ formats the same way in both. If you know the JVM version, these parts differ:
 
 ## Contributing
 
-`Tests/TableTestParserTests/Fixtures/parse/` holds a copy of the parse fixtures of
-`tabletest-spec`, and `Tests/TableTestTests/Fixtures/run/` a copy of its run fixtures.
-`Fixtures/SPEC_COMMIT` in each names the spec commit of the copy. To update both copies
+The tests run the fixtures of `tabletest-spec` from copies in this repo:
+
+| Fixtures | Copy |
+|---|---|
+| parse | `Tests/TableTestParserTests/Fixtures/parse/` |
+| run | `Tests/TableTestTests/Fixtures/run/` |
+| format | `Tests/TableTestFormatTests/Fixtures/format/` |
+| slug | `Tests/TableTestReportTests/Fixtures/spec/slug/` |
+
+A `SPEC_COMMIT` file beside each copy names the spec commit of the copy. To update the copies
 from a `tabletest-spec` checkout beside this repo:
 
 ```sh

@@ -88,9 +88,9 @@ let package = Package(
         .testTarget(name: "ReadmeExamples", dependencies: ["TableTest"]),
         .testTarget(
             name: "TableTestReportTests",
-            dependencies: ["TableTestReport", "TableTest"],
+            dependencies: ["TableTestReport", "TableTest", "SpecFixtures"],
             exclude: ["Fixtures/record.sh"],
-            resources: [.copy("Fixtures/probe"), .copy("Fixtures/probe-export")]
+            resources: [.copy("Fixtures/probe"), .copy("Fixtures/probe-export"), .copy("Fixtures/spec")]
         ),
         .testTarget(
             name: "TableTestParserTests",

@@ -1,0 +1,19 @@
+[
+  {"name": "Words with spaces", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "Leap Year Rules", "expect": "leap-year-rules"},
+  {"name": "Punctuation between words", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "Leap years, by rule", "expect": "leap-years-by-rule"},
+  {"name": "Punctuation at the end", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "A Custom Test Title!", "expect": "a-custom-test-title"},
+  {"name": "An underscore in a name with spaces", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "Leap_years by rule", "expect": "leap-years-by-rule"},
+  {"name": "Upper-case letters in a name with spaces", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "parse HTML document", "expect": "parse-html-document"},
+  {"name": "Snake case", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "knows_a_leap_year", "expect": "knows-a-leap-year"},
+  {"name": "Snake case with upper-case letters", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "Leap_Year_Rules", "expect": "leap-year-rules"},
+  {"name": "Camel case words in a snake case name", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "TestClass_MethodName", "expect": "testclass-methodname"},
+  {"name": "Camel case", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "knowsALeapYear", "expect": "knows-a-leap-year"},
+  {"name": "Camel case that starts with an upper-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "LeapYearRules", "expect": "leap-year-rules"},
+  {"name": "An acronym at the start", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "XMLParser", "expect": "xml-parser"},
+  {"name": "An acronym before a word", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "parsesXMLInput", "expect": "parses-xml-input"},
+  {"name": "An acronym in the middle", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "parseHTMLDocument", "expect": "parse-html-document"},
+  {"name": "A digit before an upper-case letter", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "year2004Rule", "expect": "year2004-rule"},
+  {"name": "A digit before a lower-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "test123Method", "expect": "test123-method"},
+  {"name": "One lower-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "a", "expect": "a"},
+  {"name": "One upper-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "A", "expect": "a"}
+]

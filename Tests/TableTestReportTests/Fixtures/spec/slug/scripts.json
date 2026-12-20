@@ -1,0 +1,17 @@
+[
+  {"name": "Cyrillic", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "Москва", "expect": "москва"},
+  {"name": "Cyrillic words", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "Високосные годы", "expect": "високосные-годы"},
+  {"name": "Greek with an upper-case letter", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "Ελληνικά", "expect": "ελληνικά"},
+  {"name": "A script with no case", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "日本語のテスト", "expect": "日本語のテスト"},
+  {"name": "Halfwidth katakana", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "ﾃｽﾄ", "expect": "テスト"},
+  {"name": "Combining marks", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "हिन्दी परीक्षण", "expect": "हिन्दी-परीक्षण"},
+  {"name": "Punctuation between words", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "Москва: тест!", "expect": "москва-тест"},
+  {"name": "Punctuation around the name", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "«Москва»", "expect": "москва"},
+  {"name": "Digits after a word", "rule": "slugs", "source": "NativeScriptSlugTest#shouldKeepNameInItsOwnScript", "input": "тест 42", "expect": "тест-42"},
+  {"name": "Snake case", "rule": "slugs", "input": "тест_кейс", "expect": "тест-кейс"},
+  {"name": "ASCII digits are the only ASCII characters", "rule": "slugs", "input": "Москва основана в 1147", "expect": "москва-основана-в-1147"},
+  {"name": "Digits only", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "2024", "expect": "2024"},
+  {"name": "No letter and no digit", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "!!!", "expect": "unnamed-00008001"},
+  {"name": "Another name with no letter and no digit", "rule": "slugs", "input": "???", "expect": "unnamed-0000f45f"},
+  {"name": "A character outside the Basic Multilingual Plane", "rule": "slugs", "input": "🎉", "expect": "unnamed-001b0ecd"}
+]
