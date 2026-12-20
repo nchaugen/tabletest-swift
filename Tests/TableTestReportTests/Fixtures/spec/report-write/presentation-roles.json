@@ -1,0 +1,100 @@
+[
+  {
+    "name": "A lines column",
+    "rule": "presentation-roles",
+    "input": ["Source", "['a | b', '1 | 2']"],
+    "parameters": ["value"],
+    "roles": [["lines"]],
+    "expect": {
+      "headers": [{"value": "Source", "roles": ["lines"]}],
+      "rows": [
+        [{"value": {"list": ["a | b", "1 | 2"]}, "roles": ["lines"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A named-lines column",
+    "rule": "presentation-roles",
+    "input": ["Files", "[a.txt: [one, two], b.txt: []]"],
+    "parameters": ["value"],
+    "roles": [["named-lines"]],
+    "expect": {
+      "headers": [{"value": "Files", "roles": ["named-lines"]}],
+      "rows": [
+        [{"value": {"map": [["a.txt", {"list": ["one", "two"]}], ["b.txt", {"list": []}]]}, "roles": ["named-lines"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A tree column",
+    "rule": "presentation-roles",
+    "input": ["Pages", "[pkg: [[order-test: [items]]]]"],
+    "parameters": ["value"],
+    "roles": [["tree"]],
+    "expect": {
+      "headers": [{"value": "Pages", "roles": ["tree"]}],
+      "rows": [
+        [{"value": {"map": [["pkg", {"list": [{"map": [["order-test", {"list": ["items"]}]]}]}]]}, "roles": ["tree"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "Numbered together with lines",
+    "rule": "presentation-roles",
+    "input": ["Source", "[one, two]"],
+    "parameters": ["value"],
+    "roles": [["lines", "numbered"]],
+    "expect": {
+      "headers": [{"value": "Source", "roles": ["lines", "numbered"]}],
+      "rows": [
+        [{"value": {"list": ["one", "two"]}, "roles": ["lines", "numbered"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A presentation role beside a column role",
+    "rule": "presentation-roles",
+    "input": ["Scenario | Source | Page?", "Two lines | [one, two] | [1, 2]"],
+    "parameters": ["value", "value"],
+    "roles": [["lines"], ["lines"]],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Source", "roles": ["lines"]}, {"value": "Page?", "roles": ["expectation", "lines"]}],
+      "rows": [
+        [{"value": "Two lines", "roles": ["scenario"]}, {"value": {"list": ["one", "two"]}, "roles": ["lines"]}, {"value": {"list": ["1", "2"]}, "roles": ["expectation", "lines"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A blank cell keeps the role of its column",
+    "rule": "presentation-roles",
+    "input": ["Source | Count", " | 0"],
+    "parameters": ["value", "value"],
+    "roles": [["lines"], []],
+    "expect": {
+      "headers": [{"value": "Source", "roles": ["lines"]}, {"value": "Count", "roles": []}],
+      "rows": [
+        [{"value": null, "roles": ["lines"]}, {"value": "0", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A role that the chapter does not define",
+    "rule": "presentation-roles",
+    "input": ["Price", "12.50"],
+    "parameters": ["value"],
+    "roles": [["money"]],
+    "expect": {
+      "headers": [{"value": "Price", "roles": ["money"]}],
+      "rows": [
+        [{"value": "12.50", "roles": ["money"]}]
+      ],
+      "rowResults": []
+    }
+  }
+]

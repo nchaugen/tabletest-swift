@@ -1,0 +1,106 @@
+[
+  {
+    "name": "A string that looks like a number stays a string",
+    "rule": "report-cell-values",
+    "input": ["a | b | c", "1 | true | null"],
+    "parameters": ["value", "value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}, {"value": "c", "roles": []}],
+      "rows": [
+        [{"value": "1", "roles": []}, {"value": "true", "roles": []}, {"value": "null", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A quoted string has no quotes",
+    "rule": "report-cell-values",
+    "input": ["a | b", "'a | b' | \"it's\""],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}],
+      "rows": [
+        [{"value": "a | b", "roles": []}, {"value": "it's", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A quoted header has no quotes",
+    "rule": "report-cell-values",
+    "input": ["'a | b'", "1"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "a | b", "roles": []}],
+      "rows": [
+        [{"value": "1", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A blank cell is null and an empty string is a string",
+    "rule": "report-cell-values",
+    "input": ["a | b | c", " | '' | \"\""],
+    "parameters": ["value", "value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}, {"value": "c", "roles": []}],
+      "rows": [
+        [{"value": null, "roles": []}, {"value": "", "roles": []}, {"value": "", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A list",
+    "rule": "report-cell-values",
+    "input": ["a | b", "[1, 2, 2] | []"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}],
+      "rows": [
+        [{"value": {"list": ["1", "2", "2"]}, "roles": []}, {"value": {"list": []}, "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A set in the column of a parameter that takes a set",
+    "rule": "report-cell-values",
+    "input": ["a | b", "{b, a, b} | {}"],
+    "parameters": ["set", "set"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}],
+      "rows": [
+        [{"value": {"set": ["b", "a"]}, "roles": []}, {"value": {"set": []}, "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A map keeps the order written",
+    "rule": "report-cell-values",
+    "input": ["a | b", "[b: 1, a: 2] | [:]"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}],
+      "rows": [
+        [{"value": {"map": [["b", "1"], ["a", "2"]]}, "roles": []}, {"value": {"map": []}, "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "Nested values",
+    "rule": "report-cell-values",
+    "input": ["a", "[x: [1, {2, 3}], y: [z: '']]"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}],
+      "rows": [
+        [{"value": {"map": [["x", {"list": ["1", {"set": ["2", "3"]}]}], ["y", {"map": [["z", ""]]}]]}, "roles": []}]
+      ],
+      "rowResults": []
+    }
+  }
+]

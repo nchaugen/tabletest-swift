@@ -2,6 +2,9 @@ import Foundation
 import TableTestManifest
 
 enum ReportFiles {
+    /// The version of the report format that the files have (SPEC 5.10).
+    static let formatVersion = 1
+
     static func write(_ tables: [[TableAttempt]], devices: [Device], to output: URL) throws {
         let yaml = output.appendingPathComponent("yaml", isDirectory: true)
         try FileManager.default.createDirectory(at: yaml, withIntermediateDirectories: false)
@@ -35,6 +38,7 @@ enum ReportFiles {
                 }
             }
             var suiteFields: [(String, YAMLValue)] = [
+                ("formatVersion", .number(formatVersion)),
                 ("className", .text(className)), ("slug", .text(suiteSlug)), ("title", .text(suiteTitle))
             ]
             if let description = description(of: suites[suite, default: []]) {
@@ -85,44 +89,55 @@ enum ReportFiles {
 
     private static func table(_ attempt: TableAttempt, title: String, slug: String) throws -> [(String, YAMLValue)] {
         let manifest = attempt.manifest
-        let outcomes = attempt.outcomes
-        let byRow = Dictionary(grouping: outcomes, by: \.rowIndex)
-        let notes = manifest.rows.compactMap(\.expansionError) + outcomes.filter { !$0.completed }.map { outcome in
+        var fields: [(String, YAMLValue)] = [
+            ("formatVersion", .number(formatVersion)),
+            ("methodName", .text(manifest.methodName)), ("slug", .text(slug)), ("title", .text(title))
+        ]
+        let notes = manifest.rows.compactMap(\.expansionError) + attempt.outcomes.filter { $0.result == nil }.map { outcome in
             let prefix = "\(outcome.status.rawValue): \(outcome.displayName)."
             return outcome.message.map { "\(prefix) \($0)" } ?? prefix
         }
+        let description = [manifest.description, notes.isEmpty ? nil : notes.joined(separator: "\n")]
+            .compactMap { $0 }.joined(separator: "\n\n")
+        if !description.isEmpty { fields.append(("description", .text(description))) }
+        return fields + tableContent(of: manifest, outcomes: attempt.outcomes)
+    }
+
+    /// The keys of a table document that come from the table and the results of its cases
+    /// (SPEC 5.3 to 5.9): the headers, the rows with their result roles, and the row results.
+    static func tableContent(of manifest: ReportManifest, outcomes: [CaseOutcome]) -> [(String, YAMLValue)] {
+        let byRow = Dictionary(grouping: outcomes, by: \.rowIndex)
         let rows = manifest.rows.map { row in
-            let cases = byRow[row.index, default: []]
-            let roles: [String]
-            if cases.contains(where: \.failed) {
-                roles = ["failed"]
-            } else if !cases.isEmpty && cases.allSatisfy(\.completed) {
-                roles = ["passed"]
-            } else {
-                roles = []
-            }
+            let roles = resultRole(of: byRow[row.index, default: []]).map { [$0.rawValue] } ?? []
             return YAMLValue.sequence(row.cells.map { cell($0, extraRoles: roles) })
         }
-        let completed = outcomes.filter(\.completed).map { outcome in
+        let results = outcomes.compactMap { outcome -> YAMLValue? in
+            guard let result = outcome.result else { return nil }
             var fields: [(String, YAMLValue)] = [
                 ("rowIndex", .number(outcome.invocationIndex)),
-                ("passed", .boolean(!outcome.failed)),
+                ("passed", .boolean(result == .passed)),
+                ("status", .text(result.rawValue)),
                 ("displayName", .text(outcome.displayName))
             ]
             if let message = outcome.message { fields.append(("errorMessage", .text(message))) }
             return YAMLValue.mapping(fields)
         }
-        var fields: [(String, YAMLValue)] = [
-            ("methodName", .text(manifest.methodName)), ("slug", .text(slug)), ("title", .text(title))
+        return [
+            ("headers", .sequence(manifest.headers.map { cell($0) })),
+            ("rows", .sequence(rows)),
+            ("rowResults", .sequence(results))
         ]
-        let description = [manifest.description, notes.isEmpty ? nil : notes.joined(separator: "\n")]
-            .compactMap { $0 }.joined(separator: "\n\n")
-        if !description.isEmpty { fields.append(("description", .text(description))) }
-        fields.append(("headers", .sequence(manifest.headers.map { cell($0) })))
-        fields.append(("rows", .sequence(rows)))
-        fields.append(("rowResults", .sequence(completed)))
-        return fields
     }
+
+    /// The result role of a row, from the outcomes of its cases: failed before skipped before
+    /// passed (SPEC 5.9). A row with a case that has no result is not passed.
+    private static func resultRole(of cases: [CaseOutcome]) -> CaseResult? {
+        let results = cases.map(\.result)
+        if results.contains(.failed) { return .failed }
+        if results.contains(.skipped) { return .skipped }
+        return !results.isEmpty && results.allSatisfy { $0 == .passed } ? .passed : nil
+    }
+
 
     private static func cell(_ cell: ReportCell, extraRoles: [String] = []) -> YAMLValue {
         .mapping([

@@ -1,0 +1,133 @@
+[
+  {
+    "name": "One more column than parameters gives a scenario column",
+    "rule": "column-roles",
+    "input": ["Scenario | Year", "Divisible by 4 | 2004"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Divisible by 4", "roles": ["scenario"]}, {"value": "2004", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "The scenario column has the role whatever its header is",
+    "rule": "column-roles",
+    "input": ["Case | Year", "Divisible by 4 | 2004"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Case", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Divisible by 4", "roles": ["scenario"]}, {"value": "2004", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "As many columns as parameters gives no scenario column",
+    "rule": "column-roles",
+    "input": ["Scenario | Year", "Divisible by 4 | 2004"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": []}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Divisible by 4", "roles": []}, {"value": "2004", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A header that ends with a question mark is an expectation column",
+    "rule": "column-roles",
+    "input": ["Year | Leap?", "2004 | true", "2001 | false"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "2004", "roles": []}, {"value": "true", "roles": ["expectation"]}],
+        [{"value": "2001", "roles": []}, {"value": "false", "roles": ["expectation"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A question mark inside a header is not the mark",
+    "rule": "column-roles",
+    "input": ["Leap? or not", "true"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Leap? or not", "roles": []}],
+      "rows": [
+        [{"value": "true", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A blank cell has the role of its column",
+    "rule": "column-roles",
+    "input": ["Scenario | Result?", " | "],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Result?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": null, "roles": ["scenario"]}, {"value": null, "roles": ["expectation"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A value set has the value-set role",
+    "rule": "column-roles",
+    "input": ["Scenario | Year | Leap?", "Divisible by 4 | {2004, 2008} | true"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "Divisible by 4", "roles": ["scenario"]}, {"value": {"set": ["2004", "2008"]}, "roles": ["value-set"]}, {"value": "true", "roles": ["expectation"]}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A set that the parameter takes whole is not a value set",
+    "rule": "column-roles",
+    "input": ["Years", "{2004, 2008}"],
+    "parameters": ["set"],
+    "expect": {
+      "headers": [{"value": "Years", "roles": []}],
+      "rows": [
+        [{"value": {"set": ["2004", "2008"]}, "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A set inside a list is not a value set",
+    "rule": "column-roles",
+    "input": ["Years", "[{2004, 2008}]"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Years", "roles": []}],
+      "rows": [
+        [{"value": {"list": [{"set": ["2004", "2008"]}]}, "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A set in the scenario column is not a value set",
+    "rule": "column-roles",
+    "input": ["Scenario | Year", "{a, b} | 2004"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": {"set": ["a", "b"]}, "roles": ["scenario"]}, {"value": "2004", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  }
+]

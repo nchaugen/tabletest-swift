@@ -1,7 +1,8 @@
+formatVersion: 1
 methodName: "disabledTable"
 slug: "disabled-table"
 title: "Disabled table"
-description: "A disabled table still has a page.\n\nSkipped: 1. Test skipped: Disabled on purpose"
+description: "A disabled table still has a page."
 headers: [{"value": "Value", "roles": []}]
-rows: [[{"value": "1", "roles": []}]]
-rowResults: []
+rows: [[{"value": "1", "roles": ["skipped"]}]]
+rowResults: [{"rowIndex": 1, "passed": false, "status": "skipped", "displayName": "1", "errorMessage": "Test skipped: Disabled on purpose"}]

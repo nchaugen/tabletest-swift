@@ -1,0 +1,68 @@
+[
+  {
+    "name": "A cell has a value and roles",
+    "rule": "report-cells",
+    "input": ["a | b", "1 | 2"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}],
+      "rows": [
+        [{"value": "1", "roles": []}, {"value": "2", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "Every data row is in the document, in table order",
+    "rule": "table-document",
+    "input": ["a", "3", "1", "2"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}],
+      "rows": [
+        [{"value": "3", "roles": []}],
+        [{"value": "1", "roles": []}],
+        [{"value": "2", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "Comment lines and blank lines are not rows",
+    "rule": "table-document",
+    "input": ["// the header", "a", "", "1", "// a note", "2"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}],
+      "rows": [
+        [{"value": "1", "roles": []}],
+        [{"value": "2", "roles": []}]
+      ],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A table with no data rows",
+    "rule": "table-document",
+    "input": ["a | b"],
+    "parameters": ["value", "value"],
+    "expect": {
+      "headers": [{"value": "a", "roles": []}, {"value": "b", "roles": []}],
+      "rows": [],
+      "rowResults": []
+    }
+  },
+  {
+    "name": "A row with a value set is one row",
+    "rule": "table-document",
+    "input": ["Year", "{2004, 2008}"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": {"set": ["2004", "2008"]}, "roles": ["value-set"]}]
+      ],
+      "rowResults": []
+    }
+  }
+]

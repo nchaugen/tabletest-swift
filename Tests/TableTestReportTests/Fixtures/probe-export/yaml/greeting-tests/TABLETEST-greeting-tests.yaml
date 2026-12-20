@@ -1,3 +1,4 @@
+formatVersion: 1
 className: "ExamplesTests.GreetingTests"
 slug: "greeting-tests"
 title: "GreetingTests"

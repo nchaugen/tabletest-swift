@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+- **Breaking:** an exported report states a skipped case as a result. The result has the status `skipped` and the reason for the skip, and the row of the case has the `skipped` role. Before, the skip was a note in the description of the table, and the row had no result. Render the export with TableTest Reporter 1.8.0 or later: an earlier reporter shows a skipped case as a failed case.
+- Each result in an exported report has a `status` of `passed`, `failed` or `skipped`. An expected failure has the status `passed`.
+- Each YAML file of an exported report starts with `formatVersion: 1`, the version of the report format in `tabletest-spec`.
+
 ## [0.4.0] - 2026-12-19
 
 ### Changed

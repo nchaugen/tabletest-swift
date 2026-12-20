@@ -707,6 +707,12 @@ the reporter's YAML and a `joined-results.json` file with the case names,
 outcomes, destinations, configurations, and attempts. The reporter renders
 separate table pages when outcomes span several runs.
 
+The YAML has the report format that
+[tabletest-spec](https://github.com/nchaugen/tabletest-spec) defines, at format version 1. A
+skipped case is a result with the status `skipped` and the reason for the skip, and its row has
+the `skipped` role. Render the export with TableTest Reporter 1.8.0 or later: an earlier reporter
+shows a skipped case as a failed case.
+
 The report groups the suites by the folders of their files below the test
 target. A file in `AppTests/Cellar/` puts its suite in a `Cellar` section,
 under the name the folder has. The exporter finds the test target's folder by its name, which is
@@ -765,6 +771,7 @@ The tests run the fixtures of `tabletest-spec` from copies in this repo:
 | run | `Tests/TableTestTests/Fixtures/run/` |
 | format | `Tests/TableTestFormatTests/Fixtures/format/` |
 | slug | `Tests/TableTestReportTests/Fixtures/spec/slug/` |
+| report-write | `Tests/TableTestReportTests/Fixtures/spec/report-write/` |
 
 A `SPEC_COMMIT` file beside each copy names the spec commit of the copy. To update the copies
 from a `tabletest-spec` checkout beside this repo:

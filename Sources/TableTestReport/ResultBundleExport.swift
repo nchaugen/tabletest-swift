@@ -271,6 +271,14 @@ struct CaseOutcome: Encodable {
 
     var completed: Bool { status.completed }
     var failed: Bool { status == .failed }
+    /// The result that the report states for the case, or `nil` when the run gives none.
+    var result: CaseResult? { status.result }
+}
+
+/// The result of a case in the report format (SPEC 5.8). The raw values are the ones of the
+/// `status` key and of the result roles.
+enum CaseResult: String {
+    case passed, failed, skipped
 }
 
 /// The outcome of a case on one destination, configuration and attempt. The raw values are the
@@ -288,6 +296,17 @@ enum CaseStatus: String, Codable {
     /// Whether the case ran to an end that the report counts as passed or failed.
     var completed: Bool {
         [.passed, .failed, .expectedFailure].contains(self)
+    }
+
+    /// The result that the report states for the case. An expected failure is a pass. A case
+    /// with no result from Xcode, or whose test did not run, has none.
+    var result: CaseResult? {
+        switch self {
+        case .passed, .expectedFailure: .passed
+        case .failed: .failed
+        case .skipped: .skipped
+        case .unknown, .notRun: nil
+        }
     }
 
     init(from decoder: any Decoder) throws {

@@ -1,3 +1,4 @@
+formatVersion: 1
 className: "ExamplesTests.Cellar.ClosureTests"
 slug: "closure-tests"
 title: "ClosureTests"

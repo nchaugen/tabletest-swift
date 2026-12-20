@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Every cell of a row has the result role, and no header cell",
+    "rule": "result-roles",
+    "input": ["Scenario | Year | Leap?", "Divisible by 4 | 2004 | true", "Century | 1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "Divisible by 4", "outcome": "passed"},
+      {"name": "Century", "outcome": "failed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "Divisible by 4", "roles": ["scenario", "passed"]}, {"value": "2004", "roles": ["passed"]}, {"value": "true", "roles": ["expectation", "passed"]}],
+        [{"value": "Century", "roles": ["scenario", "failed"]}, {"value": "1900", "roles": ["failed"]}, {"value": "true", "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": true, "status": "passed", "displayName": "Divisible by 4"},
+        {"rowIndex": 2, "passed": false, "status": "failed", "displayName": "Century"}
+      ]
+    }
+  },
+  {
+    "name": "A row passed when every case of it passed",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "results": [
+      {"name": "Leap (Year = 2004)", "outcome": "passed"},
+      {"name": "Leap (Year = 2008)", "outcome": "passed"},
+      {"name": "Leap (Year = 2012)", "outcome": "passed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario", "passed"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set", "passed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": true, "status": "passed", "displayName": "Leap (Year = 2004)"},
+        {"rowIndex": 2, "passed": true, "status": "passed", "displayName": "Leap (Year = 2008)"},
+        {"rowIndex": 3, "passed": true, "status": "passed", "displayName": "Leap (Year = 2012)"}
+      ]
+    }
+  },
+  {
+    "name": "A row failed when one case of it failed",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "results": [
+      {"name": "Leap (Year = 2004)", "outcome": "passed"},
+      {"name": "Leap (Year = 2008)", "outcome": "failed"},
+      {"name": "Leap (Year = 2012)", "outcome": "passed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario", "failed"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": true, "status": "passed", "displayName": "Leap (Year = 2004)"},
+        {"rowIndex": 2, "passed": false, "status": "failed", "displayName": "Leap (Year = 2008)"},
+        {"rowIndex": 3, "passed": true, "status": "passed", "displayName": "Leap (Year = 2012)"}
+      ]
+    }
+  },
+  {
+    "name": "A row is skipped when one case of it was skipped and none failed",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "results": [
+      {"name": "Leap (Year = 2004)", "outcome": "passed"},
+      {"name": "Leap (Year = 2008)", "outcome": "skipped"},
+      {"name": "Leap (Year = 2012)", "outcome": "passed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario", "skipped"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set", "skipped"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": true, "status": "passed", "displayName": "Leap (Year = 2004)"},
+        {"rowIndex": 2, "passed": false, "status": "skipped", "displayName": "Leap (Year = 2008)"},
+        {"rowIndex": 3, "passed": true, "status": "passed", "displayName": "Leap (Year = 2012)"}
+      ]
+    }
+  },
+  {
+    "name": "Failed comes before skipped",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "results": [
+      {"name": "Leap (Year = 2004)", "outcome": "skipped"},
+      {"name": "Leap (Year = 2008)", "outcome": "failed"},
+      {"name": "Leap (Year = 2012)", "outcome": "passed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario", "failed"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "skipped", "displayName": "Leap (Year = 2004)"},
+        {"rowIndex": 2, "passed": false, "status": "failed", "displayName": "Leap (Year = 2008)"},
+        {"rowIndex": 3, "passed": true, "status": "passed", "displayName": "Leap (Year = 2012)"}
+      ]
+    }
+  },
+  {
+    "name": "A row with no result has no result role",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set"]}]
+      ],
+      "rowResults": []
+    }
+  }
+]

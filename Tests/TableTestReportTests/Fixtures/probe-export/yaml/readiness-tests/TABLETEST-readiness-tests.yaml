@@ -1,3 +1,4 @@
+formatVersion: 1
 className: "ExamplesTests.Cellar.ReadinessTests"
 slug: "readiness-tests"
 title: "ReadinessTests"
