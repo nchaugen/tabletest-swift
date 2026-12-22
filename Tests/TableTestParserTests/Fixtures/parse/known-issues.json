@@ -1,0 +1,148 @@
+[
+  {
+    "name": "A marker with a reason",
+    "rule": "known-issue-markers",
+    "input": ["Value | Rounded?", "12 | 10", "// @known-issue a five rounds down", "15 | 20"],
+    "expect": {"headers": ["Value", "Rounded?"], "rows": [["12", "10"], ["15", "20"]],
+      "knownIssues": [{"row": 2, "reason": "a five rounds down"}]}
+  },
+  {
+    "name": "A marker with no reason",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": null}]}
+  },
+  {
+    "name": "A marker with only whitespace after the word",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue \t ", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": null}]}
+  },
+  {
+    "name": "Two marked rows",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue first", "1", "2", "// @known-issue third", "3"],
+    "expect": {"headers": ["a"], "rows": [["1"], ["2"], ["3"]],
+      "knownIssues": [{"row": 1, "reason": "first"}, {"row": 3, "reason": "third"}]}
+  },
+  {
+    "name": "No space after the slashes",
+    "rule": "known-issue-markers",
+    "input": ["a", "//@known-issue late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late"}]}
+  },
+  {
+    "name": "An indented marker with whitespace around the reason",
+    "rule": "known-issue-markers",
+    "input": ["a", "  // \t@known-issue \t late  bus ", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late  bus"}]}
+  },
+  {
+    "name": "A reason that holds pipes, quotes and slashes",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue 'a' | b // [c", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "'a' | b // [c"}]}
+  },
+  {
+    "name": "A marker with a CRLF line ending",
+    "rule": "known-issue-markers",
+    "input": ["a\r", "// @known-issue late\r", "1\r"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late"}]}
+  },
+  {
+    "name": "A comment above a marker",
+    "rule": "known-issue-markers",
+    "input": ["a", "// note", "// @known-issue late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late"}]}
+  },
+  {
+    "name": "A longer word is a comment",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issues late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]]}
+  },
+  {
+    "name": "A colon after the word",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue: late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late"}]}
+  },
+  {
+    "name": "A colon with no space after it",
+    "rule": "known-issue-markers",
+    "input": ["a", "//@known-issue:late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late"}]}
+  },
+  {
+    "name": "A colon with no reason",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue: ", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": null}]}
+  },
+  {
+    "name": "A colon later in the line belongs to the reason",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue late: see the bus rule", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": "late: see the bus rule"}]}
+  },
+  {
+    "name": "A second colon belongs to the reason",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue:: late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]], "knownIssues": [{"row": 1, "reason": ": late"}]}
+  },
+  {
+    "name": "The word in another case is a comment",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @Known-Issue late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]]}
+  },
+  {
+    "name": "The word without the at sign is a comment",
+    "rule": "known-issue-markers",
+    "input": ["a", "// known-issue late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]]}
+  },
+  {
+    "name": "Text before the word makes a comment",
+    "rule": "known-issue-markers",
+    "input": ["a", "// see @known-issue late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]]}
+  },
+  {
+    "name": "A third slash makes a comment",
+    "rule": "known-issue-markers",
+    "input": ["a", "/// @known-issue late", "1"],
+    "expect": {"headers": ["a"], "rows": [["1"]]}
+  },
+  {
+    "name": "A marker above the header row",
+    "rule": "known-issue-markers",
+    "input": ["// @known-issue late", "a", "1"],
+    "expect": {"error": "misplaced-known-issue"}
+  },
+  {
+    "name": "A marker above a blank line",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue late", "", "1"],
+    "expect": {"error": "misplaced-known-issue"}
+  },
+  {
+    "name": "A marker above a comment",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue late", "// note", "1"],
+    "expect": {"error": "misplaced-known-issue"}
+  },
+  {
+    "name": "Two markers above one row",
+    "rule": "known-issue-markers",
+    "input": ["a", "// @known-issue late", "// @known-issue early", "1"],
+    "expect": {"error": "misplaced-known-issue"}
+  },
+  {
+    "name": "A marker on the last line",
+    "rule": "known-issue-markers",
+    "input": ["a", "1", "// @known-issue late"],
+    "expect": {"error": "misplaced-known-issue"}
+  }
+]

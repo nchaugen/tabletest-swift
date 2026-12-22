@@ -1,0 +1,33 @@
+[
+  {
+    "name": "A marked row",
+    "rule": "known-issues",
+    "input": ["Scenario | Value | Rounded?", "Below the middle | 12 | 10", "// @known-issue a five rounds down", "In the middle | 15 | 20"],
+    "parameters": ["value", "value"],
+    "expect": {"cases": [
+      {"name": "Below the middle", "arguments": ["12", "10"]},
+      {"name": "In the middle", "arguments": ["15", "20"], "knownIssue": {"reason": "a five rounds down"}}
+    ]}
+  },
+  {
+    "name": "A marked row with no reason",
+    "rule": "known-issues",
+    "input": ["Scenario | Value", "// @known-issue", "Late | 1"],
+    "parameters": ["value"],
+    "expect": {"cases": [
+      {"name": "Late", "arguments": ["1"], "knownIssue": {"reason": null}}
+    ]}
+  },
+  {
+    "name": "Every case of a marked row with a value set",
+    "rule": "known-issues",
+    "input": ["Scenario | Value | Rounded?", "// @known-issue a five rounds down", "In the middle | {15, 25} | 20", "Above the middle | {16, 17} | 20"],
+    "parameters": ["value", "value"],
+    "expect": {"cases": [
+      {"name": "In the middle (Value = 15)", "arguments": ["15", "20"], "knownIssue": {"reason": "a five rounds down"}},
+      {"name": "In the middle (Value = 25)", "arguments": ["25", "20"], "knownIssue": {"reason": "a five rounds down"}},
+      {"name": "Above the middle (Value = 16)", "arguments": ["16", "20"]},
+      {"name": "Above the middle (Value = 17)", "arguments": ["17", "20"]}
+    ]}
+  }
+]

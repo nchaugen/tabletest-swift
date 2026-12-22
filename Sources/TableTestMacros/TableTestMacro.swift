@@ -17,7 +17,8 @@ import TableTestSyntax
 /// creates the suite instance by the type's name, which inside the type would name the function.
 /// A static function cannot share its name with a type, so its type is `__tabletest_<name>`. The
 /// table text goes to the runtime, which parses it and converts the cells: the macro only reads
-/// the syntax around it. In a build with `TABLETEST_REPORTING`, the type also holds a companion
+/// the syntax around it. The runtime also makes the call for a row, so that a row marked as a known
+/// issue gets its own result. In a build with `TABLETEST_REPORTING`, the type also holds a companion
 /// test that attaches the table's manifest for report exporters.
 public struct TableTestMacro: PeerMacro {
     public static func expansion(
@@ -86,7 +87,6 @@ public struct TableTestMacro: PeerMacro {
 
         let effects = function.signature.effectSpecifiers
         let isAsync = effects?.asyncSpecifier != nil
-        let isThrowing = effects?.throwsClause != nil
         let callArguments = function.parameters.enumerated().map { column, parameter in
             let label = parameter.firstName.tokenKind == .wildcard ? "" : "\(parameter.firstName.text): "
             return "\(label)row.decode(\(column), as: (\(parameter.type.trimmedDescription)).self)"
@@ -110,9 +110,11 @@ public struct TableTestMacro: PeerMacro {
 
                 @Test(\(raw: testAttributeArguments))
                 func scenarios(_ row: TableTestRow) \(raw: isAsync || receiver.makesSuite ? "async " : "")throws {
-                    \(raw: receiver.statement)\(raw: isThrowing ? "do" : "do throws(TableCellError)") {
-                        \(raw: call)
-                    } \(raw: isThrowing ? "catch let error as TableCellError" : "catch") {
+                    \(raw: receiver.statement)do {
+                        try \(raw: isAsync ? "await TableTestRows.runAsync" : "TableTestRows.run")(row) {
+                            \(raw: call)
+                        }
+                    } catch let error as TableCellError {
                         Issue.record(error, sourceLocation: error.sourceLocation)
                     }
                 }

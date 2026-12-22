@@ -11,5 +11,11 @@
   {"name": "Adds no final line feed", "rule": "line-endings", "input": ["a|b", "x|y"], "expect": {"output": ["a | b", "x | y"]}},
   {"name": "Keeps two final line feeds", "rule": "line-endings", "input": ["a|b", "x|y", "", ""], "expect": {"output": ["a | b", "x | y", "", ""]}},
   {"name": "Keeps CRLF line endings", "rule": "line-endings", "input": ["a|b\r", "// note\r", "x|y\r", ""], "expect": {"output": ["a | b\r", "// note\r", "x | y\r", ""]}},
-  {"name": "Keeps the ending of each line when they differ", "rule": "line-endings", "input": ["a|b\r", "x|y", "z|w\r", ""], "expect": {"output": ["a | b\r", "x | y", "z | w\r", ""]}}
+  {"name": "Keeps the ending of each line when they differ", "rule": "line-endings", "input": ["a|b\r", "x|y", "z|w\r", ""], "expect": {"output": ["a | b\r", "x | y", "z | w\r", ""]}},
+  {
+    "name": "Keeps a known-issue marker above its row",
+    "rule": "kept-lines",
+    "input": ["name|age", "// @known-issue  late", "Alice|30"],
+    "expect": {"output": ["name  | age", "// @known-issue  late", "Alice | 30"]}
+  }
 ]

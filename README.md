@@ -44,6 +44,7 @@ swift-syntax `602.0.0..<605.0.0`.
 - [Type conversion](#type-conversion)
 - [Value sets](#value-sets)
 - [Comments and blank lines](#comments-and-blank-lines)
+- [Known issues](#known-issues)
 - [Errors](#errors)
 - [Escape sequences](#escape-sequences)
 - [Formatter](#formatter)
@@ -576,6 +577,34 @@ func readsCommentsAndBlankLines(year: Int, leap: Bool) {
 }
 ```
 
+## Known issues
+
+A row can be right while the code is still wrong. To keep such a row in the table, put a
+`// @known-issue` comment on the line directly above it. The colon and the reason are optional.
+
+```swift
+@TableTest("""
+    Scenario         | Value | Rounded?
+    Below the middle | 12    | 10
+    // @known-issue: a five rounds down
+    In the middle    | 15    | 20
+    """)
+func roundsToTheNearestTen(value: Int, rounded: Int) {
+    #expect(Rounding.toTen(value) == rounded)
+}
+```
+
+The row still runs:
+
+- While it fails, Swift Testing reports a known issue with the reason, and the run does not fail.
+- When it passes, the test fails and asks you to remove the marker.
+
+In a row with a [value set](#value-sets), each value must fail. Move a value that passes to a row
+of its own.
+
+A marker with no data row on the next line is a compile error. A cell that does not convert still
+fails its row, because the function does not run.
+
 ## Errors
 
 The macro checks the table when the tests compile, and reports an error at the line of the row:
@@ -710,8 +739,8 @@ separate table pages when outcomes span several runs.
 The YAML has the report format that
 [tabletest-spec](https://github.com/nchaugen/tabletest-spec) defines, at format version 1. A
 skipped case is a result with the status `skipped` and the reason for the skip, and its row has
-the `skipped` role. A case that fails inside `withKnownIssue` has the status and the role
-`known-issue`, with the comment of the known issue. Render the export with TableTest Reporter
+the `skipped` role. A case with a [known issue](#known-issues), from a marker or from
+`withKnownIssue`, has the status and the role `known-issue`, with its reason. Render the export with TableTest Reporter
 1.8.0 or later: an earlier reporter shows both as failed cases.
 
 The report groups the suites by the folders of their files below the test

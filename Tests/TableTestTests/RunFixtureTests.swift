@@ -104,15 +104,22 @@ enum RunOutcome: Equatable, Sendable, Decodable, CustomStringConvertible {
 struct RunCase: Equatable, Sendable, Decodable, CustomStringConvertible {
     let name: String?
     let arguments: [ValueTree]
+    let knownIssue: FixtureKnownIssue?
 
     init(row: TableTestRow) {
         name = row.scenario == nil ? nil : row.testDescription
         arguments = row.cells.map { ValueTree($0.value) }
+        knownIssue = row.knownIssue.map { FixtureKnownIssue(reason: $0.reason) }
     }
 
     var description: String {
-        "\(name ?? "-") \(arguments)"
+        "\(name ?? "-") \(arguments) \(knownIssue.map { "known issue \($0.reason ?? "-")" } ?? "")"
     }
+}
+
+/// The known issue that the row of a test case states.
+struct FixtureKnownIssue: Equatable, Sendable, Decodable {
+    let reason: String?
 }
 
 extension TableTestError.Kind {

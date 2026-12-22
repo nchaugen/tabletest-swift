@@ -148,7 +148,15 @@ public enum TableTestRows {
         let choices = try cells.enumerated().map { column, cell in
             try choicesOf(cell, parameter: parameters[column], header: headers[column], row: index)
         }
-        return combinations(of: choices).enumerated().map { caseOffset, combination in
+        let cases = combinations(of: choices)
+        let knownIssue = row.knownIssue.map { knownIssue in
+            KnownIssueMark(
+                reason: knownIssue.reason,
+                sharesRow: cases.count > 1,
+                location: source.location(line: row.line - 1, column: 0)
+            )
+        }
+        return cases.enumerated().map { caseOffset, combination in
             TableTestRow(
                 index: index,
                 caseNumber: caseOffset + 1,
@@ -158,7 +166,8 @@ public enum TableTestRows {
                 expandedValues: zip(headers, combination)
                     .filter { $1.isExpanded }
                     .map { header, choice in "\(header) = \(choice.cell.value.tableText)" },
-                sharesName: false
+                sharesName: false,
+                knownIssue: knownIssue
             )
         }
     }
@@ -214,6 +223,8 @@ public struct TableTestRow: Sendable, CustomTestStringConvertible, CustomTestArg
     let expandedValues: [String]
     /// Whether another case of the table has the same ``caseName``.
     let sharesName: Bool
+    /// What the known-issue marker above the row says, or `nil` when the row has none.
+    let knownIssue: KnownIssueMark?
 
     /// The ``caseName``, followed by `[row.case]` when another case of the table has the same
     /// name, as in `Divisible by 4 (Year = 2004) [2.1]`.
@@ -234,7 +245,7 @@ public struct TableTestRow: Sendable, CustomTestStringConvertible, CustomTestArg
     func sharingItsName() -> TableTestRow {
         TableTestRow(
             index: index, caseNumber: caseNumber, scenario: scenario, headers: headers,
-            cells: cells, expandedValues: expandedValues, sharesName: true
+            cells: cells, expandedValues: expandedValues, sharesName: true, knownIssue: knownIssue
         )
     }
 

@@ -89,6 +89,7 @@ extension TableParseError.Kind {
         case .blankHeader: "blank-header"
         case .malformed: "malformed"
         case .duplicateKey: "duplicate-key"
+        case .misplacedKnownIssue: "misplaced-known-issue"
         }
     }
 }

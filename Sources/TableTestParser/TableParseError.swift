@@ -10,6 +10,8 @@ public struct TableParseError: Error, Sendable, Equatable {
         case malformed
         /// A map has the same key twice.
         case duplicateKey
+        /// The line after a known-issue marker is not a data row.
+        case misplacedKnownIssue
     }
 
     public let kind: Kind

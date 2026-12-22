@@ -8,5 +8,11 @@
   {"name": "Leaves a table with a blank header cell unchanged", "rule": "unformattable-input", "input": ["a|b|", "x|y|"], "expect": "unchanged"},
   {"name": "Leaves a map with a repeated key unchanged", "rule": "unformattable-input", "input": ["v", "[a: 1, a: 2]"], "expect": "unchanged"},
   {"name": "Leaves an unclosed list unchanged", "rule": "unformattable-input", "input": ["v|w", "[a,b|c"], "expect": "unchanged"},
-  {"name": "Leaves a list with a blank element unchanged", "rule": "unformattable-input", "input": ["v", "[ ]"], "expect": "unchanged"}
+  {"name": "Leaves a list with a blank element unchanged", "rule": "unformattable-input", "input": ["v", "[ ]"], "expect": "unchanged"},
+  {
+    "name": "Leaves a table with a misplaced known-issue marker unchanged",
+    "rule": "unformattable-input",
+    "input": ["name|age", "Alice|30", "// @known-issue late"],
+    "expect": "unchanged"
+  }
 ]

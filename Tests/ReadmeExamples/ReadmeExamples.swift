@@ -80,6 +80,23 @@ struct LeapYearTests {
     func readsCommentsAndBlankLines(year: Int, leap: Bool) {
         #expect(Year(year).isLeap == leap)
     }
+
+    @TableTest("""
+        Scenario         | Value | Rounded?
+        Below the middle | 12    | 10
+        // @known-issue: a five rounds down
+        In the middle    | 15    | 20
+        """)
+    func roundsToTheNearestTen(value: Int, rounded: Int) {
+        #expect(Rounding.toTen(value) == rounded)
+    }
+}
+
+/// The fault of the known-issue example: a five rounds down.
+private enum Rounding {
+    static func toTen(_ value: Int) -> Int {
+        (value + 4) / 10 * 10
+    }
 }
 
 struct ValueFormatTests {

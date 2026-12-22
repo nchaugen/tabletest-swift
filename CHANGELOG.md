@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Mark a row as a known issue with a `// @known-issue: reason` comment on the line above it. The row does not fail the run while it fails, and fails the test when it passes. See [Known issues](https://github.com/nchaugen/tabletest-swift#known-issues).
+
 ### Changed
 - **Breaking:** an exported report states a skipped case as a result, with the reason for the skip. Render it with TableTest Reporter 1.8.0 or later: an earlier reporter shows the case as failed.
 - **Breaking:** an exported report states a case with a known issue as a result of its own, with the comment of `withKnownIssue`. Before, it was a passed case. This too needs TableTest Reporter 1.8.0 or later.

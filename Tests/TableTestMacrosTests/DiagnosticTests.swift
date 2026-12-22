@@ -85,6 +85,23 @@ struct DiagnosticTests {
             }
             """,
          message: "Failed to parse `[true` in row `Ærø    | [true`", line: 5, column: 9),
+        (scenario: "A known-issue marker with no row below it",
+         source: """
+            struct YearTests {
+                @TableTest(\"\"\"
+                    Year | Leap?
+                    2004 | true
+                    // @known-issue: late
+                    \"\"\")
+                func knowsALeapYear(year: Int, leap: Bool) {}
+            }
+            """,
+         expanded: """
+            struct YearTests {
+                func knowsALeapYear(year: Int, leap: Bool) {}
+            }
+            """,
+         message: "`// @known-issue: late` marks no row: a data row must be on the next line", line: 5, column: 9),
         (scenario: "More columns than parameters and a scenario column",
          source: """
             struct YearTests {

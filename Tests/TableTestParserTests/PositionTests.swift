@@ -44,6 +44,8 @@ struct PositionTests {
          kind: .malformed, line: 1, column: 10),
         (scenario: "A key repeated in a map", input: ["a", "[k: 1, k: 2]"],
          kind: .duplicateKey, line: 1, column: 7),
+        (scenario: "An indented marker above a blank line", input: ["a", "  // @known-issue: late", "", "1"],
+         kind: .misplacedKnownIssue, line: 1, column: 2),
     ])
     func placesEachError(
         scenario: String,

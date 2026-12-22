@@ -44,9 +44,11 @@ struct ExpansionTests {
                     ))
                     func scenarios(_ row: TableTestRow) async throws {
                         let suite = try await TableTestRows.suite(YearTests())
-                        do throws(TableCellError) {
-                            try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -95,7 +97,9 @@ struct ExpansionTests {
                     ))
                     func scenarios(_ row: TableTestRow) async throws {
                         do {
-                            try await YearTests.knowsALeapYear(row.decode(0, as: (Int).self), row.decode(1, as: (Bool).self))
+                            try await TableTestRows.runAsync(row) {
+                                try await YearTests.knowsALeapYear(row.decode(0, as: (Int).self), row.decode(1, as: (Bool).self))
+                            }
                         } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
@@ -147,9 +151,11 @@ struct ExpansionTests {
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 4, column: 16, indentation: 8, isMultiline: true)
                     ))
                     func scenarios(_ row: TableTestRow) throws {
-                        do throws(TableCellError) {
-                            try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -198,9 +204,11 @@ struct ExpansionTests {
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 3, column: 16, indentation: 8, isMultiline: true)
                     ))
                     func scenarios(_ row: TableTestRow) throws {
-                        do throws(TableCellError) {
-                            try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -248,9 +256,11 @@ struct ExpansionTests {
                     source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 3, column: 16, indentation: 8, isMultiline: true)
                     ))
                     func scenarios(_ row: TableTestRow) throws {
-                        do throws(TableCellError) {
-                            try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -297,9 +307,11 @@ struct ExpansionTests {
                     ))
                     func scenarios(_ row: TableTestRow) async throws {
                         let suite = try await TableTestRows.suite(YearTests())
-                        do throws(TableCellError) {
-                            try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -346,9 +358,11 @@ struct ExpansionTests {
                     ))
                     func scenarios(_ row: TableTestRow) async throws {
                         let suite = try await TableTestRows.suite(YearTests())
-                        do throws(TableCellError) {
-                            try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -395,9 +409,11 @@ struct ExpansionTests {
                     ))
                     func scenarios(_ row: TableTestRow) async throws {
                         let suite = try await TableTestRows.suite(YearTests())
-                        do throws(TableCellError) {
-                            try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try suite.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }
@@ -444,9 +460,11 @@ struct ExpansionTests {
                     ))
                     func scenarios(_ row: TableTestRow) async throws {
                         let suite = try await TableTestRows.suite(YearTests())
-                        do throws(TableCellError) {
-                            try suite.`knows a leap year`(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
-                        } catch {
+                        do {
+                            try TableTestRows.run(row) {
+                                try suite.`knows a leap year`(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self))
+                            }
+                        } catch let error as TableCellError {
                             Issue.record(error, sourceLocation: error.sourceLocation)
                         }
                     }

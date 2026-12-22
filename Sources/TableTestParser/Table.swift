@@ -14,6 +14,8 @@ public struct Row: Sendable {
     /// The 0-based index of the row's line in the input. Blank lines and comment lines count.
     public let line: Int
     public let cells: [Cell]
+    /// The known issue that the line above the row states, or `nil` when the row has no marker.
+    public internal(set) var knownIssue: KnownIssue?
 
     /// The value of each cell.
     public var values: [TableValue] {

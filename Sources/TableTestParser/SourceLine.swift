@@ -18,6 +18,13 @@ struct SourceLine {
         return !content.isEmpty && !content.starts(with: ["/", "/"])
     }
 
+    /// The line without the whitespace at its start and end, for an error message.
+    var trimmedText: String {
+        let content = scalars.drop(while: \.isTableWhitespace)
+            .reversed().drop(while: \.isTableWhitespace).reversed()
+        return String(String.UnicodeScalarView(content))
+    }
+
     /// The line as text, for an error message.
     var text: String {
         String(String.UnicodeScalarView(scalars))
