@@ -14,6 +14,8 @@
   {"name": "An acronym in the middle", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "parseHTMLDocument", "expect": "parse-html-document"},
   {"name": "A digit before an upper-case letter", "rule": "slugs", "source": "SlugTests (tabletest-swift)", "input": "year2004Rule", "expect": "year2004-rule"},
   {"name": "A digit before a lower-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "test123Method", "expect": "test123-method"},
+  {"name": "An upper-case letter outside the Basic Multilingual Plane", "rule": "slugs", "input": "ab𝐂Cd", "expect": "ab-c-cd"},
+  {"name": "A digit outside the Basic Multilingual Plane", "rule": "slugs", "input": "ab𝟏Cd", "expect": "ab1-cd"},
   {"name": "One lower-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "a", "expect": "a"},
   {"name": "One upper-case letter", "rule": "slugs", "source": "AsciiSlugTest#shouldReduceNameToAsciiSlug", "input": "A", "expect": "a"}
 ]
