@@ -3,10 +3,9 @@
 ## [Unreleased]
 
 ### Changed
-- **Breaking:** an exported report states a skipped case as a result. The result has the status `skipped` and the reason for the skip, and the row of the case has the `skipped` role. Before, the skip was a note in the description of the table, and the row had no result. Render the export with TableTest Reporter 1.8.0 or later: an earlier reporter shows a skipped case as a failed case.
-- Each result in an exported report has a `status` of `passed`, `failed` or `skipped`. An expected failure has the status `passed`.
-- Each YAML file of an exported report starts with `formatVersion: 1`, the version of the report format in `tabletest-spec`.
-- The slug of a suite or a table keeps every letter of the name. A name with a letter that has no ASCII form keeps its own script: `HTTP запрос` gives `http-запрос`, and gave `http` before. The letters `ħ`, `ı` and `ŧ` become `h`, `i` and `t`. Only the report pages of such names move.
+- **Breaking:** an exported report states a skipped case as a result, with the reason for the skip. Render it with TableTest Reporter 1.8.0 or later: an earlier reporter shows the case as failed.
+- An exported report follows version 1 of the report format in [tabletest-spec](https://github.com/nchaugen/tabletest-spec). Each result has a `status`, and an expected failure has the status `passed`.
+- A page address keeps letters that have no ASCII form: `HTTP запрос` gives `http-запрос`, not `http`. `Satır` gives `satir`, not `satr`. Pages with such names move.
 
 ## [0.4.0] - 2026-12-19
 
