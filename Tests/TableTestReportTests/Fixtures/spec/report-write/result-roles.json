@@ -109,6 +109,50 @@
     }
   },
   {
+    "name": "A known issue comes before skipped",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "results": [
+      {"name": "Leap (Year = 2004)", "outcome": "skipped"},
+      {"name": "Leap (Year = 2008)", "outcome": "known-issue"},
+      {"name": "Leap (Year = 2012)", "outcome": "passed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario", "known-issue"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set", "known-issue"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "skipped", "displayName": "Leap (Year = 2004)"},
+        {"rowIndex": 2, "passed": false, "status": "known-issue", "displayName": "Leap (Year = 2008)"},
+        {"rowIndex": 3, "passed": true, "status": "passed", "displayName": "Leap (Year = 2012)"}
+      ]
+    }
+  },
+  {
+    "name": "Failed comes before a known issue",
+    "rule": "result-roles",
+    "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],
+    "parameters": ["value"],
+    "results": [
+      {"name": "Leap (Year = 2004)", "outcome": "known-issue"},
+      {"name": "Leap (Year = 2008)", "outcome": "failed"},
+      {"name": "Leap (Year = 2012)", "outcome": "passed"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}],
+      "rows": [
+        [{"value": "Leap", "roles": ["scenario", "failed"]}, {"value": {"set": ["2004", "2008", "2012"]}, "roles": ["value-set", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "known-issue", "displayName": "Leap (Year = 2004)"},
+        {"rowIndex": 2, "passed": false, "status": "failed", "displayName": "Leap (Year = 2008)"},
+        {"rowIndex": 3, "passed": true, "status": "passed", "displayName": "Leap (Year = 2012)"}
+      ]
+    }
+  },
+  {
     "name": "A row with no result has no result role",
     "rule": "result-roles",
     "input": ["Scenario | Year", "Leap | {2004, 2008, 2012}"],

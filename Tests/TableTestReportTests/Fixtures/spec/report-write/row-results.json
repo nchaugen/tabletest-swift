@@ -99,6 +99,27 @@
     }
   },
   {
+    "name": "A case with a known issue is not passed and has the comment of the test",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "2004 | true", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "2004, true", "outcome": "passed"},
+      {"name": "1900, true", "outcome": "known-issue", "message": "The century rule is missing"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "2004", "roles": ["passed"]}, {"value": "true", "roles": ["expectation", "passed"]}],
+        [{"value": "1900", "roles": ["known-issue"]}, {"value": "true", "roles": ["expectation", "known-issue"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": true, "status": "passed", "displayName": "2004, true"},
+        {"rowIndex": 2, "passed": false, "status": "known-issue", "displayName": "1900, true", "errorMessage": "The century rule is missing"}
+      ]
+    }
+  },
+  {
     "name": "The index counts cases, not rows",
     "rule": "row-results",
     "input": ["Scenario | Year", "Leap | {2004, 2008}", "Not leap | 2001"],

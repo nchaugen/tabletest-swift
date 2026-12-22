@@ -279,6 +279,7 @@ struct CaseOutcome: Encodable {
 /// `status` key and of the result roles.
 enum CaseResult: String {
     case passed, failed, skipped
+    case knownIssue = "known-issue"
 }
 
 /// The outcome of a case on one destination, configuration and attempt. The raw values are the
@@ -298,12 +299,13 @@ enum CaseStatus: String, Codable {
         [.passed, .failed, .expectedFailure].contains(self)
     }
 
-    /// The result that the report states for the case. An expected failure is a pass. A case
-    /// with no result from Xcode, or whose test did not run, has none.
+    /// The result that the report states for the case. Xcode calls a case with a known issue an
+    /// expected failure. A case with no result from Xcode, or whose test did not run, has none.
     var result: CaseResult? {
         switch self {
-        case .passed, .expectedFailure: .passed
+        case .passed: .passed
         case .failed: .failed
+        case .expectedFailure: .knownIssue
         case .skipped: .skipped
         case .unknown, .notRun: nil
         }

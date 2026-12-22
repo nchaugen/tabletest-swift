@@ -710,8 +710,9 @@ separate table pages when outcomes span several runs.
 The YAML has the report format that
 [tabletest-spec](https://github.com/nchaugen/tabletest-spec) defines, at format version 1. A
 skipped case is a result with the status `skipped` and the reason for the skip, and its row has
-the `skipped` role. Render the export with TableTest Reporter 1.8.0 or later: an earlier reporter
-shows a skipped case as a failed case.
+the `skipped` role. A case that fails inside `withKnownIssue` has the status and the role
+`known-issue`, with the comment of the known issue. Render the export with TableTest Reporter
+1.8.0 or later: an earlier reporter shows both as failed cases.
 
 The report groups the suites by the folders of their files below the test
 target. A file in `AppTests/Cellar/` puts its suite in a `Cellar` section,

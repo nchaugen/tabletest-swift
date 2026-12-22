@@ -61,6 +61,7 @@ struct ReportWriteFixture: Sendable, Decodable, CustomTestStringConvertible {
                 switch outcome {
                 case "passed": .passed
                 case "failed": .failed
+                case "known-issue": .expectedFailure
                 case "skipped": .skipped
                 default: throw FixtureError("Unknown outcome \"\(outcome)\"")
                 }

@@ -129,11 +129,12 @@ enum ReportFiles {
         ]
     }
 
-    /// The result role of a row, from the outcomes of its cases: failed before skipped before
-    /// passed (SPEC 5.9). A row with a case that has no result is not passed.
+    /// The result role of a row, from the outcomes of its cases: failed, known issue, skipped,
+    /// then passed (SPEC 5.9). A row with a case that has no result is not passed.
     private static func resultRole(of cases: [CaseOutcome]) -> CaseResult? {
         let results = cases.map(\.result)
         if results.contains(.failed) { return .failed }
+        if results.contains(.knownIssue) { return .knownIssue }
         if results.contains(.skipped) { return .skipped }
         return !results.isEmpty && results.allSatisfy { $0 == .passed } ? .passed : nil
     }
