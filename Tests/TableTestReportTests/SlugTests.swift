@@ -24,6 +24,7 @@ struct SlugTests {
         A stroked letter     | Smørbrød | smorbrod
         A joined letter      | Ærø      | aero
         A sharp s            | Straße   | strasse
+        A dotless i          | Satır    | satir
         A thorn              | Þing     | thing
         A compatibility form | ﬁle      | file
         """)
@@ -31,10 +32,12 @@ struct SlugTests {
         #expect(Slug.of(name) == slug)
     }
 
-    /// A name with no letter or digit takes a hash of itself, so two such names get two slugs.
+    /// One letter with no ASCII form is enough for the name to keep its script. A name with no
+    /// letter or digit takes a hash of itself, so two such names get two slugs.
     @TableTest("""
         Scenario           | Name            | Slug?
         A Cyrillic name    | Високосные годы | високосные-годы
+        Two scripts        | HTTP запрос     | http-запрос
         Digits only        | 2024            | 2024
         No letter or digit | !!!             | unnamed-00008001
         """)

@@ -5,14 +5,14 @@ import Foundation
 ///
 /// The words of the name are separated by how it is written: a name with spaces keeps its words,
 /// a snake case name splits at the underscores, and any other name splits at its camel case. The
-/// slug is then lowercase ASCII. A name with no letter left in ASCII keeps its own script, and a
-/// name with no letter or digit at all takes a hash of itself.
+/// slug is then lowercase ASCII. A name with a letter that has no ASCII form keeps its own script,
+/// and a name with no letter or digit at all takes a hash of itself.
 enum Slug {
     static func of(_ name: String) -> String {
         guard !name.isEmpty else { return name }
         let words = separatedWords(of: name)
         let ascii = asciiSlug(of: words)
-        if ascii.unicodeScalars.contains(where: \.properties.isAlphabetic) {
+        if ascii.unicodeScalars.contains(where: \.properties.isAlphabetic), !asciiLosesALetter(of: words) {
             return ascii
         }
         let ownScript = ownScriptSlug(of: words)
@@ -21,7 +21,8 @@ enum Slug {
 
     /// Latin letters that have no decomposition to an ASCII letter, as the JVM reporter spells them.
     private static let lettersWithoutASCIIForm: [Unicode.Scalar: String] = [
-        "ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th",
+        "ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d", "ð": "d", "ħ": "h",
+        "ı": "i", "ŧ": "t", "þ": "th",
     ]
 
     private static func separatedWords(of name: String) -> String {
@@ -51,24 +52,45 @@ enum Slug {
     }
 
     private static func asciiSlug(of words: String) -> String {
-        let simplified = words.decomposedStringWithCompatibilityMapping.lowercased()
-        let spelledOut = simplified.unicodeScalars.map { lettersWithoutASCIIForm[$0] ?? String($0) }.joined()
-        return hyphenated(String(String.UnicodeScalarView(spelledOut.unicodeScalars.filter(\.isASCII)))) { scalar in
+        hyphenated(String(String.UnicodeScalarView(simplified(words).unicodeScalars.filter(\.isASCII)))) { scalar in
             ("a"..."z").contains(scalar) || ("0"..."9").contains(scalar) || scalar == "_"
         }
     }
 
+    /// Whether the words hold a letter with no ASCII form, which the ASCII slug leaves out.
+    private static func asciiLosesALetter(of words: String) -> Bool {
+        simplified(words).unicodeScalars.contains { !$0.isASCII && isLetter($0.properties.generalCategory) }
+    }
+
+    /// The words in lower case, with each character in the simplest form that Unicode has for it.
+    /// A letter that is still outside ASCII has no ASCII form.
+    private static func simplified(_ words: String) -> String {
+        words.decomposedStringWithCompatibilityMapping.lowercased()
+            .unicodeScalars.map { lettersWithoutASCIIForm[$0] ?? String($0) }.joined()
+    }
+
     private static func ownScriptSlug(of words: String) -> String {
-        hyphenated(words.lowercased().precomposedStringWithCompatibilityMapping) { scalar in
+        hyphenated(lowercasedAndComposed(lowercasedAndComposed(words))) { scalar in
             let category = scalar.properties.generalCategory
-            return scalar == "_" || isLetterMarkOrNumber(category)
+            return scalar == "_" || isLetter(category) || isMarkOrNumber(category)
         }
     }
 
-    private static func isLetterMarkOrNumber(_ category: Unicode.GeneralCategory) -> Bool {
+    /// A symbol such as `™` becomes capitals here, which a second pass makes lower case.
+    private static func lowercasedAndComposed(_ text: String) -> String {
+        text.lowercased().precomposedStringWithCompatibilityMapping
+    }
+
+    private static func isLetter(_ category: Unicode.GeneralCategory) -> Bool {
         switch category {
-        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
-             .nonspacingMark, .spacingMark, .enclosingMark,
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter: true
+        default: false
+        }
+    }
+
+    private static func isMarkOrNumber(_ category: Unicode.GeneralCategory) -> Bool {
+        switch category {
+        case .nonspacingMark, .spacingMark, .enclosingMark,
              .decimalNumber, .letterNumber, .otherNumber:
             true
         default:
