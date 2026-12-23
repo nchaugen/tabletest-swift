@@ -1,3 +1,7 @@
+import SwiftDiagnostics
+import SwiftSyntax
+import SwiftSyntaxBuilder
+import SwiftSyntaxMacroExpansion
 import SwiftSyntaxMacrosGenericTestSupport
 import Testing
 @testable import TableTestMacros
@@ -150,5 +154,72 @@ struct DiagnosticTests {
             expandedSource: expanded,
             diagnostics: [DiagnosticSpec(message: message, line: line, column: column)]
         )
+    }
+
+    @Test("Warns when the header names the parameters in another order", arguments: [
+        (scenario: "Two names swapped", header: "From | To", parameters: "to: Int, from: Int",
+         column: "From", mapsTo: "to", sameName: "from"),
+        (scenario: "Names of two words", header: "Leap Year? | Start Year", parameters: "startYear: Int, leapYear: Int",
+         column: "Leap Year?", mapsTo: "startYear", sameName: "leapYear"),
+        (scenario: "After a scenario column", header: "Scenario | From | To", parameters: "to: Int, from: Int",
+         column: "From", mapsTo: "to", sameName: "from"),
+        (scenario: "A label and a name", header: "From | To", parameters: "end to: Int, start from: Int",
+         column: "From", mapsTo: "to", sameName: "from"),
+        (scenario: "One pair swapped among other names", header: "Port | From | To",
+         parameters: "harbour: Int, to: Int, from: Int", column: "From", mapsTo: "to", sameName: "from"),
+    ])
+    func warnsAboutAnotherOrder(
+        scenario: String, header: String, parameters: String, column: String, mapsTo: String, sameName: String
+    ) throws {
+        let message = "The column `\(column)` maps to the parameter `\(mapsTo)`, and the parameter `\(sameName)` "
+            + "is in another place: columns map to parameters by order, not by name"
+        #expect(try warnings(header: header, parameters: parameters) == [Warning(message: message, line: 3)])
+    }
+
+    @Test("Accepts names in the same order, and names that only one side has", arguments: [
+        (scenario: "The same names", header: "From | To", parameters: "from: Int, to: Int"),
+        (scenario: "Other names", header: "Start | End", parameters: "from: Int, to: Int"),
+        (scenario: "One name in another place", header: "Items | Count", parameters: "count: Int, total: Int"),
+        (scenario: "The name of the scenario column", header: "Year | Leap? | Next", parameters: "leap: Int, year: Int"),
+        (scenario: "An input and an expectation of one name", header: "Width | Cap | Width?",
+         parameters: "width: Int, cap: Int, newWidth: Int"),
+        (scenario: "An expectation with the name of an input", header: "Text | Smell? | Taste?",
+         parameters: "taste: Int, smell: Int, tasteNote: Int"),
+        (scenario: "A parameter with no name", header: "From | To", parameters: "_: Int, from: Int"),
+    ])
+    func acceptsOtherNames(scenario: String, header: String, parameters: String) throws {
+        #expect(try warnings(header: header, parameters: parameters).isEmpty)
+    }
+
+    private struct Warning: Equatable {
+        let message: String
+        let line: Int
+    }
+
+    /// The warnings of a table with this header on a function with these parameters. The macro
+    /// must still expand, because a warning stops no test.
+    private func warnings(header: String, parameters: String) throws -> [Warning] {
+        let cells = header.split(separator: "|").map { _ in "1" }.joined(separator: " | ")
+        let source: SourceFileSyntax = """
+            struct RouteTests {
+                @TableTest(\"\"\"
+                    \(raw: header)
+                    \(raw: cells)
+                    \"\"\")
+                func plansARoute(\(raw: parameters)) {}
+            }
+            """
+        let context = BasicMacroExpansionContext(
+            sourceFiles: [source: .init(moduleName: "TestModule", fullFilePath: "test.swift")]
+        )
+        let expanded = source.expand(macros: ["TableTest": TableTestMacro.self]) { node in
+            BasicMacroExpansionContext(sharingWith: context, lexicalContext: node.allMacroLexicalContexts())
+        }
+        #expect(expanded.description.contains("func scenarios"))
+        return context.diagnostics.map {
+            #expect($0.diagMessage.severity == .warning)
+            let location = context.location(for: $0.position, anchoredAt: $0.node, fileName: "test.swift")
+            return Warning(message: $0.message, line: location.line)
+        }
     }
 }

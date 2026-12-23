@@ -58,6 +58,12 @@ public struct TableTestMacro: PeerMacro {
             ))
             return []
         }
+        if let warning = orderWarning(in: table, function: function) {
+            context.diagnose(Diagnostic(
+                node: arguments.table.node(atLine: warning.line),
+                message: TableTestDiagnostic(warning.message, severity: .warning)
+            ))
+        }
         guard let fileID = context.location(of: arguments.table, at: .afterLeadingTrivia, filePathMode: .fileID),
               let filePath = context.location(of: arguments.table, at: .afterLeadingTrivia, filePathMode: .filePath)
         else {
@@ -143,6 +149,19 @@ public struct TableTestMacro: PeerMacro {
         } catch {
             return (0, 0, String(describing: error))
         }
+    }
+
+    /// The warning when the header names the parameters in another order, with the header's line in
+    /// the table text.
+    private static func orderWarning(in table: String, function: FunctionDeclSyntax) -> (line: Int, message: String)? {
+        guard let parsed = try? TableParser.parse(table),
+              let layout = try? parsed.columnLayout(parameterCount: function.parameters.count)
+        else { return nil }
+        let order = ColumnOrder(
+            headers: parsed.headers.dropFirst(layout.leadingColumns).map(\.columnName),
+            parameters: function.parameters.map { ($0.secondName ?? $0.firstName).text.withoutBackticks }
+        )
+        return order.warning.map { (parsed.header.line, $0) }
     }
 
     /// Whether the actor that holds the function isolates it, so that the generated test must await
@@ -274,6 +293,14 @@ extension String {
     }
 }
 
+extension TableValue {
+    /// The text of a header cell. A list, set or map in the header names no column.
+    fileprivate var columnName: String {
+        guard case .string(let name) = self else { return "" }
+        return name
+    }
+}
+
 extension SyntaxProtocol {
     /// The name of the type this syntax node declares or extends, if it is one.
     var typeName: String? {
@@ -298,20 +325,18 @@ extension AttributeListSyntax.Element {
     }
 }
 
-/// An error in a table, reported at its place in the source.
+/// An error or a warning about a table, reported at its place in the source.
 struct TableTestDiagnostic: DiagnosticMessage {
     let message: String
+    let severity: DiagnosticSeverity
 
-    init(_ message: String) {
+    init(_ message: String, severity: DiagnosticSeverity = .error) {
         self.message = message
+        self.severity = severity
     }
 
     var diagnosticID: MessageID {
         MessageID(domain: "TableTest", id: "table")
-    }
-
-    var severity: DiagnosticSeverity {
-        .error
     }
 }
 

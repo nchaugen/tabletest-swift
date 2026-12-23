@@ -4,6 +4,7 @@
 
 ### Added
 - Mark a row as a known issue with a `// @known-issue: reason` comment on the line above it. The row does not fail the run while it fails, and fails the test when it passes. See [Known issues](https://github.com/nchaugen/tabletest-swift#known-issues).
+- A compile-time warning when the header names the parameters in another order: `From | To` above `(to: Int, from: Int)`. Columns map to parameters by order, so such a table passes the wrong values.
 - A suite can be an `actor`. Before, a `@TableTest` in an actor did not compile.
 
 ### Changed

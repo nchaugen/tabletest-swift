@@ -126,7 +126,8 @@ The table follows these rules:
 - `|` separates the columns, and a new line separates the rows.
 - The first row is the header. It names the columns, and a header cell cannot be blank.
 - The columns map to the function's parameters by order, not by name. Keep the header and the
-  parameter names close, so that a reader can match them.
+  parameter names close, so that a reader can match them. The macro warns when the header names the
+  parameters in another order, as `From | To` does for `(to: Int, from: Int)`.
 - When the table has one more column than the function has parameters, the first column is the
   **scenario**. It names each row in the test results and maps to no parameter.
 - Every row has as many cells as the header.
