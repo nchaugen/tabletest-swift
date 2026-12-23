@@ -85,8 +85,8 @@ public struct TableTestMacro: PeerMacro {
             """,
         ]).joined(separator: ", ")
 
-        let effects = function.signature.effectSpecifiers
-        let isAsync = effects?.asyncSpecifier != nil
+        let isAsync = function.signature.effectSpecifiers?.asyncSpecifier != nil
+            || isIsolatedToAnActorSuite(function, in: context)
         let callArguments = function.parameters.enumerated().map { column, parameter in
             let label = parameter.firstName.tokenKind == .wildcard ? "" : "\(parameter.firstName.text): "
             return "\(label)row.decode(\(column), as: (\(parameter.type.trimmedDescription)).self)"
@@ -143,6 +143,16 @@ public struct TableTestMacro: PeerMacro {
         } catch {
             return (0, 0, String(describing: error))
         }
+    }
+
+    /// Whether the actor that holds the function isolates it, so that the generated test must await
+    /// the call. A static or `nonisolated` function is not isolated. An extension does not say
+    /// whether it extends an actor.
+    private static func isIsolatedToAnActorSuite(
+        _ function: FunctionDeclSyntax, in context: some MacroExpansionContext
+    ) -> Bool {
+        let suite = context.lexicalContext.first { $0.typeName != nil }
+        return suite?.is(ActorDeclSyntax.self) == true && !function.isStatic && !function.isNonisolated
     }
 
     /// The `description:` argument of the manifest call: the doc comment above the function, or
@@ -209,6 +219,10 @@ extension FunctionDeclSyntax {
 
     var isStatic: Bool {
         modifiers.contains { $0.name.tokenKind == .keyword(.static) || $0.name.tokenKind == .keyword(.class) }
+    }
+
+    var isNonisolated: Bool {
+        modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
     }
 }
 

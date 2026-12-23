@@ -4,6 +4,7 @@
 
 ### Added
 - Mark a row as a known issue with a `// @known-issue: reason` comment on the line above it. The row does not fail the run while it fails, and fails the test when it passes. See [Known issues](https://github.com/nchaugen/tabletest-swift#known-issues).
+- A suite can be an `actor`. Before, a `@TableTest` in an actor did not compile.
 
 ### Changed
 - **Breaking:** an exported report states a skipped case as a result, with the reason for the skip. Render it with TableTest Reporter 1.8.0 or later: an earlier reporter shows the case as failed.

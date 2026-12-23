@@ -132,7 +132,8 @@ The table follows these rules:
 - Every row has as many cells as the header.
 
 The function can be `static`, `async` and `throws`, and the type's `init` can be `async` and
-`throws`. To call main-actor code, put `@MainActor` on the type. A function name can be a raw
+`throws`. To call main-actor code, put `@MainActor` on the type. The type can also be an `actor`,
+but not an extension of one. A function name can be a raw
 identifier, for example ``func `knows a leap year`(year: Int, leap: Bool)``.
 
 In Xcode the test navigator shows each row as its own result, under the display name of the

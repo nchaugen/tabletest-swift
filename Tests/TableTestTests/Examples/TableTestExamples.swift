@@ -145,6 +145,45 @@ struct MainActorExamples {
     }
 }
 
+/// An actor suite: its instance functions are isolated, and its static and `nonisolated` functions
+/// are not.
+actor ActorExamples {
+    private var counted = 0
+
+    @TableTest("""
+        Count | Counted?
+        2     | 2
+        """)
+    func countsInTheActor(count: Int, counted: Int) {
+        self.counted += count
+        #expect(self.counted == counted)
+    }
+
+    @TableTest("""
+        Count | Doubled?
+        2     | 4
+        """)
+    func doublesAfterASuspension(count: Int, doubled: Int) async throws {
+        #expect(await MainActorCounter.double(count) == doubled)
+    }
+
+    @TableTest("""
+        Count | Doubled?
+        2     | 4
+        """)
+    nonisolated func doublesOutsideTheActor(count: Int, doubled: Int) {
+        #expect(count * 2 == doubled)
+    }
+
+    @TableTest("""
+        Count | Doubled?
+        2     | 4
+        """)
+    static func doublesInAStaticFunction(count: Int, doubled: Int) {
+        #expect(count * 2 == doubled)
+    }
+}
+
 /// A suite whose `init` can throw, as a suite that opens a store does.
 struct ThrowingInitExamples {
     let base: Int
