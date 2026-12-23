@@ -61,7 +61,7 @@ Add the package, and add the `TableTest` product to your test target:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/nchaugen/tabletest-swift.git", from: "0.4.0"),
+    .package(url: "https://github.com/nchaugen/tabletest-swift.git", from: "0.5.0"),
 ],
 targets: [
     .testTarget(

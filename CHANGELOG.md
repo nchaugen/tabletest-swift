@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
 ### Added
 - Mark a row as a known issue with a `// @known-issue: reason` comment on the line above it. The row does not fail the run while it fails, and fails the test when it passes. See [Known issues](https://github.com/nchaugen/tabletest-swift#known-issues).
 - `@ColumnRole` on a parameter tells a report how to show its column: `.lines`, `.namedLines`, `.tree`, or a name of your own. See [Choose how a report shows a column](https://github.com/nchaugen/tabletest-swift#choose-how-a-report-shows-a-column).
