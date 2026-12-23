@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 import TableTestParser
 import Testing
 @testable import TableTest
@@ -91,6 +94,19 @@ struct CellConversionTests {
         (scenario: "Calendar date", cell: "2025-03-14", conversion: .to(DateComponents(year: 2025, month: 3, day: 14))),
         (scenario: "Hour and minute", cell: "12:30", conversion: .to(DateComponents(hour: 12, minute: 30))),
         (scenario: "Time with seconds", cell: "12:30:15", conversion: .to(DateComponents(hour: 12, minute: 30, second: 15))),
+        (scenario: "Point", cell: "[x: 1.5, y: -2]", conversion: .to(CGPoint(x: 1.5, y: -2))),
+        (scenario: "Point as a list", cell: "[1.5, -2]", conversion: .to(CGPoint(x: 1.5, y: -2))),
+        (scenario: "Size", cell: "[width: 3, height: 4]", conversion: .to(CGSize(width: 3, height: 4))),
+        (scenario: "Size as a list", cell: "[3, 4]", conversion: .to(CGSize(width: 3, height: 4))),
+        (scenario: "Rectangle", cell: "[x: 1, y: 2, width: 3, height: 4]", conversion: .to(CGRect(x: 1, y: 2, width: 3, height: 4))),
+        (scenario: "Rectangle with its parts in another order", cell: "[width: 3, height: 4, x: 1, y: 2]",
+         conversion: .to(CGRect(x: 1, y: 2, width: 3, height: 4))),
+        (scenario: "Rectangle as a list", cell: "[[1, 2], [3, 4]]", conversion: .to(CGRect(x: 1, y: 2, width: 3, height: 4))),
+        (scenario: "List of points", cell: "[[x: 1, y: 2], [x: 3, y: 4]]",
+         conversion: .to([CGPoint(x: 1, y: 2), CGPoint(x: 3, y: 4)])),
+        (scenario: "Rectangle in a struct", cell: "[bounds: [x: 1, y: 2, width: 3, height: 4]]",
+         conversion: .to(Label(bounds: CGRect(x: 1, y: 2, width: 3, height: 4)))),
+        (scenario: "Blank cell to an optional point", cell: "", conversion: .to(CGPoint?.none)),
         (scenario: "Character", cell: "a", conversion: .plain(Character("a"))),
         (scenario: "Character of two scalars", cell: "e\u{301}", conversion: .plain(Character("e\u{301}"))),
         (scenario: "Quoted space", cell: "' '", conversion: .plain(Character(" "))),
@@ -271,6 +287,14 @@ struct CellConversionTests {
         (cell: "2025-02-30", target: .to(DateComponents.self), message: "Cannot convert `2025-02-30` to DateComponents"),
         (cell: "24:00", target: .to(DateComponents.self), message: "Cannot convert `24:00` to DateComponents"),
         (cell: "12:30:60", target: .to(DateComponents.self), message: "Cannot convert `12:30:60` to DateComponents"),
+        (cell: "[x: 1]", target: .to(CGPoint.self), message: "The map has no key `y`"),
+        (cell: "[x: 1, y: 2, z: 3]", target: .to(CGPoint.self), message: "CGPoint does not read the key `z`"),
+        (cell: "[width: 3, heigth: 4]", target: .to(CGSize.self), message: "CGSize does not read the key `heigth`"),
+        (cell: "[x: 1, y: b]", target: .to(CGPoint.self), message: "Cannot convert `b` to Double (at `y`)"),
+        (cell: "[bounds: [x: 1, y: 2, width: a, height: 4]]", target: .to(Label.self),
+         message: "Cannot convert `a` to Double (at `bounds.width`)"),
+        (cell: "[bounds: [x: 1, y: 2, width: 3]]", target: .to(Label.self),
+         message: "The map has no key `height` (at `bounds`)"),
         (cell: "ab", target: .plain(Character.self), message: "Cannot convert `ab` to Character"),
         (cell: "", target: .plain(Character.self), message: "Cannot convert a blank cell to Character"),
         (cell: "978", target: .plain(Isbn.self), message: "Cannot convert `978` to Isbn"),
@@ -286,6 +310,10 @@ struct CellConversionTests {
     private func cellValue(_ cell: String) throws -> TableValue {
         try TableParser.parse("Value | End\n\(cell) | end").rows[0].values[0]
     }
+}
+
+private struct Label: Decodable, Equatable {
+    let bounds: CGRect
 }
 
 /// A conversion to one type, and the value it must give.

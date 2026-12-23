@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 import TableTestParser
 
 /// The conversions the library has for types whose `Decodable` reading does not fit a cell, or
@@ -36,10 +39,49 @@ extension TableValueDecoding {
         if type == DateComponents.self {
             return try fromText(DateComponents.self, value, codingPath, dateComponents(_:))
         }
+        if type == CGPoint.self {
+            return try numbers(["x", "y"], of: value, for: CGPoint.self, codingPath: codingPath)
+                .map { CGPoint(x: $0[0], y: $0[1]) }
+        }
+        if type == CGSize.self {
+            return try numbers(["width", "height"], of: value, for: CGSize.self, codingPath: codingPath)
+                .map { CGSize(width: $0[0], height: $0[1]) }
+        }
+        if type == CGRect.self {
+            return try numbers(["x", "y", "width", "height"], of: value, for: CGRect.self, codingPath: codingPath)
+                .map { CGRect(x: $0[0], y: $0[1], width: $0[2], height: $0[3]) }
+        }
         if let range = type as? any SpelledRange.Type, value.isText {
             return try range.init(spelled: value, codingPath: codingPath)
         }
         return nil
+    }
+
+    /// The numbers of a map with exactly these keys, in the order of the keys, or `nil` when the value
+    /// is no map. A list then reads as `Decodable` does.
+    private static func numbers<T>(
+        _ keys: [String],
+        of value: TableValue,
+        for type: T.Type,
+        codingPath: [any CodingKey]
+    ) throws -> [Double]? {
+        guard case .map(let entries) = value else {
+            return nil
+        }
+        if let unread = entries.first(where: { !keys.contains($0.key) }) {
+            throw refusal("\(typeName(T.self)) does not read the key `\(unread.key)`", at: codingPath)
+        }
+        let numbers = try decode(value, as: [String: Double].self, codingPath: codingPath)
+        return try keys.map { key in
+            guard let number = numbers[key] else {
+                throw refusal("The map has no key `\(key)`", at: codingPath)
+            }
+            return number
+        }
+    }
+
+    private static func refusal(_ message: String, at codingPath: [any CodingKey]) -> DecodingError {
+        .dataCorrupted(DecodingError.Context(codingPath: codingPath, debugDescription: message))
     }
 
     /// A calendar date at midnight UTC, `2025-03-14`, or a date and time with a zone,

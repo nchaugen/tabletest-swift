@@ -263,6 +263,9 @@ TableTextDecodable".
 | `Locale` | `nb_NO`, `fr` |
 | `Locale.Currency` | `EUR` |
 | `DateComponents` | `2025`, `2025-03`, `2025-03-14`, `12:30`, `12:30:15` |
+| `CGPoint` | `[x: 1, y: 2]`; the list form `[1, 2]` also works |
+| `CGSize` | `[width: 3, height: 4]`; the list form `[3, 4]` also works |
+| `CGRect` | `[x: 1, y: 2, width: 3, height: 4]`; the list form `[[1, 2], [3, 4]]` also works |
 
 A date and time must give its zone: `2025-03-14T10:30:00` is an error. The bounds of a range
 convert by their own type's rules:
