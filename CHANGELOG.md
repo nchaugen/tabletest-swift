@@ -11,7 +11,9 @@
 - **Breaking:** an exported report states a skipped case as a result, with the reason for the skip. Render it with TableTest Reporter 1.8.0 or later: an earlier reporter shows the case as failed.
 - **Breaking:** an exported report states a case with a known issue as a result of its own, with the comment of `withKnownIssue`. Before, it was a passed case. This too needs TableTest Reporter 1.8.0 or later.
 - An exported report follows version 1 of the report format in [tabletest-spec](https://github.com/nchaugen/tabletest-spec). Each result has a `status`.
-- A page address keeps letters that have no ASCII form: `HTTP запрос` gives `http-запрос`, not `http`. `Satır` gives `satir`, not `satr`. Pages with such names move.
+
+### Fixed
+- **Breaking:** a page address keeps letters that have no ASCII form: `HTTP запрос` gives `http-запрос`, not `http`. `Satır` gives `satir`, not `satr`. Links to pages with such names break.
 
 ## [0.4.0] - 2026-12-19
 

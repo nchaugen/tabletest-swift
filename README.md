@@ -48,7 +48,7 @@ swift-syntax `602.0.0..<605.0.0`.
 - [Errors](#errors)
 - [Escape sequences](#escape-sequences)
 - [Formatter](#formatter)
-- [Report exporters](#report-exporters)
+- [Reports](#reports)
 - [Differences from TableTest for the JVM](#differences-from-tabletest-for-the-jvm)
 - [Contributing](#contributing)
 - [License](#license)
@@ -701,49 +701,56 @@ from `.editorconfig` (`indent_style`, `indent_size`), else from `.swift-format`
 (`indentation`, 2 spaces by default), else 4 spaces. It does not change a table that does not
 parse.
 
-## Report exporters
+## Reports
 
-A generated Swift Testing case receives a `TableTestRow`. Its Swift mirror
-exposes two direct children of type `Int` for report exporters.
+[TableTest Reporter](https://github.com/nchaugen/tabletest-reporter) makes a readable report of your
+tables and their results. For now, a report needs a test run in Xcode or `xcodebuild` on macOS:
+`swift test` does not give one.
 
-- `index` is the one-based position of the data row in its table.
-- `caseNumber` is the one-based position of the expanded case within that row.
-  It starts at 1 for each row, including rows without value sets.
+You need the TableTest Reporter command-line JAR, version 1.8.0 or later, from its
+[releases](https://github.com/nchaugen/tabletest-reporter/releases), Java 21 or later, and a checkout
+of this repository.
 
-Use both fields with the identity of the parent test. When reading an Xcode
-result bundle, the exporter must account for Xcode's representation of the
-reflected values.
+1. Run the tests with `TABLETEST_REPORTING` defined, and keep the result bundle. `xcodebuild -list`
+   gives the names of your schemes:
 
-Define `TABLETEST_REPORTING` in the test target's Swift compilation conditions
-to export an Xcode run. Each table gets a companion test that attaches its
-headers, rows, and planned cases. The companion runs independently of the
-table's test traits, so the attachment covers tables with a `.disabled` trait.
-Include the companion in the test selection for every table to export. The
-exporter warns about a table test that ran without its companion.
+   ```sh
+   xcodebuild test -scheme YourScheme -destination 'platform=macOS' -skipMacroValidation \
+     -resultBundlePath results.xcresult \
+     'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG TABLETEST_REPORTING'
+   ```
 
-The examples project shows how to export the result bundle and render it.
+2. Export the tables and their results to a new directory:
 
-### Export a result bundle
+   ```sh
+   swift run --package-path /path/to/tabletest-swift tabletest-export results.xcresult export
+   ```
 
-Run the `tabletest-export` SwiftPM executable product on macOS with Xcode
-installed. Give it the bundle and a new output directory.
+3. Render the report, and open `report/index.html`:
 
-```sh
-swift run --package-path /path/to/tabletest-swift tabletest-export /path/to/results.xcresult /path/to/export
-java -jar /path/to/tabletest-reporter-cli.jar -f html -i /path/to/export/yaml -o /path/to/report
-```
+   ```sh
+   java -jar /path/to/tabletest-reporter-cli.jar -f html -i export/yaml -o report
+   ```
 
-The exporter uses the public Xcode result and attachment commands. It writes
-the reporter's YAML and a `joined-results.json` file with the case names,
-outcomes, destinations, configurations, and attempts. The reporter renders
-separate table pages when outcomes span several runs.
+`TABLETEST_REPORTING` adds one test, `TableTest manifest`, to each table. It records the table for the
+export, also when the table has a `.disabled` trait. When you select tests to run, select it too:
+`tabletest-export` warns about a table that ran without it.
+
+The [examples project](https://github.com/nchaugen/tabletest-swift-examples#export-a-tabletest-report-from-an-xcode-result-bundle)
+has a complete run to try.
+
+### What the report shows
 
 The YAML has the report format that
 [tabletest-spec](https://github.com/nchaugen/tabletest-spec) defines, at format version 1. A
 skipped case is a result with the status `skipped` and the reason for the skip, and its row has
 the `skipped` role. A case with a [known issue](#known-issues), from a marker or from
-`withKnownIssue`, has the status and the role `known-issue`, with its reason. Render the export with TableTest Reporter
-1.8.0 or later: an earlier reporter shows both as failed cases.
+`withKnownIssue`, has the status and the role `known-issue`, with its reason. A TableTest Reporter
+before 1.8.0 shows both as failed cases.
+
+When a table ran on several destinations or configurations, or more than once, each run has its own
+page. `joined-results.json`, beside the YAML, holds the case names, outcomes, destinations,
+configurations and attempts.
 
 The report groups the suites by the folders of their files below the test
 target. A file in `AppTests/Cellar/` puts its suite in a `Cellar` section,
@@ -773,7 +780,18 @@ func knowsACenturyLeapYear(year: Int, leap: Bool) {
 }
 ```
 
-[Xcode reporting example](https://github.com/nchaugen/tabletest-swift-examples#export-a-tabletest-report-from-an-xcode-result-bundle)
+### Write your own exporter
+
+A generated Swift Testing case receives a `TableTestRow`. Its Swift mirror
+exposes two direct children of type `Int` for report exporters.
+
+- `index` is the one-based position of the data row in its table.
+- `caseNumber` is the one-based position of the expanded case within that row.
+  It starts at 1 for each row, including rows without value sets.
+
+Use both fields with the identity of the parent test. When reading an Xcode
+result bundle, the exporter must account for Xcode's representation of the
+reflected values.
 
 ## Differences from TableTest for the JVM
 
