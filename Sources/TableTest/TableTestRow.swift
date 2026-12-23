@@ -44,15 +44,18 @@ public struct TableSource: Sendable {
 public struct TableParameter: Sendable {
     /// Whether the parameter takes a whole set cell, rather than one test case for each element.
     let takesSet: Bool
+    /// The roles that the test declares for the parameter's column.
+    let roles: [TableColumnRole]
 
     /// The parameter of a type. It takes a set when its type is a `SetAlgebra` type, such as
     /// `Set` or an `OptionSet`, or ``TableValue``, or an optional of one (SPEC 3.6).
-    public init<T>(_ type: T.Type) {
-        takesSet = Self.holdsASet(T.self)
+    public init<T>(_ type: T.Type, roles: [TableColumnRole] = []) {
+        self.init(takesSet: Self.holdsASet(T.self), roles: roles)
     }
 
-    init(takesSet: Bool) {
+    init(takesSet: Bool, roles: [TableColumnRole] = []) {
         self.takesSet = takesSet
+        self.roles = roles
     }
 
     private static func holdsASet(_ type: Any.Type) -> Bool {

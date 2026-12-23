@@ -42,9 +42,10 @@ public enum TableTestReporting {
         let parsed = try TableParser.parse(table)
         let layout = try parsed.columnLayout(parameterCount: parameters.count)
         let leading = layout.leadingColumns
-        let columnRoles = parsed.headers.enumerated().map { index, value -> [String] in
+        let columnRoles = try parsed.headers.enumerated().map { index, value -> [String] in
             if index < leading { return ["scenario"] }
-            return value.tableText.hasSuffix("?") ? ["expectation"] : []
+            let declared = try parameters[index - leading].roles.flatMap { try $0.checkedNames() }
+            return (value.tableText.hasSuffix("?") ? ["expectation"] : []) + declared
         }
         let parameterHeaders = parsed.headers.dropFirst(leading).map(\.tableText)
         let expansions = parsed.rows.enumerated().map { offset, row in

@@ -191,6 +191,31 @@ struct DiagnosticTests {
         #expect(try warnings(header: header, parameters: parameters).isEmpty)
     }
 
+    @Test("Reports a role name that a report cannot use", arguments: [
+        (role: "Source Lines",
+         message: "The column role `Source Lines` must be lower-case words with a hyphen between them, such as `source-lines`"),
+        (role: "skipped", message: "The column role `skipped` has a meaning of its own in a report: choose another name"),
+    ])
+    func reportsARoleName(role: String, message: String) {
+        assertTableTestExpansion(
+            """
+            struct BriefTests {
+                @TableTest(\"\"\"
+                    Lines?
+                    [a]
+                    \"\"\")
+                func writes(@ColumnRole("\(role)") lines: [String]) {}
+            }
+            """,
+            expandedSource: """
+            struct BriefTests {
+                func writes(@ColumnRole("\(role)") lines: [String]) {}
+            }
+            """,
+            diagnostics: [DiagnosticSpec(message: message, line: 6, column: 29)]
+        )
+    }
+
     private struct Warning: Equatable {
         let message: String
         let line: Int

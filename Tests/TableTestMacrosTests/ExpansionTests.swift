@@ -110,6 +110,56 @@ struct ExpansionTests {
         )
     }
 
+    @Test("Passes the column roles that the parameters declare")
+    func passesTheColumnRoles() {
+        assertTableTestExpansion(
+            """
+            struct BriefTests {
+                @TableTest(\"\"\"
+                    Name | Lines? | Files?
+                    a    | [a]    | [b: [c]]
+                    \"\"\")
+                static func writes(name: String, @ColumnRole(.lines) lines: [String], @TableTest.ColumnRole("files") files: Files) {}
+            }
+            """,
+            expandedSource: #"""
+            struct BriefTests {
+                static func writes(name: String, @ColumnRole(.lines) lines: [String], @TableTest.ColumnRole("files") files: Files) {}
+
+                struct __tabletest_writes {
+                    #if TABLETEST_REPORTING
+                    @Test("TableTest manifest")
+                    func tableTestManifest() throws {
+                        try TableTestReporting.recordManifest(
+                            table: "Name | Lines? | Files?\na    | [a]    | [b: [c]]",
+                            parameters: [TableParameter((String).self), TableParameter(([String]).self, roles: [.lines]), TableParameter((Files).self, roles: ["files"])],
+                            source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true),
+                            methodName: "writes",
+                            title: "Writes"
+                        )
+                    }
+                    #endif
+
+                    @Test("Writes", arguments: try TableTestRows.make(
+                    table: "Name | Lines? | Files?\na    | [a]    | [b: [c]]",
+                    parameters: [TableParameter((String).self), TableParameter(([String]).self, roles: [.lines]), TableParameter((Files).self, roles: ["files"])],
+                    source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true)
+                    ))
+                    func scenarios(_ row: TableTestRow) throws {
+                        do {
+                            try TableTestRows.run(row) {
+                                try BriefTests.writes(name: row.decode(0, as: (String).self), lines: row.decode(1, as: ([String]).self), files: row.decode(2, as: (Files).self))
+                            }
+                        } catch let error as TableCellError {
+                            Issue.record(error, sourceLocation: error.sourceLocation)
+                        }
+                    }
+                }
+            }
+            """#
+        )
+    }
+
     @Test("Passes the doc comment of the function as the description")
     func passesTheDocComment() {
         assertTableTestExpansion(

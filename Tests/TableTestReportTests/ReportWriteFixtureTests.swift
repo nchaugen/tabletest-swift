@@ -8,9 +8,6 @@ import Testing
 /// Runs the report-write fixtures of `tabletest-spec` against the manifest of a table and the
 /// table document that ``ReportFiles`` makes from it (SPEC 5.3 to 5.9). The JVM reporter runs
 /// the same fixtures, so a table and its results give the same document from both.
-///
-/// A fixture whose test declares roles for its parameters does not run: a Swift test has no way
-/// to declare a column role.
 @Suite("Spec report-write fixtures")
 struct ReportWriteFixtureTests {
     @Test("Finds the vendored report-write fixture cases")
@@ -22,7 +19,7 @@ struct ReportWriteFixtureTests {
     func makesTheTableDocument(_ fixture: ReportWriteFixture) throws {
         let manifest = try TableTestReporting.manifest(
             table: fixture.input.joined(separator: "\n"),
-            parameters: fixture.parameters.map { TableParameter(takesSet: $0 == "set") },
+            parameters: fixture.tableParameters,
             source: TableSource(
                 fileID: "Fixtures/Fixture.swift", filePath: "/Fixtures/Fixture.swift",
                 line: 1, column: 1, indentation: 0, isMultiline: true
@@ -77,6 +74,13 @@ struct ReportWriteFixture: Sendable, Decodable, CustomTestStringConvertible {
         "\(file) › \(name)"
     }
 
+    /// The parameters with the roles that the test declares for them.
+    var tableParameters: [TableParameter] {
+        parameters.enumerated().map { index, parameter in
+            TableParameter(takesSet: parameter == "set", roles: roles?[index].map(TableColumnRole.init(stringLiteral:)) ?? [])
+        }
+    }
+
     /// The outcomes of the planned cases of the manifest, one for each result of the fixture in
     /// run order.
     func outcomes(of manifest: ReportManifest) throws -> [CaseOutcome] {
@@ -101,8 +105,7 @@ struct ReportWriteFixture: Sendable, Decodable, CustomTestStringConvertible {
         }
     }
 
-    /// Every case of every vendored report-write fixture file that a Swift test can state, in
-    /// file and case order.
+    /// Every case of every vendored report-write fixture file, in file and case order.
     static func all() throws -> [ReportWriteFixture] {
         let directory = Bundle.module.url(forResource: "report-write", withExtension: nil, subdirectory: "spec")
         return try FixtureFiles.files(in: directory).flatMap { file in
@@ -112,7 +115,6 @@ struct ReportWriteFixture: Sendable, Decodable, CustomTestStringConvertible {
                 return located
             }
         }
-        .filter { $0.roles == nil }
     }
 }
 

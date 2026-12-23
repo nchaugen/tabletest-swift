@@ -64,6 +64,10 @@ public struct TableTestMacro: PeerMacro {
                 message: TableTestDiagnostic(warning.message, severity: .warning)
             ))
         }
+        if let refused = refusedRole(of: function) {
+            context.diagnose(Diagnostic(node: refused.name, message: TableTestDiagnostic(refused.problem)))
+            return []
+        }
         guard let fileID = context.location(of: arguments.table, at: .afterLeadingTrivia, filePathMode: .fileID),
               let filePath = context.location(of: arguments.table, at: .afterLeadingTrivia, filePathMode: .filePath)
         else {
@@ -72,7 +76,7 @@ public struct TableTestMacro: PeerMacro {
 
         let name = function.name.text
         let parameterList = function.parameters
-            .map { "TableParameter((\($0.type.trimmedDescription)).self)" }
+            .map { "TableParameter((\($0.type.trimmedDescription)).self\(rolesArgument(of: $0)))" }
             .joined(separator: ", ")
         let title = arguments.displayName?.trimmedDescription
             ?? StringLiteralExprSyntax(content: name.withoutBackticks.asTestTitle).trimmedDescription
@@ -164,6 +168,22 @@ public struct TableTestMacro: PeerMacro {
         return order.warning.map { (parsed.header.line, $0) }
     }
 
+    /// The first role name in the parameters' attributes that a report cannot use, and why.
+    private static func refusedRole(of function: FunctionDeclSyntax) -> (name: ExprSyntax, problem: String)? {
+        function.parameters.lazy.flatMap(\.columnRoles).compactMap { role in
+            role.as(StringLiteralExprSyntax.self)?.representedLiteralValue
+                .flatMap { ColumnRoleName($0).problem }
+                .map { (role, $0) }
+        }.first
+    }
+
+    /// The `roles:` argument of a parameter: the roles its `@ColumnRole` attributes name, as written,
+    /// or nothing when it has none.
+    private static func rolesArgument(of parameter: FunctionParameterSyntax) -> String {
+        let roles = parameter.columnRoles
+        return roles.isEmpty ? "" : ", roles: [\(roles.map(\.trimmedDescription).joined(separator: ", "))]"
+    }
+
     /// Whether the actor that holds the function isolates it, so that the generated test must await
     /// the call. A static or `nonisolated` function is not isolated. An extension does not say
     /// whether it extends an actor.
@@ -242,6 +262,24 @@ extension FunctionDeclSyntax {
 
     var isNonisolated: Bool {
         modifiers.contains { $0.name.tokenKind == .keyword(.nonisolated) }
+    }
+}
+
+extension FunctionParameterSyntax {
+    /// The argument of each `@ColumnRole` attribute of the parameter.
+    fileprivate var columnRoles: [ExprSyntax] {
+        attributes.compactMap { element in
+            guard case .attribute(let attribute) = element, attribute.namesColumnRole else { return nil }
+            return attribute.arguments?.as(LabeledExprListSyntax.self)?.first?.expression
+        }
+    }
+}
+
+extension AttributeSyntax {
+    /// Whether the attribute is `@ColumnRole`, also with the module's name before it.
+    fileprivate var namesColumnRole: Bool {
+        let name = attributeName.as(IdentifierTypeSyntax.self)?.name ?? attributeName.as(MemberTypeSyntax.self)?.name
+        return name?.text == "ColumnRole"
     }
 }
 

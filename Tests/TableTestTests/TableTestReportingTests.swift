@@ -12,6 +12,43 @@ struct TableTestReportingTests {
         line: 10, column: 20, indentation: 4, isMultiline: true
     )
 
+    @Test("Gives a column the names of its declared role", arguments: [
+        (role: TableColumnRole.lines, names: ["lines"]),
+        (role: .lines(numbered: true), names: ["lines", "numbered"]),
+        (role: .lines(numbered: false), names: ["lines"]),
+        (role: .namedLines, names: ["named-lines"]),
+        (role: .namedLines(numbered: true), names: ["named-lines", "numbered"]),
+        (role: .tree, names: ["tree"]),
+        (role: "source-lines" as TableColumnRole, names: ["source-lines"]),
+    ])
+    func givesAColumnItsDeclaredRole(role: TableColumnRole, names: [String]) throws {
+        let manifest = try Self.manifest(declaring: role)
+
+        #expect(manifest.headers.map(\.roles) == [["scenario"], [], ["expectation"] + names])
+        #expect(manifest.rows.map { $0.cells.map(\.roles) } == [[["scenario"], [], ["expectation"] + names]])
+    }
+
+    @Test("Refuses a role name that a report cannot use", arguments: [
+        (role: "Source Lines" as TableColumnRole,
+         message: "The column role `Source Lines` must be lower-case words with a hyphen between them, such as `source-lines`"),
+        (role: "scenario" as TableColumnRole, message: "The column role `scenario` has a meaning of its own in a report: choose another name"),
+    ])
+    func refusesARoleName(role: TableColumnRole, message: String) {
+        let error = #expect(throws: ColumnRoleError.self) { try Self.manifest(declaring: role) }
+        #expect(error?.description == message)
+    }
+
+    private static func manifest(declaring role: TableColumnRole) throws -> ReportManifest {
+        try TableTestReporting.manifest(
+            table: """
+                Scenario | Name | Lines?
+                Two      | a    | [a, b]
+                """,
+            parameters: [TableParameter(String.self), TableParameter([String].self, roles: [role])],
+            source: source, suite: ["Module", "YearTests"], methodName: "writes", title: "Writes"
+        )
+    }
+
     @Test("Gives each cell the roles that its column and its value have")
     func givesEachCellItsRoles() throws {
         let manifest = try TableTestReporting.manifest(

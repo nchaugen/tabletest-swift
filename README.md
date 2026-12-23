@@ -783,6 +783,36 @@ func knowsACenturyLeapYear(year: Int, leap: Bool) {
 }
 ```
 
+### Choose how a report shows a column
+
+By default, a report shows a list with bullets. `@ColumnRole` on a parameter asks for another form
+for its column, for example to show a text of several lines as one block:
+
+```swift
+@TableTest("""
+    Scenario       | Name | Thanks for | Letter?
+    With a reason  | Ada  | the book   | ["Dear Ada,", "", "Thank you for the book."]
+    With no reason | Ada  |            | ["Dear Ada,", "", "Thank you."]
+    """)
+func writesAThankYouLetter(name: String, reason: String?, @ColumnRole(.lines) letter: [String]) {
+    #expect(ThankYou(to: name, for: reason).lines == letter)
+}
+```
+
+| Role | The cell holds | The HTML report shows |
+|---|---|---|
+| `.lines` | a list of strings | one block of text, a line for each string |
+| `.namedLines` | a map from a name to a list of strings | one block of text for each name |
+| `.tree` | a list or a map, nested to any depth | a tree, each level below its parent |
+
+`.lines(numbered: true)` and `.namedLines(numbered: true)` add line numbers. The role changes only the
+report: the function takes a plain value, and the test runs as before.
+
+A name of your own, such as `@ColumnRole("source-lines")`, becomes a CSS class on the cells of the
+column in the HTML report. Style it in
+[your own template](https://github.com/nchaugen/tabletest-reporter#styling-for-html). Write the name
+as lower-case words with a hyphen between them.
+
 ### Write your own exporter
 
 A generated Swift Testing case receives a `TableTestRow`. Its Swift mirror

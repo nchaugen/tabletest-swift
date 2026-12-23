@@ -255,6 +255,15 @@ struct ConversionTests {
     }
 
     @TableTest("""
+        Scenario       | Name | Thanks for | Letter?
+        With a reason  | Ada  | the book   | ["Dear Ada,", "", "Thank you for the book."]
+        With no reason | Ada  |            | ["Dear Ada,", "", "Thank you."]
+        """)
+    func writesAThankYouLetter(name: String, reason: String?, @ColumnRole(.lines) letter: [String]) {
+        #expect(ThankYou(to: name, for: reason).lines == letter)
+    }
+
+    @TableTest("""
         Diet        | Without wheat?
         vegetarian  | false
         gluten-free | true
@@ -356,5 +365,13 @@ struct EscapeSequenceTests {
         """#)
     func countsTheRawEscapes(text: String, length: Int) {
         #expect(text.count == length)
+    }
+}
+
+struct ThankYou {
+    let lines: [String]
+
+    init(to name: String, for reason: String?) {
+        lines = ["Dear \(name),", "", "Thank you\(reason.map { " for \($0)" } ?? "")."]
     }
 }
