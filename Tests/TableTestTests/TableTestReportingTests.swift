@@ -62,7 +62,7 @@ struct TableTestReportingTests {
         )
 
         #expect(manifest == ReportManifest(
-            suite: ["Module", "YearTests"], methodName: "knowsALeapYear", title: "Leap years",
+            suite: ["Module", "YearTests"], place: SourcePlace(file: "YearTests.swift", line: 10), methodName: "knowsALeapYear", title: "Leap years",
             testFunction: "scenarios(_:)",
             headers: [
                 ReportCell(value: .string("Scenario"), roles: ["scenario"]),
@@ -161,6 +161,21 @@ struct TableTestReportingTests {
         )
 
         #expect(manifest.folders == ["Calendar"])
+    }
+
+    @Test("Keeps the file and the line of the table")
+    func keepsThePlaceInTheSource() throws {
+        let manifest = try TableTestReporting.manifest(
+            table: "Year\n2004",
+            parameters: [TableParameter(Int.self)],
+            source: TableSource(
+                fileID: "Module/YearTests.swift", filePath: "/src/YearTests.swift",
+                line: 42, column: 5, indentation: 4, isMultiline: true
+            ),
+            suite: ["Module", "YearTests"], methodName: "readsYears", title: "readsYears"
+        )
+
+        #expect(manifest.place == SourcePlace(file: "YearTests.swift", line: 42))
     }
 
     @Test("Reads a manifest without folders as one in the target folder")

@@ -21,6 +21,7 @@ enum ReportFiles {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
             var tableSlugs: Set<String> = [suiteSlug]
             var entries: [YAMLValue] = []
+            let positions = positions(of: suites[suite, default: []].joined().map(\.manifest.place))
             for attempts in suites[suite, default: []] {
                 guard let first = attempts.first else { continue }
                 tableOutcomes.append(TableOutcomes(
@@ -32,9 +33,10 @@ enum ReportFiles {
                     let tableSlug = slug(for: title, reserved: &tableSlugs)
                     let filename = "TABLETEST-\(tableSlug).yaml"
                     try write(table(attempt, title: title, slug: tableSlug), to: directory.appendingPathComponent(filename))
+                    let position = positions[entries.count].map { [("position", YAMLValue.number($0))] } ?? []
                     entries.append(.mapping([
                         ("path", .text(filename)), ("methodName", .text(attempt.manifest.methodName)), ("slug", .text(tableSlug))
-                    ]))
+                    ] + position))
                 }
             }
             var suiteFields: [(String, YAMLValue)] = [
@@ -52,6 +54,16 @@ enum ReportFiles {
         var data = try encoder.encode(tableOutcomes)
         data.append(contentsOf: "\n".utf8)
         try data.write(to: output.appendingPathComponent("joined-results.json"), options: .atomic)
+    }
+
+    /// The position of each table of a suite in the order of the source, from 1 (SPEC 5.2). No table
+    /// has a position when the place of one of them is not known.
+    static func positions(of places: [SourcePlace?]) -> [Int?] {
+        let known = places.compactMap { $0 }
+        guard known.count == places.count else { return places.map { _ in nil } }
+        let inOrder = known.indices.sorted { (known[$0], $0) < (known[$1], $1) }
+        let positions = Dictionary(uniqueKeysWithValues: zip(inOrder, 1...))
+        return known.indices.map { positions[$0] }
     }
 
     /// The outcomes of the cases of one table, as `joined-results.json` lists them.

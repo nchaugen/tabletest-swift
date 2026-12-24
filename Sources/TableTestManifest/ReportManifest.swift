@@ -11,6 +11,8 @@ package struct ReportManifest: Codable, Equatable {
     package let suite: [String]
     /// The folders between the test target's folder and the file that holds the table.
     package let folders: [String]
+    /// Where the table is in the source, or `nil` in a manifest of an earlier version.
+    package let place: SourcePlace?
     package let methodName: String
     package let title: String
     /// The doc comment above the `@TableTest` function, without its markers.
@@ -23,12 +25,14 @@ package struct ReportManifest: Codable, Equatable {
     package let rows: [ReportRow]
 
     package init(
-        suite: [String], folders: [String] = [], methodName: String, title: String, description: String? = nil,
+        suite: [String], folders: [String] = [], place: SourcePlace? = nil, methodName: String, title: String,
+        description: String? = nil,
         suiteDescription: String? = nil, testFunction: String,
         headers: [ReportCell], rows: [ReportRow]
     ) {
         self.suite = suite
         self.folders = folders
+        self.place = place
         self.methodName = methodName
         self.title = title
         self.description = description
@@ -41,15 +45,16 @@ package struct ReportManifest: Codable, Equatable {
 
 extension ReportManifest {
     private enum CodingKeys: String, CodingKey {
-        case version, suite, folders, methodName, title, description, suiteDescription, testFunction, headers, rows
+        case version, suite, folders, place, methodName, title, description, suiteDescription, testFunction, headers, rows
     }
 
-    /// Reads a manifest of an earlier version too, whose tables have no folders.
+    /// Reads a manifest of an earlier version too, whose tables have no folders and no place.
     package init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
             suite: try container.decode([String].self, forKey: .suite),
             folders: try container.decodeIfPresent([String].self, forKey: .folders) ?? [],
+            place: try container.decodeIfPresent(SourcePlace.self, forKey: .place),
             methodName: try container.decode(String.self, forKey: .methodName),
             title: try container.decode(String.self, forKey: .title),
             description: try container.decodeIfPresent(String.self, forKey: .description),
@@ -59,6 +64,28 @@ extension ReportManifest {
             rows: try container.decode([ReportRow].self, forKey: .rows)
         )
         version = try container.decode(Int.self, forKey: .version)
+    }
+}
+
+/// Where a table is in the source code. The places of the tables of a suite have the order of the
+/// source: the main file of a type comes before the files of its extensions, as `YearTests.swift`
+/// before `YearTests+Leap.swift`.
+package struct SourcePlace: Codable, Equatable, Comparable {
+    package let file: String
+    package let line: Int
+
+    package init(file: String, line: Int) {
+        self.file = file
+        self.line = line
+    }
+
+    package static func < (left: SourcePlace, right: SourcePlace) -> Bool {
+        (left.typeName, left.line) < (right.typeName, right.line)
+    }
+
+    /// The name of the file without `.swift`, because the `+` of an extension file sorts before a dot.
+    private var typeName: Substring {
+        file.hasSuffix(".swift") ? file.dropLast(".swift".count) : file[...]
     }
 }
 

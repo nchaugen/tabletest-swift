@@ -32,6 +32,11 @@ public enum TableTestReporting {
         return folders[(target + 1)...].map { $0.replacingOccurrences(of: ".", with: "-") }
     }
 
+    private static func place(of source: TableSource) -> SourcePlace {
+        let file = source.filePath.split(separator: "/").last.map(String.init) ?? source.filePath
+        return SourcePlace(file: file, line: source.line)
+    }
+
     /// The manifest of a table: its cells with their roles, and the planned cases of each row. A
     /// row that does not expand has its error in place of its cases.
     static func manifest(
@@ -75,7 +80,8 @@ public enum TableTestReporting {
             })
         }
         return ReportManifest(
-            suite: suite, folders: folders, methodName: methodName, title: title, description: description,
+            suite: suite, folders: folders, place: place(of: source), methodName: methodName, title: title,
+            description: description,
             suiteDescription: suiteDescription, testFunction: ReportManifest.tableTestFunction,
             headers: zip(parsed.headers, columnRoles).map { ReportCell(value: $0, roles: $1) }, rows: rows
         )
