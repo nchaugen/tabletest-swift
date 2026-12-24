@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-24
+
 ### Changed
 - A report can list the tables of a suite in the order of the source file. It needs a
   `tabletest-reporter` version later than 1.8.0.
