@@ -174,6 +174,132 @@
     }
   },
   {
+    "name": "A failed case names the column of its expected value",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, true", "outcome": "failed", "message": "expected: true\nbut was: false", "expected": "true", "actual": "false", "expectedColumn": 2, "actualValue": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "1900", "roles": ["failed"]}, {"value": "true", "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "1900, true", "errorMessage": "expected: true\nbut was: false", "expected": "true", "actual": "false", "expectedColumn": 2, "actualValue": "false"}
+      ]
+    }
+  },
+  {
+    "name": "The value that the code gave has no quotes of the assertion library",
+    "rule": "row-results",
+    "input": ["Name | Greeting?", "Ann | Hello Ann"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "Ann, Hello Ann", "outcome": "failed", "message": "expected: \"Hello Ann\"\nbut was: \"Hi Ann\"", "expected": "\"Hello Ann\"", "actual": "\"Hi Ann\"", "expectedColumn": 2, "actualValue": "Hi Ann"}
+    ],
+    "expect": {
+      "headers": [{"value": "Name", "roles": []}, {"value": "Greeting?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "Ann", "roles": ["failed"]}, {"value": "Hello Ann", "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "Ann, Hello Ann", "errorMessage": "expected: \"Hello Ann\"\nbut was: \"Hi Ann\"", "expected": "\"Hello Ann\"", "actual": "\"Hi Ann\"", "expectedColumn": 2, "actualValue": "Hi Ann"}
+      ]
+    }
+  },
+  {
+    "name": "The value that the code gave can be a list",
+    "rule": "row-results",
+    "input": ["Text | Words?", "a b | [a, b]"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "a b, [a, b]", "outcome": "failed", "message": "expected: [\"a\", \"b\"]\nbut was: [\"a b\"]", "expected": "[\"a\", \"b\"]", "actual": "[\"a b\"]", "expectedColumn": 2, "actualValue": {"list": ["a b"]}}
+    ],
+    "expect": {
+      "headers": [{"value": "Text", "roles": []}, {"value": "Words?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "a b", "roles": ["failed"]}, {"value": {"list": ["a", "b"]}, "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "a b, [a, b]", "errorMessage": "expected: [\"a\", \"b\"]\nbut was: [\"a b\"]", "expected": "[\"a\", \"b\"]", "actual": "[\"a b\"]", "expectedColumn": 2, "actualValue": {"list": ["a b"]}}
+      ]
+    }
+  },
+  {
+    "name": "The value that the code gave can be null",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, true", "outcome": "failed", "message": "expected: true\nbut was: null", "expected": "true", "actual": null, "expectedColumn": 2, "actualValue": null}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "1900", "roles": ["failed"]}, {"value": "true", "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "1900, true", "errorMessage": "expected: true\nbut was: null", "expected": "true", "actual": null, "expectedColumn": 2, "actualValue": null}
+      ]
+    }
+  },
+  {
+    "name": "The position of the column counts the scenario column",
+    "rule": "row-results",
+    "input": ["Scenario | Year | Leap?", "Century | 1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "Century", "outcome": "failed", "message": "expected: true\nbut was: false", "expected": "true", "actual": "false", "expectedColumn": 3, "actualValue": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Scenario", "roles": ["scenario"]}, {"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "Century", "roles": ["scenario", "failed"]}, {"value": "1900", "roles": ["failed"]}, {"value": "true", "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "Century", "errorMessage": "expected: true\nbut was: false", "expected": "true", "actual": "false", "expectedColumn": 3, "actualValue": "false"}
+      ]
+    }
+  },
+  {
+    "name": "The column of a failure need not be an expectation column",
+    "rule": "row-results",
+    "input": ["Year | Leap", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, true", "outcome": "failed", "message": "expected: true\nbut was: false", "expected": "true", "actual": "false", "expectedColumn": 2, "actualValue": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap", "roles": []}],
+      "rows": [
+        [{"value": "1900", "roles": ["failed"]}, {"value": "true", "roles": ["failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "1900, true", "errorMessage": "expected: true\nbut was: false", "expected": "true", "actual": "false", "expectedColumn": 2, "actualValue": "false"}
+      ]
+    }
+  },
+  {
+    "name": "A known issue names the column of its failure",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, true", "outcome": "known-issue", "message": "The century rule is missing", "expected": "true", "actual": "false", "expectedColumn": 2, "actualValue": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "1900", "roles": ["known-issue"]}, {"value": "true", "roles": ["expectation", "known-issue"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "known-issue", "displayName": "1900, true", "errorMessage": "The century rule is missing", "expected": "true", "actual": "false", "expectedColumn": 2, "actualValue": "false"}
+      ]
+    }
+  },
+  {
     "name": "The index counts cases, not rows",
     "rule": "row-results",
     "input": ["Scenario | Year", "Leap | {2004, 2008}", "Not leap | 2001"],

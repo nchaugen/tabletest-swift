@@ -135,6 +135,10 @@ enum ReportFiles {
             if let compared = outcome.compared, result == .failed || result == .knownIssue {
                 fields.append(("expected", compared.expected.map(YAMLValue.text) ?? .null))
                 fields.append(("actual", compared.actual.map(YAMLValue.text) ?? .null))
+                if let cell = compared.cell {
+                    fields.append(("expectedColumn", .number(cell.column)))
+                    fields.append(("actualValue", value(cell.given)))
+                }
             }
             return YAMLValue.mapping(fields)
         }

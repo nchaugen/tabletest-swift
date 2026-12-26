@@ -1,10 +1,10 @@
 {
   "arguments" : [
     {
-      "value" : "[a, b] | 2 [1.1]"
+      "value" : "[a, b] | 2 [1.2]"
     },
     {
-      "value" : "[a, b] | 2 [1.2]"
+      "value" : "[a, b] | 2 [1.1]"
     }
   ],
   "devices" : [
@@ -18,8 +18,8 @@
       "platform" : "macOS"
     }
   ],
-  "duration" : "Average duration 0,0011 seconds",
-  "durationInSeconds" : 0.0010650157928466797,
+  "duration" : "Average duration 0,00071 seconds",
+  "durationInSeconds" : 0.0007051229476928711,
   "functionName" : "scenarios(_:)",
   "hasMediaAttachments" : false,
   "hasPerformanceMetrics" : false,
@@ -220,8 +220,8 @@
           "nodeType" : "Arguments"
         }
       ],
-      "duration" : "0,00023s",
-      "durationInSeconds" : 0.00023412704467773438,
+      "duration" : "0,00043s",
+      "durationInSeconds" : 0.00043010711669921875,
       "name" : "[a, b] | 2 [1.1]",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
       "nodeType" : "Arguments",
@@ -443,8 +443,8 @@
           }
         }
       ],
-      "duration" : "0,0019s",
-      "durationInSeconds" : 0.001895904541015625,
+      "duration" : "0,00098s",
+      "durationInSeconds" : 0.0009801387786865234,
       "name" : "[a, b] | 2 [1.2]",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
       "nodeType" : "Arguments",

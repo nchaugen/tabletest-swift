@@ -533,7 +533,12 @@
         "caseURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
         "compared" : {
           "actual" : "false",
-          "expected" : "true"
+          "actualValue" : {
+            "kind" : "string",
+            "text" : "false"
+          },
+          "expected" : "true",
+          "expectedColumn" : 3
         },
         "configuration" : {
           "configurationId" : "1",
@@ -589,7 +594,12 @@
         "caseURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
         "compared" : {
           "actual" : "true",
-          "expected" : "false"
+          "actualValue" : {
+            "kind" : "string",
+            "text" : "true"
+          },
+          "expected" : "false",
+          "expectedColumn" : 3
         },
         "configuration" : {
           "configurationId" : "1",
@@ -654,7 +664,12 @@
         "caseURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
         "compared" : {
           "actual" : "1",
-          "expected" : "2"
+          "actualValue" : {
+            "kind" : "string",
+            "text" : "1"
+          },
+          "expected" : "2",
+          "expectedColumn" : 2
         },
         "configuration" : {
           "configurationId" : "1",

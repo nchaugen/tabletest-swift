@@ -3,8 +3,8 @@
 ## [Unreleased]
 
 ### Added
-- An exported report has the two values that a failed `#expect(a == b)` compared, as `expected` and
-  `actual`, when one side is a parameter of the function. See
+- An exported report has the two values that a failed `#expect(a == b)` compared, and the column
+  that the failure is about, when one side is a parameter of the function. See
   [What the report shows](https://github.com/nchaugen/tabletest-swift#what-the-report-shows).
 
 ## [0.5.1] - 2026-12-24

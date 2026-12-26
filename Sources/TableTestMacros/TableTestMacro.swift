@@ -215,7 +215,7 @@ public struct TableTestMacro: PeerMacro {
     private static func comparisonsArgument(of function: FunctionDeclSyntax) -> String {
         let comparisons = ParameterComparison.all(in: function).map { comparison in
             "TableComparison(expected: \(StringLiteralExprSyntax(content: comparison.expected)), "
-                + "actual: \(StringLiteralExprSyntax(content: comparison.actual)))"
+                + "actual: \(StringLiteralExprSyntax(content: comparison.actual)), parameter: \(comparison.parameter))"
         }
         return comparisons.isEmpty ? "" : ",\n            comparisons: [\(comparisons.joined(separator: ", "))]"
     }

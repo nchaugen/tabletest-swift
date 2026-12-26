@@ -758,7 +758,14 @@ so that side is the expected value: in `#expect(Year(year).isLeap == leap)`, it 
 
 Each value is the text that Swift Testing shows for it, so a string has its quotes. A check with
 `try` or `await`, a check in a helper function, and a list of more than ten elements give no
-values. A TableTest Reporter later than 1.8.0 uses the values to show
+values.
+
+The failed case also says which cell the check is about. `expectedColumn` is the position of the
+column of the parameter, from 1, and the scenario column counts. `actualValue` is the value that
+the code gave, as a cell of the table holds a value: a string has no quotes, an enum case is its
+name without the dot, and a list, a set or a dictionary has its elements. For an enum with raw
+values that differ from the names of its cases, `actualValue` is the name of the case. A TableTest
+Reporter later than 1.8.0 uses the two keys to show
 [what changed since an earlier run](https://github.com/nchaugen/tabletest-reporter#showing-what-changed-since-an-earlier-run).
 
 When a table ran on several destinations or configurations, or more than once, each run has its own

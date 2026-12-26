@@ -97,14 +97,18 @@ package struct SourcePlace: Codable, Equatable, Comparable {
 }
 
 /// A check of a table's function that compares a value with a parameter by `==`: the source code
-/// of each side. The table states the parameter, so that side is the expected one.
+/// of each side. The table states the parameter, so that side is the expected one, and the column
+/// of the parameter holds the expected value.
 package struct ReportComparison: Codable, Equatable {
     package let expected: String
     package let actual: String
+    /// The position of the column of the parameter in the table, from 1.
+    package let column: Int
 
-    package init(expected: String, actual: String) {
+    package init(expected: String, actual: String, column: Int) {
         self.expected = expected
         self.actual = actual
+        self.column = column
     }
 }
 
@@ -143,16 +147,21 @@ package struct ReportCell: Codable, Equatable {
 }
 
 /// A cell value of the manifest. It keeps the form of the ``TableValue`` that the table wrote.
-package indirect enum ReportValue: Codable, Equatable {
+package indirect enum ReportValue: Codable, Equatable, Sendable {
     case null
     case string(String)
     case list([ReportValue])
     case set([ReportValue])
     case map([Entry])
 
-    package struct Entry: Codable, Equatable {
+    package struct Entry: Codable, Equatable, Sendable {
         package let key: String
         package let value: ReportValue
+
+        package init(key: String, value: ReportValue) {
+            self.key = key
+            self.value = value
+        }
     }
 
     init(_ value: TableValue) {

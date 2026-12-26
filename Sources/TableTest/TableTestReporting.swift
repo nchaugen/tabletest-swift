@@ -84,20 +84,25 @@ public enum TableTestReporting {
             description: description,
             suiteDescription: suiteDescription, testFunction: ReportManifest.tableTestFunction,
             headers: zip(parsed.headers, columnRoles).map { ReportCell(value: $0, roles: $1) }, rows: rows,
-            comparisons: comparisons.map { ReportComparison(expected: $0.expected, actual: $0.actual) }
+            comparisons: comparisons.map {
+                ReportComparison(expected: $0.expected, actual: $0.actual, column: leading + $0.parameter)
+            }
         )
     }
 }
 
 /// A check in the function of a table that compares a value with a parameter by `==`: the source
-/// code of the parameter, which is the expected side, and of the other side.
+/// code of the parameter, which is the expected side, and of the other side, with the position of
+/// the parameter among the parameters of the function, from 1.
 @_documentation(visibility: private)
 public struct TableComparison: Sendable {
     let expected: String
     let actual: String
+    let parameter: Int
 
-    public init(expected: String, actual: String) {
+    public init(expected: String, actual: String, parameter: Int) {
         self.expected = expected
         self.actual = actual
+        self.parameter = parameter
     }
 }

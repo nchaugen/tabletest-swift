@@ -32,7 +32,10 @@ struct FailedCheck {
         guard let expected = StatedValue(of: expected, givenBy: comparison.expected),
               let actual = StatedValue(of: actual, givenBy: comparison.actual)
         else { return nil }
-        return ComparedValues(expected: expected.text, actual: actual.text)
+        return ComparedValues(
+            expected: expected.text, actual: actual.text,
+            cell: ComparedCell(column: comparison.column, given: actual.cellValue)
+        )
     }
 
     /// The fields of a value follow it in the order of a walk from the value down, but the
@@ -53,10 +56,13 @@ struct FailedCheck {
     }
 }
 
-/// The text that Swift Testing gives for one value of a failed check, or `nil` for a value that
-/// is `nil`.
+/// One value of a failed check: the text that Swift Testing gives for it, or `nil` for a value
+/// that is `nil`, and the same value in the form that a cell of a table holds a value.
+///
+/// Swift Testing puts quotes round a string and a dot before an enum case. A cell has neither.
 private struct StatedValue {
     let text: String?
+    let cellValue: ReportValue
 
     /// The value of a node when the given source code gave it. `nil` when other source code gave
     /// it, when Swift Testing did not evaluate the source code, and when Xcode cut the value.
@@ -64,42 +70,73 @@ private struct StatedValue {
         guard let type = node.details, let stated = node.name.text(after: source) else { return nil }
         if stated == "nil", type.hasPrefix("Swift.Optional<") {
             text = nil
-        } else if let whole = Self.text(stated, of: node) {
-            text = whole
+            cellValue = .null
+        } else if let whole = Self.forms(stated, of: node) {
+            text = whole.text
+            cellValue = whole.cellValue
         } else {
             return nil
         }
     }
 
-    /// The text of a value. For a collection, which Xcode states as a count, it is the list of
-    /// the elements as Swift writes one. `nil` when Xcode cut the elements.
-    private static func text(_ stated: Substring, of node: TestNode) -> String? {
+    private typealias Forms = (text: String, cellValue: ReportValue)
+
+    /// The two forms of a value. For a collection, which Xcode states as a count, the text is the
+    /// list of the elements as Swift writes one. `nil` when Xcode cut the elements.
+    private static func forms(_ stated: Substring, of node: TestNode) -> Forms? {
         let elements = node.directChildren
         guard stated == (elements.count == 1 ? "1 element" : "\(elements.count) elements"),
               elements.enumerated().allSatisfy({ index, element in element.name.hasPrefix("\(index) : ") })
-        else { return String(stated) }
+        else { return (String(stated), cellValue(of: stated, type: node.details)) }
         let isDictionary = node.details?.hasPrefix("Swift.Dictionary<") == true
         var texts: [String] = []
+        var values: [ReportValue] = []
+        var entries: [ReportValue.Entry] = []
         for (index, element) in elements.enumerated() {
             let stated = element.name.dropFirst("\(index) : ".count)
-            guard !element.notesCutElements(stated),
-                  let text = isDictionary ? entryText(of: element) : text(stated, of: element)
-            else { return nil }
-            texts.append(text)
+            guard !element.notesCutElements(stated) else { return nil }
+            if isDictionary {
+                guard let key = fieldForms("key", of: element), let value = fieldForms("value", of: element) else { return nil }
+                texts.append("\(key.text): \(value.text)")
+                entries.append(ReportValue.Entry(key: keyText(of: key), value: value.cellValue))
+            } else {
+                guard let forms = forms(stated, of: element) else { return nil }
+                texts.append(forms.text)
+                values.append(forms.cellValue)
+            }
         }
-        return isDictionary && texts.isEmpty ? "[:]" : "[" + texts.joined(separator: ", ") + "]"
+        let text = isDictionary && texts.isEmpty ? "[:]" : "[" + texts.joined(separator: ", ") + "]"
+        if isDictionary { return (text, .map(entries)) }
+        return (text, node.details?.hasPrefix("Swift.Set<") == true ? .set(values) : .list(values))
     }
 
-    /// An entry of a dictionary as `key: value`. Xcode gives it as a tuple with two fields.
-    private static func entryText(of entry: TestNode) -> String? {
-        guard let key = fieldText("key", of: entry), let value = fieldText("value", of: entry) else { return nil }
-        return "\(key): \(value)"
-    }
-
-    private static func fieldText(_ label: String, of node: TestNode) -> String? {
+    /// A field of a dictionary entry. Xcode gives an entry as a tuple with the fields `key` and
+    /// `value`.
+    private static func fieldForms(_ label: String, of node: TestNode) -> Forms? {
         let prefix = "\(label) : "
         guard let field = node.directChildren.first(where: { $0.name.hasPrefix(prefix) }) else { return nil }
-        return text(field.name.dropFirst(prefix.count), of: field)
+        return forms(field.name.dropFirst(prefix.count), of: field)
+    }
+
+    /// A key of a map in a cell is text. A key that is no text in Swift keeps the text of Swift.
+    private static func keyText(of key: Forms) -> String {
+        if case .string(let text) = key.cellValue { return text }
+        return key.text
+    }
+
+    /// The value of one text in the form of a cell: a string without its quotes, an enum case
+    /// without its dot, and null for `nil`. Any other value keeps its text.
+    private static func cellValue(of stated: Substring, type: String?) -> ReportValue {
+        if stated == "nil", type?.hasPrefix("Swift.Optional<") == true { return .null }
+        if stated.count >= 2, stated.hasPrefix("\""), stated.hasSuffix("\"") {
+            return .string(String(stated.dropFirst().dropLast()))
+        }
+        let name = stated.dropFirst()
+        if stated.hasPrefix("."), name.first.map({ $0.isLetter || $0 == "_" }) == true,
+           name.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }) {
+            return .string(String(name))
+        }
+        return .string(String(stated))
     }
 }
 

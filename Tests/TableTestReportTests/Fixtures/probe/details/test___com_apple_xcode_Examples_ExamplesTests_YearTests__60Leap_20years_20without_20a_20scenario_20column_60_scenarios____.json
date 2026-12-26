@@ -1,10 +1,10 @@
 {
   "arguments" : [
     {
-      "value" : "2023 | false"
+      "value" : "2024 | true"
     },
     {
-      "value" : "2024 | true"
+      "value" : "2023 | false"
     }
   ],
   "devices" : [
@@ -18,8 +18,8 @@
       "platform" : "macOS"
     }
   ],
-  "duration" : "Average duration 0,00094 seconds",
-  "durationInSeconds" : 0.000943303108215332,
+  "duration" : "Average duration 0,0014 seconds",
+  "durationInSeconds" : 0.0013672113418579102,
   "functionName" : "scenarios(_:)",
   "hasMediaAttachments" : false,
   "hasPerformanceMetrics" : false,
@@ -187,8 +187,8 @@
           "nodeType" : "Arguments"
         }
       ],
-      "duration" : "0,000057s",
-      "durationInSeconds" : 5.6743621826171875e-05,
+      "duration" : "0,000075s",
+      "durationInSeconds" : 7.510185241699219e-05,
       "name" : "2024 | true",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
       "nodeType" : "Arguments",
@@ -346,8 +346,8 @@
           "nodeType" : "Arguments"
         }
       ],
-      "duration" : "0,0018s",
-      "durationInSeconds" : 0.0018298625946044922,
+      "duration" : "0,0027s",
+      "durationInSeconds" : 0.002659320831298828,
       "name" : "2023 | false",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
       "nodeType" : "Arguments",

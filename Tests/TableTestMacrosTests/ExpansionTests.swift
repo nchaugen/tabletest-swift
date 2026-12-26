@@ -247,7 +247,7 @@ struct ExpansionTests {
                             source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true),
                             methodName: "knowsALeapYear",
                             title: "Knows a leap year",
-                            comparisons: [TableComparison(expected: "leap", actual: "Year(year).isLeap"), TableComparison(expected: "name", actual: #"Year(year).name(quoted: "\"")"#)]
+                            comparisons: [TableComparison(expected: "leap", actual: "Year(year).isLeap", parameter: 2), TableComparison(expected: "name", actual: #"Year(year).name(quoted: "\"")"#, parameter: 3)]
                         )
                     }
                     #endif

@@ -178,16 +178,19 @@ struct TableTestReportingTests {
         #expect(manifest.place == SourcePlace(file: "YearTests.swift", line: 42))
     }
 
-    @Test("Keeps the checks that compare a value with a parameter")
-    func keepsTheComparisons() throws {
+    @Test("Gives each comparison the column of its parameter", arguments: [
+        (table: "Year | Leap?\n2004 | true", column: 2),
+        (table: "Scenario | Year | Leap?\nA leap year | 2004 | true", column: 3),
+    ])
+    func givesAComparisonTheColumnOfItsParameter(table: String, column: Int) throws {
         let manifest = try TableTestReporting.manifest(
-            table: "Year | Leap?\n2004 | true",
+            table: table,
             parameters: [TableParameter(Int.self), TableParameter(Bool.self)],
             source: Self.source, suite: ["Module", "YearTests"], methodName: "knowsALeapYear", title: "Leap years",
-            comparisons: [TableComparison(expected: "leap", actual: "Year(year).isLeap")]
+            comparisons: [TableComparison(expected: "leap", actual: "Year(year).isLeap", parameter: 2)]
         )
 
-        #expect(manifest.comparisons == [ReportComparison(expected: "leap", actual: "Year(year).isLeap")])
+        #expect(manifest.comparisons == [ReportComparison(expected: "leap", actual: "Year(year).isLeap", column: column)])
     }
 
     @Test("Reads a manifest without comparisons as one with none")
@@ -196,7 +199,7 @@ struct TableTestReportingTests {
             table: "Year\n2004",
             parameters: [TableParameter(Int.self)],
             source: Self.source, suite: ["Module", "YearTests"], methodName: "readsYears", title: "readsYears",
-            comparisons: [TableComparison(expected: "year", actual: "Year(2004).value")]
+            comparisons: [TableComparison(expected: "year", actual: "Year(2004).value", parameter: 1)]
         )
         var json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(manifest)) as? [String: Any])
         json["comparisons"] = nil

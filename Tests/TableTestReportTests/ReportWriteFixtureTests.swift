@@ -171,30 +171,55 @@ struct TableContent: Sendable, Decodable, Equatable {
 
 extension ComparedValues {
     private enum CodingKeys: String, CodingKey {
-        case expected, actual
+        case expected, actual, expectedColumn, actualValue
     }
 
     /// The values of the `expected` and `actual` keys of a fixture object, or `nil` when it has
-    /// neither. A key with the value null states a value that is null.
+    /// neither, with the cell of the keys `expectedColumn` and `actualValue` when it has them. A
+    /// key with the value null states a value that is null.
     fileprivate static func stated(in decoder: any Decoder) throws -> ComparedValues? {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         guard container.contains(.expected) || container.contains(.actual) else { return nil }
         guard container.contains(.expected), container.contains(.actual) else {
             throw FixtureError("A result has only one of the keys expected and actual")
         }
+        guard container.contains(.expectedColumn) == container.contains(.actualValue) else {
+            throw FixtureError("A result has only one of the keys expectedColumn and actualValue")
+        }
+        let cell = try container.decodeIfPresent(Int.self, forKey: .expectedColumn).map { column in
+            ComparedCell(
+                column: column,
+                given: ReportValue(try container.decodeIfPresent(ValueTree.self, forKey: .actualValue) ?? .null)
+            )
+        }
         return ComparedValues(
             expected: try container.decodeIfPresent(String.self, forKey: .expected),
-            actual: try container.decodeIfPresent(String.self, forKey: .actual)
+            actual: try container.decodeIfPresent(String.self, forKey: .actual),
+            cell: cell
         )
     }
 
-    /// The values of the `expected` and `actual` keys that ``ReportFiles`` writes in a row result.
+    /// The values of the `expected` and `actual` keys that ``ReportFiles`` writes in a row result,
+    /// with the cell of the keys `expectedColumn` and `actualValue`.
     fileprivate static func written(in fields: [String: YAMLValue]) throws -> ComparedValues? {
-        guard fields["expected"] != nil || fields["actual"] != nil else { return nil }
+        guard fields["expected"] != nil || fields["actual"] != nil else {
+            guard fields["expectedColumn"] == nil, fields["actualValue"] == nil else {
+                throw FixtureError("A row result names a cell and has no values of the failure")
+            }
+            return nil
+        }
         guard let expected = fields["expected"], let actual = fields["actual"] else {
             throw FixtureError("A row result has only one of the keys expected and actual")
         }
-        return ComparedValues(expected: try text(of: expected), actual: try text(of: actual))
+        return ComparedValues(expected: try text(of: expected), actual: try text(of: actual), cell: try cell(in: fields))
+    }
+
+    private static func cell(in fields: [String: YAMLValue]) throws -> ComparedCell? {
+        switch (fields["expectedColumn"], fields["actualValue"]) {
+        case (nil, nil): return nil
+        case (.number(let column)?, let given?): return ComparedCell(column: column, given: ReportValue(ValueTree(given)))
+        default: throw FixtureError("A row result has only one of the keys expectedColumn and actualValue")
+        }
     }
 
     private static func text(of value: YAMLValue) throws -> String? {
@@ -202,6 +227,19 @@ extension ComparedValues {
         case .text(let text): return text
         case .null: return nil
         default: throw FixtureError("A compared value is not a text: \(value)")
+        }
+    }
+}
+
+extension ReportValue {
+    /// The cell value of a value tree of a fixture.
+    fileprivate init(_ tree: ValueTree) {
+        switch tree {
+        case .string(let text): self = .string(text)
+        case .null: self = .null
+        case .list(let items): self = .list(items.map(ReportValue.init))
+        case .set(let items): self = .set(items.map(ReportValue.init))
+        case .map(let pairs): self = .map(pairs.map { Entry(key: $0.key, value: ReportValue($0.value)) })
         }
     }
 }

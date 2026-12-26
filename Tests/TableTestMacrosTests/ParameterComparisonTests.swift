@@ -7,17 +7,17 @@ import Testing
 /// `func knowsALeapYear(for year: Int, _ leap: Bool) throws`, with the check as its body.
 @Suite("Checks that compare a value with a parameter")
 struct ParameterComparisonTests {
-    @Test("Takes the parameter as the expected side", arguments: [
-        (check: "#expect(Year(year).isLeap == leap)", expected: "leap", actual: "Year(year).isLeap"),
-        (check: "#expect(leap == Year(year).isLeap)", expected: "leap", actual: "Year(year).isLeap"),
-        (check: "try #require(Year(year).isLeap == leap)", expected: "leap", actual: "Year(year).isLeap"),
-        (check: "#expect(Year(year).isLeap == leap, \"The rule is wrong\")", expected: "leap", actual: "Year(year).isLeap"),
-        (check: "if year > 0 { #expect(Year(year).isLeap == leap) }", expected: "leap", actual: "Year(year).isLeap"),
-        (check: "#expect(Year(1900).value == year)", expected: "year", actual: "Year(1900).value"),
-        (check: "#expect(leap == true)", expected: "leap", actual: "true"),
+    @Test("Takes the parameter as the expected side, with its position", arguments: [
+        (check: "#expect(Year(year).isLeap == leap)", expected: "leap", actual: "Year(year).isLeap", parameter: 2),
+        (check: "#expect(leap == Year(year).isLeap)", expected: "leap", actual: "Year(year).isLeap", parameter: 2),
+        (check: "try #require(Year(year).isLeap == leap)", expected: "leap", actual: "Year(year).isLeap", parameter: 2),
+        (check: "#expect(Year(year).isLeap == leap, \"The rule is wrong\")", expected: "leap", actual: "Year(year).isLeap", parameter: 2),
+        (check: "if year > 0 { #expect(Year(year).isLeap == leap) }", expected: "leap", actual: "Year(year).isLeap", parameter: 2),
+        (check: "#expect(Year(1900).value == year)", expected: "year", actual: "Year(1900).value", parameter: 1),
+        (check: "#expect(leap == true)", expected: "leap", actual: "true", parameter: 2),
     ])
-    func takesTheParameterAsExpected(check: String, expected: String, actual: String) {
-        #expect(comparisons(in: check) == [ParameterComparison(expected: expected, actual: actual)])
+    func takesTheParameterAsExpected(check: String, expected: String, actual: String, parameter: Int) {
+        #expect(comparisons(in: check) == [ParameterComparison(expected: expected, actual: actual, parameter: parameter)])
     }
 
     @Test("Finds no comparison in a check of another form", arguments: [
@@ -44,8 +44,8 @@ struct ParameterComparisonTests {
             """
 
         #expect(comparisons(in: body) == [
-            ParameterComparison(expected: "leap", actual: "Year(year).isLeap"),
-            ParameterComparison(expected: "year", actual: "Year(year).value"),
+            ParameterComparison(expected: "leap", actual: "Year(year).isLeap", parameter: 2),
+            ParameterComparison(expected: "year", actual: "Year(year).value", parameter: 1),
         ])
     }
 
@@ -60,7 +60,7 @@ struct ParameterComparisonTests {
             """
 
         #expect(comparisons(in: body) == [
-            ParameterComparison(expected: "leap", actual: "Year(\n        year\n    ).isLeap"),
+            ParameterComparison(expected: "leap", actual: "Year(\n        year\n    ).isLeap", parameter: 2),
         ])
     }
 

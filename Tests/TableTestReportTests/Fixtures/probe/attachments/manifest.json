@@ -5,115 +5,10 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "00000000-0000000000000001",
         "deviceName" : "My Mac",
-        "exportedFileName" : "569FD72B-CC59-49B7-AA96-73DAED2EE6CB.json",
+        "exportedFileName" : "F5CB30EB-2101-479B-B491-A2D6D5599507.json",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_36DF76DF-10E2-4480-B84F-AFA36683379B.json",
-        "timestamp" : 1798312294.407
-      }
-    ],
-    "testIdentifier" : "GreetingTests/greetsByTheHour/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "10A26336-2445-449B-ADD5-1598FCFF82D0.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_C2B6301F-F1D9-40C7-8ECE-0EA28FEB581D.json",
-        "timestamp" : 1798312294.402
-      }
-    ],
-    "testIdentifier" : "ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "5BCB0B0C-4B72-46F0-8F02-8D40BE669DFC.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_C550E59E-C0E1-47F8-8210-F813E864FE32.json",
-        "timestamp" : 1798312294.404
-      }
-    ],
-    "testIdentifier" : "ClosureTests/staysFreshForItsDays/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "8EE2F7C1-90DA-4E42-B063-5FB595D18644.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_47317B9A-686D-4F33-95A1-A1D14743C468.json",
-        "timestamp" : 1798312294.413
-      }
-    ],
-    "testIdentifier" : "ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "C1D742E2-1248-4927-B920-AC75201325A4.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_4A774563-209A-4E12-A255-18A3FA638C88.json",
-        "timestamp" : 1798312294.402
-      }
-    ],
-    "testIdentifier" : "YearTests/knowsALeapYearForEachExample/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "104CE72A-015E-4DEC-85F3-F0E26B5D1840.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_4A986039-4AFD-4CF1-B213-F813C2605668.json",
-        "timestamp" : 1798312294.402
-      }
-    ],
-    "testIdentifier" : "YearTests/knowsALeapYear/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "9D1FCA3D-0316-41F1-91D7-03624D66CC36.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_05AC56AC-27B4-49F8-92D4-8BB2D8D30B2E.json",
-        "timestamp" : 1798312294.404
-      }
-    ],
-    "testIdentifier" : "YearTests/`Leap years without a scenario column`/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/tableTestManifest()"
-  },
-  {
-    "attachments" : [
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "00000000-0000000000000001",
-        "deviceName" : "My Mac",
-        "exportedFileName" : "52EA9C25-0671-402D-9922-01504FB20CBC.json",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_ECD8D5F7-AF36-4495-BFEE-D2FB2F4FBB38.json",
-        "timestamp" : 1798312294.402
+        "suggestedHumanReadableName" : "tabletest-manifest_0_6A3C2DF0-4D7A-4038-A88A-E8050A0F21F9.json",
+        "timestamp" : 1798316182.555
       }
     ],
     "testIdentifier" : "ResultBundleProbe/`Names collide within one row`/tableTestManifest()",
@@ -125,10 +20,25 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "00000000-0000000000000001",
         "deviceName" : "My Mac",
-        "exportedFileName" : "F365CA3F-BCE9-4AE0-A267-98D7F04D6B1A.json",
+        "exportedFileName" : "FE548D57-B47F-47C7-B0AF-0D5DB3C65E5B.json",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_240CD1BF-BFD0-4D21-BEF3-1EE433AD5EE3.json",
-        "timestamp" : 1798312294.402
+        "suggestedHumanReadableName" : "tabletest-manifest_0_3B87F392-3E60-49C2-9381-59A07EE3B696.json",
+        "timestamp" : 1798316182.555
+      }
+    ],
+    "testIdentifier" : "ResultBundleProbe/`Leap year result bundle probe`/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "01E6B513-F61B-4758-9403-4260D4E0E121.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_0E703B8C-469F-4D0D-ADFA-CE9310A117BF.json",
+        "timestamp" : 1798316182.555
       }
     ],
     "testIdentifier" : "ResultBundleProbe/`Disabled table`/tableTestManifest()",
@@ -140,13 +50,103 @@
         "configurationName" : "Test Scheme Action",
         "deviceId" : "00000000-0000000000000001",
         "deviceName" : "My Mac",
-        "exportedFileName" : "7F518819-C22E-4158-A8FD-EEE721B8D8BF.json",
+        "exportedFileName" : "CD1A1599-B716-409A-B4E5-E4B3925E4C96.json",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "tabletest-manifest_0_AF257244-9790-417C-A9A7-66347E7A1F37.json",
-        "timestamp" : 1798312294.407
+        "suggestedHumanReadableName" : "tabletest-manifest_0_E16CF7FE-89DB-4DD6-A22B-9E43A5FCC833.json",
+        "timestamp" : 1798316182.558
       }
     ],
-    "testIdentifier" : "ResultBundleProbe/`Leap year result bundle probe`/tableTestManifest()",
-    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/tableTestManifest()"
+    "testIdentifier" : "ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "8868253B-5924-451D-83A1-77C5A8D925AE.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_F84FB2CD-CDCB-41CE-8B6E-9F9E74984783.json",
+        "timestamp" : 1798316182.556
+      }
+    ],
+    "testIdentifier" : "GreetingTests/greetsByTheHour/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "950C845F-F5FE-4BF4-9E41-04BE9440EC6E.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_A957B6A8-9000-4E3A-9129-B4E769872ABC.json",
+        "timestamp" : 1798316182.558
+      }
+    ],
+    "testIdentifier" : "ClosureTests/staysFreshForItsDays/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "C8B7AE79-146B-41E0-9854-1241081B66CD.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_17406FD9-E5EB-4B7B-A082-9D01485F9C00.json",
+        "timestamp" : 1798316182.556
+      }
+    ],
+    "testIdentifier" : "ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "8A2D0253-E3D3-44AF-B70D-0B7FEA9051F8.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_A5CDFB8E-DE19-49B4-B367-805C41FD7D12.json",
+        "timestamp" : 1798316182.556
+      }
+    ],
+    "testIdentifier" : "YearTests/knowsALeapYear/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "245BF50A-13AE-45D8-A0A3-E0084FDC0353.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_E05E7B0D-C8EE-4254-AB9B-25C135FF1E53.json",
+        "timestamp" : 1798316182.555
+      }
+    ],
+    "testIdentifier" : "YearTests/`Leap years without a scenario column`/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/tableTestManifest()"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "00000000-0000000000000001",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "B20B4C45-3B32-4242-9591-EC5BD9E7B0CF.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "tabletest-manifest_0_72877059-9B0B-4D9E-94D0-C01B00F590D2.json",
+        "timestamp" : 1798316182.559
+      }
+    ],
+    "testIdentifier" : "YearTests/knowsALeapYearForEachExample/tableTestManifest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/tableTestManifest()"
   }
 ]

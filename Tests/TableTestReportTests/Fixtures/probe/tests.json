@@ -20,502 +20,10 @@
                 {
                   "children" : [
                     {
-                      "duration" : "0,0062s",
-                      "durationInSeconds" : 0.006178140640258789,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "GreetingTests/greetsByTheHour/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
                       "children" : [
                         {
-                          "duration" : "0,00008s",
-                          "durationInSeconds" : 8.0108642578125e-05,
-                          "name" : "Afternoon",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00012s",
-                          "durationInSeconds" : 0.00011897087097167969,
-                          "name" : "Morning",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00065s",
-                          "durationInSeconds" : 0.0006508827209472656,
-                          "name" : "No name",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,00028s",
-                      "durationInSeconds" : 0.00028332074483235675,
-                      "name" : "Greets by the hour",
-                      "nodeIdentifier" : "GreetingTests/greetsByTheHour/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "greetsByTheHour",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                }
-              ],
-              "name" : "GreetingTests",
-              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests",
-              "nodeType" : "Test Suite",
-              "result" : "Passed"
-            },
-            {
-              "children" : [
-                {
-                  "children" : [
-                    {
-                      "duration" : "0,0022s",
-                      "durationInSeconds" : 0.0021703243255615234,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,0015s",
-                          "durationInSeconds" : 0.0014982223510742188,
-                          "name" : "cork | 3",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0018s",
-                          "durationInSeconds" : 0.0018301010131835938,
-                          "name" : "glass | 5",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0018s",
-                          "durationInSeconds" : 0.0017549991607666016,
-                          "name" : "screw cap | 5",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,0017s",
-                      "durationInSeconds" : 0.0016944408416748047,
-                      "name" : "Keeps an opened bottle fresh",
-                      "nodeIdentifier" : "ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "keepsAnOpenedBottleFresh",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                },
-                {
-                  "children" : [
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,0013s",
-                          "durationInSeconds" : 0.0013051033020019531,
-                          "name" : "Cork on the fourth day",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0028s",
-                          "durationInSeconds" : 0.0028421878814697266,
-                          "name" : "Cork on the third day",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0033s",
-                          "durationInSeconds" : 0.0033249855041503906,
-                          "name" : "Screw cap, late evening",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0034s",
-                          "durationInSeconds" : 0.0033969879150390625,
-                          "name" : "Screw cap, next morning",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,0027s",
-                      "durationInSeconds" : 0.002717316150665283,
-                      "name" : "Stays fresh for its days",
-                      "nodeIdentifier" : "ClosureTests/staysFreshForItsDays/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
-                      "duration" : "0,00032s",
-                      "durationInSeconds" : 0.00032210350036621094,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "ClosureTests/staysFreshForItsDays/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "staysFreshForItsDays",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                }
-              ],
-              "name" : "ClosureTests",
-              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests",
-              "nodeType" : "Test Suite",
-              "result" : "Passed"
-            },
-            {
-              "children" : [
-                {
-                  "children" : [
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,0062s",
-                          "durationInSeconds" : 0.006173849105834961,
-                          "name" : "After the span",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=391834dc58548d74b2bdf0417c4e089f3d8be77f772dfbbb807ddb543cedc48b",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0004s",
-                          "durationInSeconds" : 0.0003979206085205078,
-                          "name" : "Before its first",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0068s",
-                          "durationInSeconds" : 0.006766080856323242,
-                          "name" : "From its first",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0061s",
-                          "durationInSeconds" : 0.006098270416259766,
-                          "name" : "Inside the span",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00034s",
-                          "durationInSeconds" : 0.00033783912658691406,
-                          "name" : "Ready either way (Readiness = between(2025, 2030))",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=553ebf728dc0653dc2c591bb13c321d84cb6c71f662f7a7a10dca39054d4fde8",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0061s",
-                          "durationInSeconds" : 0.00613713264465332,
-                          "name" : "Ready either way (Readiness = now)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=0650c33b9ac0166e8bee9c8b5dc0f892dec72eadf224a9fbfb7edbf2cd5640ca",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00038s",
-                          "durationInSeconds" : 0.00037789344787597656,
-                          "name" : "Ready now",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,0038s",
-                      "durationInSeconds" : 0.0037555694580078125,
-                      "name" : "Allows the years it is ready",
-                      "nodeIdentifier" : "ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
-                      "duration" : "0,0068s",
-                      "durationInSeconds" : 0.006838321685791016,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "allowsTheYearsItIsReady",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                }
-              ],
-              "name" : "ReadinessTests",
-              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests",
-              "nodeType" : "Test Suite",
-              "result" : "Passed"
-            },
-            {
-              "children" : [
-                {
-                  "children" : [
-                    {
-                      "duration" : "0,0045s",
-                      "durationInSeconds" : 0.004503011703491211,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "YearTests/knowsALeapYearForEachExample/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,000036s",
-                          "durationInSeconds" : 3.600120544433594e-05,
-                          "name" : "Divisible by 4 (Year = 2004)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,000089s",
-                          "durationInSeconds" : 8.893013000488281e-05,
-                          "name" : "Divisible by 4 (Year = 2008)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=1ad6041faf516d0043ca4b91348ab8c8a713496b5b5ce302e0e907e4f7bcbc24",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,000033s",
-                          "durationInSeconds" : 3.314018249511719e-05,
-                          "name" : "Divisible by 4 (Year = 2012)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=18b058689d010062a25cd7fb949b2abfea1757d2de45ca3abdda17db956e506b",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0025s",
-                          "durationInSeconds" : 0.002529144287109375,
-                          "name" : "Divisible by 100, not by 400 (Year = 1900)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,000058s",
-                          "durationInSeconds" : 5.793571472167969e-05,
-                          "name" : "Divisible by 100, not by 400 (Year = 2100)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=0fd922e83d21fc2fda1578059c2012e5b132fbb80fba2be9660eb85d8c3f3404",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0025s",
-                          "durationInSeconds" : 0.002465963363647461,
-                          "name" : "Divisible by 400 (Year = 2000)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0029s",
-                          "durationInSeconds" : 0.002869129180908203,
-                          "name" : "Divisible by 400 (Year = 2400)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=044d15dbf5c3b7e70206179fce34d75eb5ad3d40bca2ba915e9cc6f75293a9a7",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00042s",
-                          "durationInSeconds" : 0.0004189014434814453,
-                          "name" : "Not divisible by 4 (Year = 2001)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00019s",
-                          "durationInSeconds" : 0.0001900196075439453,
-                          "name" : "Not divisible by 4 (Year = 2002)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00026s",
-                          "durationInSeconds" : 0.0002551078796386719,
-                          "name" : "Not divisible by 4 (Year = 2003)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=2335c54ffe3749ceafac20eea51040b4fa52beab7682f26d5d1bb75d1878478b",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,00089s",
-                      "durationInSeconds" : 0.0008944272994995117,
-                      "name" : "Knows a leap year for each example",
-                      "nodeIdentifier" : "YearTests/knowsALeapYearForEachExample/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "knowsALeapYearForEachExample",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                },
-                {
-                  "children" : [
-                    {
-                      "duration" : "0,005s",
-                      "durationInSeconds" : 0.004976034164428711,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "YearTests/knowsALeapYear/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,00039s",
-                          "durationInSeconds" : 0.00039196014404296875,
-                          "name" : "Divisible by 4",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00029s",
-                          "durationInSeconds" : 0.0002949237823486328,
-                          "name" : "Divisible by 100, not by 400",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,0002s",
-                          "durationInSeconds" : 0.0001971721649169922,
-                          "name" : "Divisible by 400",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,00019s",
-                          "durationInSeconds" : 0.00019097328186035156,
-                          "name" : "Not divisible by 4",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,00027s",
-                      "durationInSeconds" : 0.00026875734329223633,
-                      "name" : "Knows a leap year",
-                      "nodeIdentifier" : "YearTests/knowsALeapYear/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "knowsALeapYear",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                },
-                {
-                  "children" : [
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,0018s",
-                          "durationInSeconds" : 0.0018298625946044922,
-                          "name" : "2023 | false",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "duration" : "0,000057s",
-                          "durationInSeconds" : 5.6743621826171875e-05,
-                          "name" : "2024 | true",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        }
-                      ],
-                      "duration" : "0,00094s",
-                      "durationInSeconds" : 0.000943303108215332,
-                      "name" : "Leap years without a scenario column",
-                      "nodeIdentifier" : "YearTests/`Leap years without a scenario column`/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    },
-                    {
-                      "duration" : "0,0027s",
-                      "durationInSeconds" : 0.002651691436767578,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "YearTests/`Leap years without a scenario column`/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "Leap years without a scenario column",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60",
-                  "nodeType" : "Test Suite",
-                  "result" : "Passed"
-                }
-              ],
-              "name" : "YearTests",
-              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests",
-              "nodeType" : "Test Suite",
-              "result" : "Passed"
-            },
-            {
-              "children" : [
-                {
-                  "children" : [
-                    {
-                      "children" : [
-                        {
-                          "duration" : "0,00023s",
-                          "durationInSeconds" : 0.00023412704467773438,
+                          "duration" : "0,00043s",
+                          "durationInSeconds" : 0.00043010711669921875,
                           "name" : "[a, b] | 2 [1.1]",
                           "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
                           "nodeType" : "Arguments",
@@ -532,16 +40,16 @@
                               }
                             }
                           ],
-                          "duration" : "0,0019s",
-                          "durationInSeconds" : 0.001895904541015625,
+                          "duration" : "0,00098s",
+                          "durationInSeconds" : 0.0009801387786865234,
                           "name" : "[a, b] | 2 [1.2]",
                           "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
                           "nodeType" : "Arguments",
                           "result" : "Failed"
                         }
                       ],
-                      "duration" : "0,0011s",
-                      "durationInSeconds" : 0.0010650157928466797,
+                      "duration" : "0,00071s",
+                      "durationInSeconds" : 0.0007051229476928711,
                       "name" : "Names collide within one row",
                       "nodeIdentifier" : "ResultBundleProbe/`Names collide within one row`/scenarios(_:)",
                       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)",
@@ -549,8 +57,8 @@
                       "result" : "Failed"
                     },
                     {
-                      "duration" : "0,0018s",
-                      "durationInSeconds" : 0.0018310546875,
+                      "duration" : "0,00046s",
+                      "durationInSeconds" : 0.0004620552062988281,
                       "name" : "TableTest manifest",
                       "nodeIdentifier" : "ResultBundleProbe/`Names collide within one row`/tableTestManifest()",
                       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/tableTestManifest()",
@@ -566,8 +74,94 @@
                 {
                   "children" : [
                     {
-                      "duration" : "0,0016s",
-                      "durationInSeconds" : 0.00164794921875,
+                      "children" : [
+                        {
+                          "children" : [
+                            {
+                              "name" : "Expectation failed: Year(year).isLeap == leap\nYear(year).isLeap → false\nleap → true",
+                              "nodeType" : "Failure Message",
+                              "sourceLocation" : {
+                                "filePath" : "/path/to/ExamplesTests/ResultBundleProbe.swift",
+                                "lineNumber" : 21
+                              }
+                            }
+                          ],
+                          "duration" : "0,00071s",
+                          "durationInSeconds" : 0.0007092952728271484,
+                          "name" : "Check leap years (Year = 1900)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+                          "nodeType" : "Arguments",
+                          "result" : "Failed"
+                        },
+                        {
+                          "children" : [
+                            {
+                              "name" : "Test case cancelled: Skip this value-set case on purpose",
+                              "nodeType" : "Skip Message"
+                            }
+                          ],
+                          "duration" : "0,0058s",
+                          "durationInSeconds" : 0.005753993988037109,
+                          "name" : "Check leap years (Year = 2000)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=2335c54ffe3749ceafac20eea51040b4fa52beab7682f26d5d1bb75d1878478b",
+                          "nodeType" : "Arguments",
+                          "result" : "Skipped"
+                        },
+                        {
+                          "duration" : "0,00035s",
+                          "durationInSeconds" : 0.0003528594970703125,
+                          "name" : "Check leap years (Year = 2004) [1.1]",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "children" : [
+                            {
+                              "name" : "Expectation failed: Year(year).isLeap == leap\nYear(year).isLeap → true\nleap → false",
+                              "nodeType" : "Failure Message",
+                              "sourceLocation" : {
+                                "filePath" : "/path/to/ExamplesTests/ResultBundleProbe.swift",
+                                "lineNumber" : 21
+                              }
+                            }
+                          ],
+                          "duration" : "0,00081s",
+                          "durationInSeconds" : 0.0008149147033691406,
+                          "name" : "Check leap years (Year = 2004) [2.1]",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Failed"
+                        }
+                      ],
+                      "duration" : "0,0019s",
+                      "durationInSeconds" : 0.0019077658653259277,
+                      "name" : "Leap year result bundle probe",
+                      "nodeIdentifier" : "ResultBundleProbe/`Leap year result bundle probe`/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Failed"
+                    },
+                    {
+                      "duration" : "0,00075s",
+                      "durationInSeconds" : 0.0007538795471191406,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "ResultBundleProbe/`Leap year result bundle probe`/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "Leap year result bundle probe",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60",
+                  "nodeType" : "Test Suite",
+                  "result" : "Failed"
+                },
+                {
+                  "children" : [
+                    {
+                      "duration" : "0,00096s",
+                      "durationInSeconds" : 0.0009601116180419922,
                       "name" : "TableTest manifest",
                       "nodeIdentifier" : "ResultBundleProbe/`Disabled table`/tableTestManifest()",
                       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Disabled%20table%60/tableTestManifest()",
@@ -592,98 +186,504 @@
                   "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Disabled%20table%60",
                   "nodeType" : "Test Suite",
                   "result" : "Passed"
-                },
-                {
-                  "children" : [
-                    {
-                      "children" : [
-                        {
-                          "children" : [
-                            {
-                              "name" : "Expectation failed: Year(year).isLeap == leap\nYear(year).isLeap → false\nleap → true",
-                              "nodeType" : "Failure Message",
-                              "sourceLocation" : {
-                                "filePath" : "/path/to/ExamplesTests/ResultBundleProbe.swift",
-                                "lineNumber" : 21
-                              }
-                            }
-                          ],
-                          "duration" : "0,00025s",
-                          "durationInSeconds" : 0.0002512931823730469,
-                          "name" : "Check leap years (Year = 1900)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
-                          "nodeType" : "Arguments",
-                          "result" : "Failed"
-                        },
-                        {
-                          "children" : [
-                            {
-                              "name" : "Test case cancelled: Skip this value-set case on purpose",
-                              "nodeType" : "Skip Message"
-                            }
-                          ],
-                          "duration" : "0,00063s",
-                          "durationInSeconds" : 0.0006337165832519531,
-                          "name" : "Check leap years (Year = 2000)",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=2335c54ffe3749ceafac20eea51040b4fa52beab7682f26d5d1bb75d1878478b",
-                          "nodeType" : "Arguments",
-                          "result" : "Skipped"
-                        },
-                        {
-                          "duration" : "0,00031s",
-                          "durationInSeconds" : 0.0003120899200439453,
-                          "name" : "Check leap years (Year = 2004) [1.1]",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
-                          "nodeType" : "Arguments",
-                          "result" : "Passed"
-                        },
-                        {
-                          "children" : [
-                            {
-                              "name" : "Expectation failed: Year(year).isLeap == leap\nYear(year).isLeap → true\nleap → false",
-                              "nodeType" : "Failure Message",
-                              "sourceLocation" : {
-                                "filePath" : "/path/to/ExamplesTests/ResultBundleProbe.swift",
-                                "lineNumber" : 21
-                              }
-                            }
-                          ],
-                          "duration" : "0,00019s",
-                          "durationInSeconds" : 0.00019478797912597656,
-                          "name" : "Check leap years (Year = 2004) [2.1]",
-                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
-                          "nodeType" : "Arguments",
-                          "result" : "Failed"
-                        }
-                      ],
-                      "duration" : "0,00035s",
-                      "durationInSeconds" : 0.00034797191619873047,
-                      "name" : "Leap year result bundle probe",
-                      "nodeIdentifier" : "ResultBundleProbe/`Leap year result bundle probe`/scenarios(_:)",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)",
-                      "nodeType" : "Test Case",
-                      "result" : "Failed"
-                    },
-                    {
-                      "duration" : "0,009s",
-                      "durationInSeconds" : 0.008980035781860352,
-                      "name" : "TableTest manifest",
-                      "nodeIdentifier" : "ResultBundleProbe/`Leap year result bundle probe`/tableTestManifest()",
-                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/tableTestManifest()",
-                      "nodeType" : "Test Case",
-                      "result" : "Passed"
-                    }
-                  ],
-                  "name" : "Leap year result bundle probe",
-                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60",
-                  "nodeType" : "Test Suite",
-                  "result" : "Failed"
                 }
               ],
               "name" : "Result bundle probe",
               "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe",
               "nodeType" : "Test Suite",
               "result" : "Failed"
+            },
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "duration" : "0,0029s",
+                      "durationInSeconds" : 0.002892017364501953,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,00055s",
+                          "durationInSeconds" : 0.0005528926849365234,
+                          "name" : "After the span",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=391834dc58548d74b2bdf0417c4e089f3d8be77f772dfbbb807ddb543cedc48b",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0003s",
+                          "durationInSeconds" : 0.0003001689910888672,
+                          "name" : "Before its first",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00052s",
+                          "durationInSeconds" : 0.0005178451538085938,
+                          "name" : "From its first",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00052s",
+                          "durationInSeconds" : 0.0005228519439697266,
+                          "name" : "Inside the span",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00019s",
+                          "durationInSeconds" : 0.000186920166015625,
+                          "name" : "Ready either way (Readiness = between(2025, 2030))",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=553ebf728dc0653dc2c591bb13c321d84cb6c71f662f7a7a10dca39054d4fde8",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00044s",
+                          "durationInSeconds" : 0.00043582916259765625,
+                          "name" : "Ready either way (Readiness = now)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=0650c33b9ac0166e8bee9c8b5dc0f892dec72eadf224a9fbfb7edbf2cd5640ca",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00027s",
+                          "durationInSeconds" : 0.0002658367156982422,
+                          "name" : "Ready now",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,0004s",
+                      "durationInSeconds" : 0.0003974778311593192,
+                      "name" : "Allows the years it is ready",
+                      "nodeIdentifier" : "ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "allowsTheYearsItIsReady",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests/allowsTheYearsItIsReady",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "ReadinessTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ReadinessTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "duration" : "0,01s",
+                      "durationInSeconds" : 0.010397911071777344,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "GreetingTests/greetsByTheHour/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,001s",
+                          "durationInSeconds" : 0.0009951591491699219,
+                          "name" : "Afternoon",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00096s",
+                          "durationInSeconds" : 0.0009629726409912109,
+                          "name" : "Morning",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0033s",
+                          "durationInSeconds" : 0.003303050994873047,
+                          "name" : "No name",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,0018s",
+                      "durationInSeconds" : 0.0017537275950113933,
+                      "name" : "Greets by the hour",
+                      "nodeIdentifier" : "GreetingTests/greetsByTheHour/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "greetsByTheHour",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "GreetingTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,0024s",
+                          "durationInSeconds" : 0.002435922622680664,
+                          "name" : "Cork on the fourth day",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0023s",
+                          "durationInSeconds" : 0.0023081302642822266,
+                          "name" : "Cork on the third day",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0031s",
+                          "durationInSeconds" : 0.003117084503173828,
+                          "name" : "Screw cap, late evening",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0032s",
+                          "durationInSeconds" : 0.003244161605834961,
+                          "name" : "Screw cap, next morning",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,0028s",
+                      "durationInSeconds" : 0.00277632474899292,
+                      "name" : "Stays fresh for its days",
+                      "nodeIdentifier" : "ClosureTests/staysFreshForItsDays/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0,003s",
+                      "durationInSeconds" : 0.0029859542846679688,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "ClosureTests/staysFreshForItsDays/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "staysFreshForItsDays",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/staysFreshForItsDays",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "duration" : "0,0024s",
+                      "durationInSeconds" : 0.002415180206298828,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,0026s",
+                          "durationInSeconds" : 0.0026361942291259766,
+                          "name" : "cork | 3",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00017s",
+                          "durationInSeconds" : 0.0001659393310546875,
+                          "name" : "glass | 5",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0026s",
+                          "durationInSeconds" : 0.0025658607482910156,
+                          "name" : "screw cap | 5",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,0018s",
+                      "durationInSeconds" : 0.0017893314361572266,
+                      "name" : "Keeps an opened bottle fresh",
+                      "nodeIdentifier" : "ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "keepsAnOpenedBottleFresh",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests/keepsAnOpenedBottleFresh",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "ClosureTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/ClosureTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,00032s",
+                          "durationInSeconds" : 0.00032329559326171875,
+                          "name" : "Divisible by 4",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00035s",
+                          "durationInSeconds" : 0.0003521442413330078,
+                          "name" : "Divisible by 100, not by 400",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0026s",
+                          "durationInSeconds" : 0.0025527477264404297,
+                          "name" : "Divisible by 400",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00024s",
+                          "durationInSeconds" : 0.0002410411834716797,
+                          "name" : "Not divisible by 4",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,00087s",
+                      "durationInSeconds" : 0.000867307186126709,
+                      "name" : "Knows a leap year",
+                      "nodeIdentifier" : "YearTests/knowsALeapYear/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0,0028s",
+                      "durationInSeconds" : 0.002771139144897461,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "YearTests/knowsALeapYear/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "knowsALeapYear",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYear",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "duration" : "0,00095s",
+                      "durationInSeconds" : 0.0009450912475585938,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "YearTests/`Leap years without a scenario column`/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,0027s",
+                          "durationInSeconds" : 0.002659320831298828,
+                          "name" : "2023 | false",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,000075s",
+                          "durationInSeconds" : 7.510185241699219e-05,
+                          "name" : "2024 | true",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,0014s",
+                      "durationInSeconds" : 0.0013672113418579102,
+                      "name" : "Leap years without a scenario column",
+                      "nodeIdentifier" : "YearTests/`Leap years without a scenario column`/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "Leap years without a scenario column",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/%60Leap%20years%20without%20a%20scenario%20column%60",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "duration" : "0,0067s",
+                      "durationInSeconds" : 0.00672602653503418,
+                      "name" : "TableTest manifest",
+                      "nodeIdentifier" : "YearTests/knowsALeapYearForEachExample/tableTestManifest()",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/tableTestManifest()",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    },
+                    {
+                      "children" : [
+                        {
+                          "duration" : "0,0057s",
+                          "durationInSeconds" : 0.005733966827392578,
+                          "name" : "Divisible by 4 (Year = 2004)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0057s",
+                          "durationInSeconds" : 0.005706787109375,
+                          "name" : "Divisible by 4 (Year = 2008)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=1ad6041faf516d0043ca4b91348ab8c8a713496b5b5ce302e0e907e4f7bcbc24",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0058s",
+                          "durationInSeconds" : 0.005789041519165039,
+                          "name" : "Divisible by 4 (Year = 2012)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=18b058689d010062a25cd7fb949b2abfea1757d2de45ca3abdda17db956e506b",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0058s",
+                          "durationInSeconds" : 0.005802154541015625,
+                          "name" : "Divisible by 100, not by 400 (Year = 1900)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0065s",
+                          "durationInSeconds" : 0.0065038204193115234,
+                          "name" : "Divisible by 100, not by 400 (Year = 2100)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=0fd922e83d21fc2fda1578059c2012e5b132fbb80fba2be9660eb85d8c3f3404",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0063s",
+                          "durationInSeconds" : 0.0062732696533203125,
+                          "name" : "Divisible by 400 (Year = 2000)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=0902273898c615b9a33636abdae05602410f12cc0d35e663887e9cbb006d4208",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0057s",
+                          "durationInSeconds" : 0.005743980407714844,
+                          "name" : "Divisible by 400 (Year = 2400)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=044d15dbf5c3b7e70206179fce34d75eb5ad3d40bca2ba915e9cc6f75293a9a7",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,00026s",
+                          "durationInSeconds" : 0.0002620220184326172,
+                          "name" : "Not divisible by 4 (Year = 2001)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,0002s",
+                          "durationInSeconds" : 0.0001952648162841797,
+                          "name" : "Not divisible by 4 (Year = 2002)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        },
+                        {
+                          "duration" : "0,000038s",
+                          "durationInSeconds" : 3.814697265625e-05,
+                          "name" : "Not divisible by 4 (Year = 2003)",
+                          "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)?args=2335c54ffe3749ceafac20eea51040b4fa52beab7682f26d5d1bb75d1878478b",
+                          "nodeType" : "Arguments",
+                          "result" : "Passed"
+                        }
+                      ],
+                      "duration" : "0,0042s",
+                      "durationInSeconds" : 0.004204845428466797,
+                      "name" : "Knows a leap year for each example",
+                      "nodeIdentifier" : "YearTests/knowsALeapYearForEachExample/scenarios(_:)",
+                      "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample/scenarios(_:)",
+                      "nodeType" : "Test Case",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "name" : "knowsALeapYearForEachExample",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests/knowsALeapYearForEachExample",
+                  "nodeType" : "Test Suite",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "YearTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/YearTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
             }
           ],
           "name" : "ExamplesTests",
