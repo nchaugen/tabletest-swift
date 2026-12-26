@@ -93,7 +93,7 @@ package enum ResultBundleExport {
         let runs = tableTest.runs.filter { $0.context == context }
         let fallback = TestRun(
             device: device, configuration: configuration, attempt: 1, attemptName: "First Run",
-            identity: nil, xcodeDisplayName: nil, caseURL: nil, status: .notRun, message: nil
+            identity: nil, xcodeDisplayName: nil, caseURL: nil, status: .notRun, message: nil, failedCheck: nil
         )
         let planned = Set(manifest.rows.flatMap { row in row.cases.map { CaseIdentity(row: row.index, number: $0.number) } })
         guard runs.compactMap(\.identity).allSatisfy(planned.contains) else {
@@ -103,7 +103,10 @@ package enum ResultBundleExport {
             starts.append(starts[starts.count - 1] + row.cases.count)
         }
         let outcomes = try zip(manifest.rows, firstInvocations).flatMap { row, firstInvocation in
-            try self.outcomes(for: row, testURL: tableTest.url, firstInvocation: firstInvocation, runs: runs, fallback: fallback)
+            try self.outcomes(
+                for: row, comparisons: manifest.comparisons, testURL: tableTest.url, firstInvocation: firstInvocation,
+                runs: runs, fallback: fallback
+            )
         }
         let byAttempt = outcomes.isEmpty ? [1: []] : Dictionary(grouping: outcomes, by: \.attempt)
         return byAttempt.keys.sorted().map { number in
@@ -201,8 +204,11 @@ package enum ResultBundleExport {
         return manifest
     }
 
+    /// The outcome of each case of a row, on each attempt. A failure has the two values of its
+    /// check when the check is one of the comparisons of the table's function.
     private static func outcomes(
-        for row: ReportRow, testURL: String?, firstInvocation: Int, runs: [TestRun], fallback: TestRun
+        for row: ReportRow, comparisons: [ReportComparison], testURL: String?, firstInvocation: Int, runs: [TestRun],
+        fallback: TestRun
     ) throws -> [CaseOutcome] {
         let caseRuns = Dictionary(grouping: runs.filter { $0.identity?.row == row.index }, by: \.identity)
         let rowRuns = runs.filter { $0.identity == nil }
@@ -218,7 +224,7 @@ package enum ResultBundleExport {
                     displayName: entry.displayName, xcodeDisplayName: run.xcodeDisplayName,
                     device: run.device, configuration: run.configuration, attempt: run.attempt, attemptName: run.attemptName,
                     status: run.status, testURL: testURL, caseURL: run.caseURL, message: run.message,
-                    compared: nil
+                    compared: run.failedCheck?.comparedValues(among: comparisons)
                 )
             }
         }

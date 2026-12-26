@@ -137,6 +137,7 @@ struct TestNode: Decodable {
         case repetition = "Repetition"
         case skipped = "Skip Message"
         case testRun = "Test Case Run"
+        case expression = "Expression"
     }
 
     let nodeType: String
@@ -185,6 +186,8 @@ struct TestRun {
     let caseURL: String?
     let status: CaseStatus
     let message: String?
+    /// The check that failed, when the failure of the run states the values of one.
+    let failedCheck: FailedCheck?
 
     var context: RunContext {
         RunContext(deviceID: device.id, configurationName: configuration.name)
@@ -256,7 +259,8 @@ extension TestDetails {
         return [TestRun(
             device: device, configuration: configuration, attempt: path.attempt, attemptName: path.attemptName,
             identity: path.identity, xcodeDisplayName: path.xcodeDisplayName, caseURL: node.nodeIdentifierURL,
-            status: path.identity != nil || status == .skipped ? status : .unknown, message: diagnostic?.name
+            status: path.identity != nil || status == .skipped ? status : .unknown, message: diagnostic?.name,
+            failedCheck: diagnostic.flatMap(FailedCheck.init(statedBy:))
         )]
     }
 

@@ -1,10 +1,10 @@
 {
   "arguments" : [
     {
-      "value" : "No name"
+      "value" : "Afternoon"
     },
     {
-      "value" : "Afternoon"
+      "value" : "No name"
     },
     {
       "value" : "Morning"
@@ -21,8 +21,8 @@
       "platform" : "macOS"
     }
   ],
-  "duration" : "Average duration 0,00056 seconds",
-  "durationInSeconds" : 0.0005619525909423828,
+  "duration" : "Average duration 0,00028 seconds",
+  "durationInSeconds" : 0.00028332074483235675,
   "functionName" : "scenarios(_:)",
   "hasMediaAttachments" : false,
   "hasPerformanceMetrics" : false,
@@ -248,8 +248,8 @@
           "nodeType" : "Arguments"
         }
       ],
-      "duration" : "0,00052s",
-      "durationInSeconds" : 0.0005180835723876953,
+      "duration" : "0,00008s",
+      "durationInSeconds" : 8.0108642578125e-05,
       "name" : "Afternoon",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
       "nodeType" : "Arguments",
@@ -465,8 +465,8 @@
           "nodeType" : "Arguments"
         }
       ],
-      "duration" : "0,00059s",
-      "durationInSeconds" : 0.0005929470062255859,
+      "duration" : "0,00012s",
+      "durationInSeconds" : 0.00011897087097167969,
       "name" : "Morning",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=e61b9f584dbe27741cef6e9ee440831d7d94470c0871b0871541f0308916efea",
       "nodeType" : "Arguments",
@@ -682,8 +682,8 @@
           "nodeType" : "Arguments"
         }
       ],
-      "duration" : "0,00057s",
-      "durationInSeconds" : 0.0005748271942138672,
+      "duration" : "0,00065s",
+      "durationInSeconds" : 0.0006508827209472656,
       "name" : "No name",
       "nodeIdentifierURL" : "test://com.apple.xcode/Examples/ExamplesTests/GreetingTests/greetsByTheHour/scenarios(_:)?args=51ad5c36f38fc1f146295801f5d2db92ebddab58bf285e6b9ae54b50b843374f",
       "nodeType" : "Arguments",

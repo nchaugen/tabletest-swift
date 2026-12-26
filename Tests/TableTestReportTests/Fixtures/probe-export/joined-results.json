@@ -82,7 +82,7 @@
       "ExamplesTests",
       "ClosureTests"
     ],
-    "title" : "keepsAnOpenedBottleFresh"
+    "title" : "Keeps an opened bottle fresh"
   },
   {
     "cases" : [
@@ -192,7 +192,7 @@
       "ExamplesTests",
       "ClosureTests"
     ],
-    "title" : "staysFreshForItsDays"
+    "title" : "Stays fresh for its days"
   },
   {
     "cases" : [
@@ -377,7 +377,7 @@
       "ExamplesTests",
       "ReadinessTests"
     ],
-    "title" : "allowsTheYearsItIsReady"
+    "title" : "Allows the years it is ready"
   },
   {
     "cases" : [
@@ -462,7 +462,7 @@
       "ExamplesTests",
       "GreetingTests"
     ],
-    "title" : "greetsByTheHour"
+    "title" : "Greets by the hour"
   },
   {
     "cases" : [
@@ -531,6 +531,10 @@
         "attemptName" : "First Run",
         "caseNumber" : 2,
         "caseURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "compared" : {
+          "actual" : "false",
+          "expected" : "true"
+        },
         "configuration" : {
           "configurationId" : "1",
           "configurationName" : "Test Scheme Action"
@@ -583,6 +587,10 @@
         "attemptName" : "First Run",
         "caseNumber" : 1,
         "caseURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Leap%20year%20result%20bundle%20probe%60/scenarios(_:)?args=af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+        "compared" : {
+          "actual" : "true",
+          "expected" : "false"
+        },
         "configuration" : {
           "configurationId" : "1",
           "configurationName" : "Test Scheme Action"
@@ -644,6 +652,10 @@
         "attemptName" : "First Run",
         "caseNumber" : 2,
         "caseURL" : "test://com.apple.xcode/Examples/ExamplesTests/ResultBundleProbe/%60Names%20collide%20within%20one%20row%60/scenarios(_:)?args=49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+        "compared" : {
+          "actual" : "1",
+          "expected" : "2"
+        },
         "configuration" : {
           "configurationId" : "1",
           "configurationName" : "Test Scheme Action"
@@ -841,7 +853,7 @@
       "ExamplesTests",
       "YearTests"
     ],
-    "title" : "knowsALeapYear"
+    "title" : "Knows a leap year"
   },
   {
     "cases" : [
@@ -1101,6 +1113,6 @@
       "ExamplesTests",
       "YearTests"
     ],
-    "title" : "knowsALeapYearForEachExample"
+    "title" : "Knows a leap year for each example"
   }
 ]

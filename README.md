@@ -751,6 +751,16 @@ the `skipped` role. A case with a [known issue](#known-issues), from a marker or
 `withKnownIssue`, has the status and the role `known-issue`, with its reason. A TableTest Reporter
 before 1.8.0 shows both as failed cases.
 
+A failed case has the two values that its check compared, as `expected` and `actual`. A case with
+a known issue has them too. Write the check in the `@TableTest` function as `#expect(a == b)` or
+`#require(a == b)`, with a parameter of the function as one side. The table states the parameter,
+so that side is the expected value: in `#expect(Year(year).isLeap == leap)`, it is `leap`.
+
+Each value is the text that Swift Testing shows for it, so a string has its quotes. A check with
+`try` or `await`, a check in a helper function, and a list of more than ten elements give no
+values. A TableTest Reporter later than 1.8.0 uses the values to show
+[what changed since an earlier run](https://github.com/nchaugen/tabletest-reporter#showing-what-changed-since-an-earlier-run).
+
 When a table ran on several destinations or configurations, or more than once, each run has its own
 page. `joined-results.json`, beside the YAML, holds the case names, outcomes, destinations,
 configurations and attempts.

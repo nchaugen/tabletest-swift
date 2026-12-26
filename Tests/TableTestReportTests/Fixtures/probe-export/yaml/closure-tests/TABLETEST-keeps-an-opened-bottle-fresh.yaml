@@ -1,7 +1,7 @@
 formatVersion: 1
 methodName: "keepsAnOpenedBottleFresh"
 slug: "keeps-an-opened-bottle-fresh"
-title: "keepsAnOpenedBottleFresh"
+title: "Keeps an opened bottle fresh"
 description: "A cell names an enum case by its raw value, when the enum has text raw values."
 headers: [{"value": "Closure", "roles": []}, {"value": "Fresh days?", "roles": ["expectation"]}]
 rows: [[{"value": "cork", "roles": ["passed"]}, {"value": "3", "roles": ["expectation", "passed"]}], [{"value": "screw cap", "roles": ["passed"]}, {"value": "5", "roles": ["expectation", "passed"]}], [{"value": "glass", "roles": ["passed"]}, {"value": "5", "roles": ["expectation", "passed"]}]]

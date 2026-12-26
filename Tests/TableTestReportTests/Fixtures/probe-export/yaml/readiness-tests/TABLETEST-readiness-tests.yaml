@@ -2,4 +2,4 @@ formatVersion: 1
 className: "ExamplesTests.Cellar.ReadinessTests"
 slug: "readiness-tests"
 title: "ReadinessTests"
-tableTests: [{"path": "TABLETEST-allows-the-years-it-is-ready.yaml", "methodName": "allowsTheYearsItIsReady", "slug": "allows-the-years-it-is-ready"}]
+tableTests: [{"path": "TABLETEST-allows-the-years-it-is-ready.yaml", "methodName": "allowsTheYearsItIsReady", "slug": "allows-the-years-it-is-ready", "position": 1}]

@@ -2,4 +2,4 @@ formatVersion: 1
 className: "ExamplesTests.YearTests"
 slug: "year-tests"
 title: "YearTests"
-tableTests: [{"path": "TABLETEST-leap-years-without-a-scenario-column.yaml", "methodName": "knowsALeapYearByRow", "slug": "leap-years-without-a-scenario-column"}, {"path": "TABLETEST-knows-a-leap-year.yaml", "methodName": "knowsALeapYear", "slug": "knows-a-leap-year"}, {"path": "TABLETEST-knows-a-leap-year-for-each-example.yaml", "methodName": "knowsALeapYearForEachExample", "slug": "knows-a-leap-year-for-each-example"}]
+tableTests: [{"path": "TABLETEST-leap-years-without-a-scenario-column.yaml", "methodName": "knowsALeapYearByRow", "slug": "leap-years-without-a-scenario-column", "position": 2}, {"path": "TABLETEST-knows-a-leap-year.yaml", "methodName": "knowsALeapYear", "slug": "knows-a-leap-year", "position": 1}, {"path": "TABLETEST-knows-a-leap-year-for-each-example.yaml", "methodName": "knowsALeapYearForEachExample", "slug": "knows-a-leap-year-for-each-example", "position": 3}]
