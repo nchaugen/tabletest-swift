@@ -9,14 +9,14 @@ public enum TableTestReporting {
     /// Records the source table and planned cases without running the test body or its traits.
     public static func recordManifest(
         table: String, parameters: [TableParameter], source: TableSource, methodName: String, title: String,
-        description: String? = nil, suiteDescription: String? = nil
+        description: String? = nil, suiteDescription: String? = nil, comparisons: [TableComparison] = []
     ) throws {
         let test = try #require(Test.current)
         let manifest = try manifest(
             table: table, parameters: parameters, source: source,
             suite: [test.id.moduleName] + test.id.nameComponents.dropLast(2),
             folders: folders(ofFile: source.filePath, module: test.id.moduleName), methodName: methodName, title: title,
-            description: description, suiteDescription: suiteDescription
+            description: description, suiteDescription: suiteDescription, comparisons: comparisons
         )
         let data = try JSONEncoder().encode(manifest)
         Attachment.record(String(decoding: data, as: UTF8.self), named: "tabletest-manifest.json")
@@ -42,7 +42,7 @@ public enum TableTestReporting {
     static func manifest(
         table: String, parameters: [TableParameter], source: TableSource,
         suite: [String], folders: [String] = [], methodName: String, title: String, description: String? = nil,
-        suiteDescription: String? = nil
+        suiteDescription: String? = nil, comparisons: [TableComparison] = []
     ) throws -> ReportManifest {
         let parsed = try TableParser.parse(table)
         let layout = try parsed.columnLayout(parameterCount: parameters.count)
@@ -83,7 +83,21 @@ public enum TableTestReporting {
             suite: suite, folders: folders, place: place(of: source), methodName: methodName, title: title,
             description: description,
             suiteDescription: suiteDescription, testFunction: ReportManifest.tableTestFunction,
-            headers: zip(parsed.headers, columnRoles).map { ReportCell(value: $0, roles: $1) }, rows: rows
+            headers: zip(parsed.headers, columnRoles).map { ReportCell(value: $0, roles: $1) }, rows: rows,
+            comparisons: comparisons.map { ReportComparison(expected: $0.expected, actual: $0.actual) }
         )
+    }
+}
+
+/// A check in the function of a table that compares a value with a parameter by `==`: the source
+/// code of the parameter, which is the expected side, and of the other side.
+@_documentation(visibility: private)
+public struct TableComparison: Sendable {
+    let expected: String
+    let actual: String
+
+    public init(expected: String, actual: String) {
+        self.expected = expected
+        self.actual = actual
     }
 }

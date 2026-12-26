@@ -178,6 +178,34 @@ struct TableTestReportingTests {
         #expect(manifest.place == SourcePlace(file: "YearTests.swift", line: 42))
     }
 
+    @Test("Keeps the checks that compare a value with a parameter")
+    func keepsTheComparisons() throws {
+        let manifest = try TableTestReporting.manifest(
+            table: "Year | Leap?\n2004 | true",
+            parameters: [TableParameter(Int.self), TableParameter(Bool.self)],
+            source: Self.source, suite: ["Module", "YearTests"], methodName: "knowsALeapYear", title: "Leap years",
+            comparisons: [TableComparison(expected: "leap", actual: "Year(year).isLeap")]
+        )
+
+        #expect(manifest.comparisons == [ReportComparison(expected: "leap", actual: "Year(year).isLeap")])
+    }
+
+    @Test("Reads a manifest without comparisons as one with none")
+    func readsAManifestWithoutComparisons() throws {
+        let manifest = try TableTestReporting.manifest(
+            table: "Year\n2004",
+            parameters: [TableParameter(Int.self)],
+            source: Self.source, suite: ["Module", "YearTests"], methodName: "readsYears", title: "readsYears",
+            comparisons: [TableComparison(expected: "year", actual: "Year(2004).value")]
+        )
+        var json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(manifest)) as? [String: Any])
+        json["comparisons"] = nil
+
+        let decoded = try JSONDecoder().decode(ReportManifest.self, from: JSONSerialization.data(withJSONObject: json))
+
+        #expect(decoded.comparisons == [])
+    }
+
     @Test("Reads a manifest without folders as one in the target folder")
     func readsAManifestWithoutFolders() throws {
         let manifest = try TableTestReporting.manifest(

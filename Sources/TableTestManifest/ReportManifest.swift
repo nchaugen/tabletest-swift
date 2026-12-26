@@ -23,12 +23,15 @@ package struct ReportManifest: Codable, Equatable {
     package let testFunction: String
     package let headers: [ReportCell]
     package let rows: [ReportRow]
+    /// The checks of the function that compare a value with a parameter, or none in a manifest of
+    /// an earlier version.
+    package let comparisons: [ReportComparison]
 
     package init(
         suite: [String], folders: [String] = [], place: SourcePlace? = nil, methodName: String, title: String,
         description: String? = nil,
         suiteDescription: String? = nil, testFunction: String,
-        headers: [ReportCell], rows: [ReportRow]
+        headers: [ReportCell], rows: [ReportRow], comparisons: [ReportComparison] = []
     ) {
         self.suite = suite
         self.folders = folders
@@ -40,15 +43,18 @@ package struct ReportManifest: Codable, Equatable {
         self.testFunction = testFunction
         self.headers = headers
         self.rows = rows
+        self.comparisons = comparisons
     }
 }
 
 extension ReportManifest {
     private enum CodingKeys: String, CodingKey {
         case version, suite, folders, place, methodName, title, description, suiteDescription, testFunction, headers, rows
+        case comparisons
     }
 
-    /// Reads a manifest of an earlier version too, whose tables have no folders and no place.
+    /// Reads a manifest of an earlier version too, whose tables have no folders, no place and no
+    /// comparisons.
     package init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
@@ -61,7 +67,8 @@ extension ReportManifest {
             suiteDescription: try container.decodeIfPresent(String.self, forKey: .suiteDescription),
             testFunction: try container.decode(String.self, forKey: .testFunction),
             headers: try container.decode([ReportCell].self, forKey: .headers),
-            rows: try container.decode([ReportRow].self, forKey: .rows)
+            rows: try container.decode([ReportRow].self, forKey: .rows),
+            comparisons: try container.decodeIfPresent([ReportComparison].self, forKey: .comparisons) ?? []
         )
         version = try container.decode(Int.self, forKey: .version)
     }
@@ -86,6 +93,18 @@ package struct SourcePlace: Codable, Equatable, Comparable {
     /// The name of the file without `.swift`, because the `+` of an extension file sorts before a dot.
     private var typeName: Substring {
         file.hasSuffix(".swift") ? file.dropLast(".swift".count) : file[...]
+    }
+}
+
+/// A check of a table's function that compares a value with a parameter by `==`: the source code
+/// of each side. The table states the parameter, so that side is the expected one.
+package struct ReportComparison: Codable, Equatable {
+    package let expected: String
+    package let actual: String
+
+    package init(expected: String, actual: String) {
+        self.expected = expected
+        self.actual = actual
     }
 }
 

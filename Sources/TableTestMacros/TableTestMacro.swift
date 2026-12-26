@@ -113,7 +113,7 @@ public struct TableTestMacro: PeerMacro {
                     try TableTestReporting.recordManifest(
                     \(raw: indentingLinesAfterTheFirst(of: tableArguments, by: 8)),
                         methodName: \(StringLiteralExprSyntax(content: name.withoutBackticks)),
-                        title: \(raw: title)\(raw: descriptionArgument(of: declaration))\(raw: suiteDescriptionArgument(in: context))
+                        title: \(raw: title)\(raw: descriptionArgument(of: declaration))\(raw: suiteDescriptionArgument(in: context))\(raw: comparisonsArgument(of: function))
                     )
                 }
                 #endif
@@ -208,6 +208,16 @@ public struct TableTestMacro: PeerMacro {
               let text = type.leadingTrivia.docCommentText
         else { return "" }
         return ",\n            suiteDescription: \(StringLiteralExprSyntax(content: text))"
+    }
+
+    /// The `comparisons:` argument of the manifest call: the checks of the function that compare a
+    /// value with a parameter, or nothing when it has none.
+    private static func comparisonsArgument(of function: FunctionDeclSyntax) -> String {
+        let comparisons = ParameterComparison.all(in: function).map { comparison in
+            "TableComparison(expected: \(StringLiteralExprSyntax(content: comparison.expected)), "
+                + "actual: \(StringLiteralExprSyntax(content: comparison.actual)))"
+        }
+        return comparisons.isEmpty ? "" : ",\n            comparisons: [\(comparisons.joined(separator: ", "))]"
     }
 
     /// The test's title as a raw identifier, so Xcode shows the title. Else the function's own

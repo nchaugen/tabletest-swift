@@ -215,6 +215,63 @@ struct ExpansionTests {
         )
     }
 
+    @Test("Passes the checks that compare a value with a parameter")
+    func passesTheComparisons() {
+        assertTableTestExpansion(
+            """
+            struct YearTests {
+                @TableTest(\"\"\"
+                    Year | Leap? | Name?
+                    2004 | true  | MMIV
+                    \"\"\")
+                static func knowsALeapYear(year: Int, leap: Bool, name: String) {
+                    #expect(Year(year).isLeap == leap)
+                    #expect(name == Year(year).name(quoted: "\\""))
+                }
+            }
+            """,
+            expandedSource: ##"""
+            struct YearTests {
+                static func knowsALeapYear(year: Int, leap: Bool, name: String) {
+                    #expect(Year(year).isLeap == leap)
+                    #expect(name == Year(year).name(quoted: "\""))
+                }
+
+                struct __tabletest_knowsALeapYear {
+                    #if TABLETEST_REPORTING
+                    @Test("TableTest manifest")
+                    func tableTestManifest() throws {
+                        try TableTestReporting.recordManifest(
+                            table: "Year | Leap? | Name?\n2004 | true  | MMIV",
+                            parameters: [TableParameter((Int).self), TableParameter((Bool).self), TableParameter((String).self)],
+                            source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true),
+                            methodName: "knowsALeapYear",
+                            title: "Knows a leap year",
+                            comparisons: [TableComparison(expected: "leap", actual: "Year(year).isLeap"), TableComparison(expected: "name", actual: #"Year(year).name(quoted: "\"")"#)]
+                        )
+                    }
+                    #endif
+
+                    @Test("Knows a leap year", arguments: try TableTestRows.make(
+                    table: "Year | Leap? | Name?\n2004 | true  | MMIV",
+                    parameters: [TableParameter((Int).self), TableParameter((Bool).self), TableParameter((String).self)],
+                    source: TableSource(fileID: "TestModule/test.swift", filePath: "test.swift", line: 2, column: 16, indentation: 8, isMultiline: true)
+                    ))
+                    func scenarios(_ row: TableTestRow) throws {
+                        do {
+                            try TableTestRows.run(row) {
+                                try YearTests.knowsALeapYear(year: row.decode(0, as: (Int).self), leap: row.decode(1, as: (Bool).self), name: row.decode(2, as: (String).self))
+                            }
+                        } catch let error as TableCellError {
+                            Issue.record(error, sourceLocation: error.sourceLocation)
+                        }
+                    }
+                }
+            }
+            """##
+        )
+    }
+
     @Test("Passes the doc comment of the enclosing type as the suite description")
     func passesTheSuiteDocComment() {
         assertTableTestExpansion(
