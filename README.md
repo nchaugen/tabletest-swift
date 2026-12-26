@@ -856,11 +856,18 @@ The tests run the fixtures of `tabletest-spec` from copies in this repo:
 | slug | `Tests/TableTestReportTests/Fixtures/spec/slug/` |
 | report-write | `Tests/TableTestReportTests/Fixtures/spec/report-write/` |
 
-A `SPEC_COMMIT` file beside each copy names the spec commit of the copy. To update the copies
-from a `tabletest-spec` checkout beside this repo:
+A `SPEC_VERSION` file beside each copy names the spec version of the copy. To copy the
+fixtures of a version of the spec:
 
 ```sh
-scripts/sync-fixtures.sh
+scripts/sync-fixtures.sh 0.1.0
+```
+
+For work on a change of the spec, copy from a `tabletest-spec` checkout. `SPEC_VERSION` then
+names the commit of the checkout:
+
+```sh
+TABLETEST_SPEC=../tabletest-spec scripts/sync-fixtures.sh
 ```
 
 `scripts/check-plugin.sh` checks the command plugin in a package that depends on this repo.
