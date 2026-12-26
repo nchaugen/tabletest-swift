@@ -1,0 +1,6 @@
+# The manifest of the Swift Package Index: it builds and hosts the DocC of these targets.
+# The first target is the landing page.
+version: 1
+builder:
+  configs:
+    - documentation_targets: [TableTest, TableTestParser, TableTestFormat]
