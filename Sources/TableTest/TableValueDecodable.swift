@@ -14,7 +14,8 @@ public typealias TableMapEntry = TableTestParser.TableMapEntry
 /// Every `Decodable` type already converts from a cell. Conform to this protocol when a type
 /// needs its own reading of a list, a set or a map; for a text form, such as `12.50 EUR`,
 /// conform to ``TableTextDecodable``. When a type conforms to both this protocol and `Decodable`,
-/// this one decides. ``TableValue/converted(to:)`` converts each part with the library's rules.
+/// this one decides. ``TableTestParser/TableValue/converted(to:)`` converts each part with the
+/// library's rules.
 ///
 /// ```swift
 /// extension Pantry: TableValueDecodable {

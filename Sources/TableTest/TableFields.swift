@@ -38,7 +38,7 @@ extension TableValue {
     }
 }
 
-/// The entries of a map cell, read by key inside ``TableValue/readingFields(_:)``.
+/// The entries of a map cell, read by key inside ``TableTestParser/TableValue/readingFields(_:)``.
 public struct TableFields {
     private let entries: [TableMapEntry]
     fileprivate var readKeys: Set<String> = []

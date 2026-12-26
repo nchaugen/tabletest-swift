@@ -229,7 +229,7 @@ public struct TableTestRow: Sendable, CustomTestStringConvertible, CustomTestArg
     /// What the known-issue marker above the row says, or `nil` when the row has none.
     let knownIssue: KnownIssueMark?
 
-    /// The ``caseName``, followed by `[row.case]` when another case of the table has the same
+    /// The name of the case, followed by `[row.case]` when another case of the table has the same
     /// name, as in `Divisible by 4 (Year = 2004) [2.1]`.
     public var testDescription: String {
         sharesName ? "\(caseName) [\(index).\(caseNumber)]" : caseName
