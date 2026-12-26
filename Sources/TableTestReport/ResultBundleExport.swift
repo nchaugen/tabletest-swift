@@ -217,7 +217,8 @@ package enum ResultBundleExport {
                     rowIndex: row.index, caseNumber: entry.number, invocationIndex: firstInvocation + offset,
                     displayName: entry.displayName, xcodeDisplayName: run.xcodeDisplayName,
                     device: run.device, configuration: run.configuration, attempt: run.attempt, attemptName: run.attemptName,
-                    status: run.status, testURL: testURL, caseURL: run.caseURL, message: run.message
+                    status: run.status, testURL: testURL, caseURL: run.caseURL, message: run.message,
+                    compared: nil
                 )
             }
         }
@@ -268,6 +269,8 @@ struct CaseOutcome: Encodable {
     let testURL: String?
     let caseURL: String?
     let message: String?
+    /// The values that the failure of the case compared, or `nil` when it states none.
+    let compared: ComparedValues?
 
     var completed: Bool { status.completed }
     var failed: Bool { status == .failed }

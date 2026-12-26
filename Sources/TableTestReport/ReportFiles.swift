@@ -132,6 +132,10 @@ enum ReportFiles {
                 ("displayName", .text(outcome.displayName))
             ]
             if let message = outcome.message { fields.append(("errorMessage", .text(message))) }
+            if let compared = outcome.compared, result == .failed || result == .knownIssue {
+                fields.append(("expected", compared.expected.map(YAMLValue.text) ?? .null))
+                fields.append(("actual", compared.actual.map(YAMLValue.text) ?? .null))
+            }
             return YAMLValue.mapping(fields)
         }
         return [

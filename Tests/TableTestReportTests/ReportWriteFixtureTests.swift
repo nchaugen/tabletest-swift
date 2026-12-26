@@ -52,6 +52,20 @@ struct ReportWriteFixture: Sendable, Decodable, CustomTestStringConvertible {
         let name: String
         let outcome: String
         let message: String?
+        /// The two values that the failure states, or `nil` when it states none.
+        let compared: ComparedValues?
+
+        private enum CodingKeys: String, CodingKey {
+            case name, outcome, message
+        }
+
+        init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            name = try container.decode(String.self, forKey: .name)
+            outcome = try container.decode(String.self, forKey: .outcome)
+            message = try container.decodeIfPresent(String.self, forKey: .message)
+            compared = try ComparedValues.stated(in: decoder)
+        }
 
         var status: CaseStatus {
             get throws {
@@ -100,7 +114,7 @@ struct ReportWriteFixture: Sendable, Decodable, CustomTestStringConvertible {
                 rowIndex: testCase.row, caseNumber: testCase.number, invocationIndex: offset + 1,
                 displayName: result.name, xcodeDisplayName: nil, device: device, configuration: configuration,
                 attempt: 1, attemptName: "", status: try result.status, testURL: nil, caseURL: nil,
-                message: result.message
+                message: result.message, compared: result.compared
             )
         }
     }
@@ -136,6 +150,59 @@ struct TableContent: Sendable, Decodable, Equatable {
         let status: String
         let displayName: String
         let errorMessage: String?
+        /// The `expected` and `actual` keys of the result, or `nil` when it has neither.
+        let compared: ComparedValues?
+
+        private enum CodingKeys: String, CodingKey {
+            case rowIndex, passed, status, displayName, errorMessage
+        }
+
+        init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            rowIndex = try container.decode(Int.self, forKey: .rowIndex)
+            passed = try container.decode(Bool.self, forKey: .passed)
+            status = try container.decode(String.self, forKey: .status)
+            displayName = try container.decode(String.self, forKey: .displayName)
+            errorMessage = try container.decodeIfPresent(String.self, forKey: .errorMessage)
+            compared = try ComparedValues.stated(in: decoder)
+        }
+    }
+}
+
+extension ComparedValues {
+    private enum CodingKeys: String, CodingKey {
+        case expected, actual
+    }
+
+    /// The values of the `expected` and `actual` keys of a fixture object, or `nil` when it has
+    /// neither. A key with the value null states a value that is null.
+    fileprivate static func stated(in decoder: any Decoder) throws -> ComparedValues? {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        guard container.contains(.expected) || container.contains(.actual) else { return nil }
+        guard container.contains(.expected), container.contains(.actual) else {
+            throw FixtureError("A result has only one of the keys expected and actual")
+        }
+        return ComparedValues(
+            expected: try container.decodeIfPresent(String.self, forKey: .expected),
+            actual: try container.decodeIfPresent(String.self, forKey: .actual)
+        )
+    }
+
+    /// The values of the `expected` and `actual` keys that ``ReportFiles`` writes in a row result.
+    fileprivate static func written(in fields: [String: YAMLValue]) throws -> ComparedValues? {
+        guard fields["expected"] != nil || fields["actual"] != nil else { return nil }
+        guard let expected = fields["expected"], let actual = fields["actual"] else {
+            throw FixtureError("A row result has only one of the keys expected and actual")
+        }
+        return ComparedValues(expected: try text(of: expected), actual: try text(of: actual))
+    }
+
+    private static func text(of value: YAMLValue) throws -> String? {
+        switch value {
+        case .text(let text): return text
+        case .null: return nil
+        default: throw FixtureError("A compared value is not a text: \(value)")
+        }
     }
 }
 
@@ -182,6 +249,7 @@ extension TableContent.RowResult {
         self.status = status
         self.displayName = displayName
         if case .text(let message) = fields["errorMessage"] { errorMessage = message } else { errorMessage = nil }
+        compared = try ComparedValues.written(in: fields)
     }
 }
 

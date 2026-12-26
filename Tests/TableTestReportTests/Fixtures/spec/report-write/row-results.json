@@ -120,6 +120,60 @@
     }
   },
   {
+    "name": "A failed case has the two values that the assertion compared",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, true", "outcome": "failed", "message": "expected: true\nbut was: false", "expected": "true", "actual": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "1900", "roles": ["failed"]}, {"value": "true", "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "1900, true", "errorMessage": "expected: true\nbut was: false", "expected": "true", "actual": "false"}
+      ]
+    }
+  },
+  {
+    "name": "A compared value that is null is null, not text",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "1900 |"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, null", "outcome": "failed", "message": "expected: null\nbut was: false", "expected": null, "actual": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "1900", "roles": ["failed"]}, {"value": null, "roles": ["expectation", "failed"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "failed", "displayName": "1900, null", "errorMessage": "expected: null\nbut was: false", "expected": null, "actual": "false"}
+      ]
+    }
+  },
+  {
+    "name": "A known issue has its reason and the values of its failure",
+    "rule": "row-results",
+    "input": ["Year | Leap?", "1900 | true"],
+    "parameters": ["value", "value"],
+    "results": [
+      {"name": "1900, true", "outcome": "known-issue", "message": "The century rule is missing", "expected": "true", "actual": "false"}
+    ],
+    "expect": {
+      "headers": [{"value": "Year", "roles": []}, {"value": "Leap?", "roles": ["expectation"]}],
+      "rows": [
+        [{"value": "1900", "roles": ["known-issue"]}, {"value": "true", "roles": ["expectation", "known-issue"]}]
+      ],
+      "rowResults": [
+        {"rowIndex": 1, "passed": false, "status": "known-issue", "displayName": "1900, true", "errorMessage": "The century rule is missing", "expected": "true", "actual": "false"}
+      ]
+    }
+  },
+  {
     "name": "The index counts cases, not rows",
     "rule": "row-results",
     "input": ["Scenario | Year", "Leap | {2004, 2008}", "Not leap | 2001"],
