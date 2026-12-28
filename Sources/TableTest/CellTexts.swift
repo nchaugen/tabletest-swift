@@ -12,9 +12,9 @@ enum CellTexts {
     /// list, a set and a map have the texts of their elements. A shown text that two values share
     /// says nothing, so it is left out.
     static func byShownText(of type: Any.Type, cells: [TableValue]) -> [String: String] {
-        let pairs = elementTypes(of: type).flatMap { pairs(of: $0, cells: cells) }
-        return Dictionary(grouping: pairs, by: \.shown).compactMapValues { pairs in
-            let texts = Set(pairs.map(\.cell))
+        let shownValues = elementTypes(of: type).flatMap { pairs(of: $0, cells: cells) }
+        return Dictionary(grouping: shownValues, by: \.shown).compactMapValues { sameShownText in
+            let texts = Set(sameShownText.map(\.cell))
             return texts.count == 1 ? texts.first : nil
         }
     }
