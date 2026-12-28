@@ -42,6 +42,8 @@ public struct TableSource: Sendable {
 /// One parameter of the function that a table is attached to.
 @_documentation(visibility: private)
 public struct TableParameter: Sendable {
+    /// The type of the parameter, or `nil` where only its set rule matters.
+    let type: Any.Type?
     /// Whether the parameter takes a whole set cell, rather than one test case for each element.
     let takesSet: Bool
     /// The roles that the test declares for the parameter's column.
@@ -50,10 +52,11 @@ public struct TableParameter: Sendable {
     /// The parameter of a type. It takes a set when its type is a `SetAlgebra` type, such as
     /// `Set` or an `OptionSet`, or ``TableValue``, or an optional of one (SPEC 3.6).
     public init<T>(_ type: T.Type, roles: [TableColumnRole] = []) {
-        self.init(takesSet: Self.holdsASet(T.self), roles: roles)
+        self.init(type: T.self, takesSet: Self.holdsASet(T.self), roles: roles)
     }
 
-    init(takesSet: Bool, roles: [TableColumnRole] = []) {
+    init(type: Any.Type? = nil, takesSet: Bool, roles: [TableColumnRole] = []) {
+        self.type = type
         self.takesSet = takesSet
         self.roles = roles
     }

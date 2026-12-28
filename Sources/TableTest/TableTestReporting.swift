@@ -84,8 +84,15 @@ public enum TableTestReporting {
             description: description,
             suiteDescription: suiteDescription, testFunction: ReportManifest.tableTestFunction,
             headers: zip(parsed.headers, columnRoles).map { ReportCell(value: $0, roles: $1) }, rows: rows,
-            comparisons: comparisons.map {
-                ReportComparison(expected: $0.expected, actual: $0.actual, column: leading + $0.parameter)
+            comparisons: comparisons.map { comparison in
+                let column = leading + comparison.parameter
+                let type = parameters[comparison.parameter - 1].type
+                return ReportComparison(
+                    expected: comparison.expected, actual: comparison.actual, column: column,
+                    cellTexts: type.map { type in
+                        CellTexts.byShownText(of: type, cells: parsed.rows.map { $0.cells[column - 1].value })
+                    } ?? [:]
+                )
             }
         )
     }

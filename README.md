@@ -757,14 +757,16 @@ a known issue has them too. Write the check in the `@TableTest` function as `#ex
 so that side is the expected value: in `#expect(Year(year).isLeap == leap)`, it is `leap`.
 
 Each value is the text that Swift Testing shows for it, so a string has its quotes. A check with
-`try` or `await`, a check in a helper function, and a list of more than ten elements give no
-values.
+`try` or `await`, and a check in a helper function, give no values. Neither does a dictionary of
+more than ten elements, or a longer list of values that are not text, numbers or enum cases. A
+list of more than ten elements also has no values in a case with a known issue that has a reason.
 
 The failed case also says which cell the check is about. `expectedColumn` is the position of the
 column of the parameter, from 1, and the scenario column counts. `actualValue` is the value that
 the code gave, as a cell of the table holds a value: a string has no quotes, an enum case is its
-name without the dot, and a list, a set or a dictionary has its elements. For an enum with raw
-values that differ from the names of its cases, `actualValue` is the name of the case. A TableTest
+raw value or its name, as the cells of the column write it, and a list, a set or a dictionary has
+its elements. For an enum with raw values and no `CaseIterable`, a case that no cell of the column
+holds is its name. A TableTest
 Reporter later than 1.8.0 uses the two keys to show
 [what changed since an earlier run](https://github.com/nchaugen/tabletest-reporter#showing-what-changed-since-an-earlier-run).
 

@@ -105,7 +105,7 @@ extension TableValueDecoding {
     }
 
     /// The raw value of a case as it reads in a cell, or `nil` for an enum with no raw value.
-    private static func rawValueText(of enumCase: Any) -> String? {
+    static func rawValueText(of enumCase: Any) -> String? {
         (enumCase as? any RawRepresentable).map { "\($0.rawValue)" }
     }
 
@@ -124,16 +124,23 @@ extension TableValueDecoding {
 
 /// A Swift collection whose elements convert through ``TableValueDecoding/instance(of:from:)``.
 protocol EnumCollection {
+    /// The types of the values that the collection holds.
+    static var elementTypes: [Any.Type] { get }
+
     init(converting value: TableValue) throws
 }
 
 extension Optional: EnumCollection {
+    static var elementTypes: [Any.Type] { [Wrapped.self] }
+
     init(converting value: TableValue) throws {
         self = value == .null ? nil : .some(try TableValueDecoding.convert(value, to: Wrapped.self))
     }
 }
 
 extension Array: EnumCollection {
+    static var elementTypes: [Any.Type] { [Element.self] }
+
     init(converting value: TableValue) throws {
         self = try value.elements(convertingTo: Self.self).map {
             try TableValueDecoding.convert($0, to: Element.self)
@@ -142,6 +149,8 @@ extension Array: EnumCollection {
 }
 
 extension Set: EnumCollection {
+    static var elementTypes: [Any.Type] { [Element.self] }
+
     init(converting value: TableValue) throws {
         self = Set(try [Element](converting: value))
         try TableValueDecoding.refuseMergedElements(self, of: value, as: Self.self)
@@ -162,6 +171,8 @@ extension Dictionary: MapCollection {
 }
 
 extension Dictionary: EnumCollection {
+    static var elementTypes: [Any.Type] { [Key.self, Value.self] }
+
     init(converting value: TableValue) throws {
         guard case .map(let entries) = value else {
             throw TableValueConversionError("Cannot convert `\(value.tableText)` to \(typeName(Self.self))")

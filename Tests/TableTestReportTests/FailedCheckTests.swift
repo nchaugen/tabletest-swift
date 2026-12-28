@@ -152,16 +152,87 @@ struct FailedCheckTests {
         #expect(compared(in: check, by: ReportComparison(expected: "output", actual: "sorted(input)", column: 2))?.expected == collection.text)
     }
 
-    @Test("States no values when the bundle cuts the elements of a list")
-    func statesNoValuesForACutList() throws {
-        let shown = (0..<10).map { element($0, String($0), "Swift.Int") }
-        let cut = element(10, "(110 out of 120 elements omitted for brevity)", "Swift.String")
-        let check = try failure(
-            value("sorted(input) : 0 elements", "Swift.Array<Swift.Int>"),
-            value("output : 11 elements", "Swift.Array<Swift.Int>", shown + [cut])
+    @Test("Gives an enum case as a cell writes it", arguments: [
+        (scenario: "A case", given: value("made : .glutenFree", "Shop.Label"), cell: .string("gluten-free")),
+        (scenario: "A case with a text of its own", given: value("made : Free of nuts", "Shop.Label"), cell: .string("no-nuts")),
+        (scenario: "A case that the manifest does not hold", given: value("made : .vegan", "Shop.Label"), cell: .string("vegan")),
+        (scenario: "A string with the text of a case",
+         given: value("made : \".glutenFree\"", "Swift.String"), cell: .string(".glutenFree")),
+        (scenario: "An element of a list",
+         given: value("made : 1 element", "Swift.Array<Shop.Label>", [element(0, ".glutenFree", "Shop.Label")]),
+         cell: .list([.string("gluten-free")])),
+        (scenario: "A key of a dictionary",
+         given: value("made : 1 element", "Swift.Dictionary<Shop.Label, Swift.Int>", [
+             element(0, "(key: .glutenFree, value: 1)", "(key: Shop.Label, value: Swift.Int)", [
+                 value("key : .glutenFree", "Shop.Label"), value("value : 1", "Swift.Int"),
+             ]),
+         ]),
+         cell: .map([ReportValue.Entry(key: "gluten-free", value: .string("1"))])),
+    ] as [CellCase])
+    func givesAnEnumCaseAsACellWritesIt(_ example: CellCase) throws {
+        let check = try failure(example.given, value("wanted : 0", "Swift.Int"))
+        let comparison = ReportComparison(
+            expected: "wanted", actual: "made", column: 2,
+            cellTexts: [".glutenFree": "gluten-free", "Free of nuts": "no-nuts"]
         )
 
-        #expect(compared(in: check, by: ReportComparison(expected: "output", actual: "sorted(input)", column: 2)) == nil)
+        #expect(cell(in: check, by: comparison)?.given == example.cell)
+    }
+
+    /// Xcode lists the first ten elements of a collection and the number that it left out. Only the
+    /// message of the failure has the others.
+    @Test("Takes a list that the bundle cuts from the message", arguments: [
+        (scenario: "Numbers", type: "Swift.Int", shown: (0..<10).map(String.init),
+         message: "made → [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\nwanted → []",
+         text: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]", cell: (0..<12).map { .string(String($0)) }),
+        (scenario: "Strings that hold a comma and a bracket", type: "Swift.String", shown: (0..<10).map { "\"n, \($0)]\"" },
+         message: "made → [\((0..<12).map { "\"n, \($0)]\"" }.joined(separator: ", "))]\nwanted → []",
+         text: "[\((0..<12).map { "\"n, \($0)]\"" }.joined(separator: ", "))]", cell: (0..<12).map { .string("n, \($0)]") }),
+        (scenario: "A comment after the last side", type: "Swift.Int", shown: (0..<10).map(String.init),
+         message: "wanted → []\nmade → [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]: Not [0, 1]",
+         text: "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]", cell: (0..<12).map { .string(String($0)) }),
+        (scenario: "Enum cases, with their type in the message", type: "Shop.Size", shown: (0..<10).map { ".s\($0)" },
+         message: "made → [\((0..<12).map { "Shop.Size.s\($0)" }.joined(separator: ", "))]\nwanted → []",
+         text: "[\((0..<12).map { ".s\($0)" }.joined(separator: ", "))]", cell: (0..<12).map { .string("s\($0)") }),
+    ] as [CutCase])
+    func takesACutListFromTheMessage(_ example: CutCase) throws {
+        let check = try cutFailure(of: example)
+        let comparison = ReportComparison(expected: "wanted", actual: "made", column: 2)
+
+        #expect(compared(in: check, by: comparison) == ComparedValues(expected: "[]", actual: example.text))
+        #expect(cell(in: check, by: comparison)?.given == .list(example.cell))
+    }
+
+    @Test("States no values for a cut list that the message does not confirm", arguments: [
+        (scenario: "A known issue, whose message is its reason", type: "Swift.Int", shown: (0..<10).map(String.init),
+         message: "The old rule", text: "", cell: []),
+        (scenario: "Another number of elements", type: "Swift.Int", shown: (0..<10).map(String.init),
+         message: "made → [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nwanted → []", text: "", cell: []),
+        (scenario: "Other elements", type: "Swift.Int", shown: (0..<10).map(String.init),
+         message: "made → [9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\nwanted → []", text: "", cell: []),
+        (scenario: "Elements that hold the separator", type: "Shop.Pair", shown: (0..<10).map { "(\($0), 1)" },
+         message: "made → [\((0..<12).map { "(\($0), 1)" }.joined(separator: ", "))]\nwanted → []", text: "", cell: []),
+    ] as [CutCase])
+    func statesNoValuesForAnUnconfirmedList(_ example: CutCase) throws {
+        let check = try cutFailure(of: example)
+
+        #expect(compared(in: check, by: ReportComparison(expected: "wanted", actual: "made", column: 2)) == nil)
+    }
+
+    @Test("States no values for a dictionary that the bundle cuts")
+    func statesNoValuesForACutDictionary() throws {
+        let shown = (0..<10).map { index in
+            element(index, "(key: \(index), value: 1)", "(key: Swift.Int, value: Swift.Int)", [
+                value("key : \(index)", "Swift.Int"), value("value : 1", "Swift.Int"),
+            ])
+        }
+        let check = try failure(
+            message: "Expectation failed: made == wanted\nmade → [0: 1, 1: 1]\nwanted → [:]",
+            value("made : 11 elements", "Swift.Dictionary<Swift.Int, Swift.Int>", shown + [Self.twoOmitted]),
+            value("wanted : 0 elements", "Swift.Dictionary<Swift.Int, Swift.Int>")
+        )
+
+        #expect(compared(in: check, by: ReportComparison(expected: "wanted", actual: "made", column: 2)) == nil)
     }
 
     @Test("Reads source code of several lines, with any white space")
@@ -185,6 +256,7 @@ struct FailedCheckTests {
     }
 
     typealias CellCase = (scenario: String, given: [String: any Sendable], cell: ReportValue)
+    typealias CutCase = (scenario: String, type: String, shown: [String], message: String, text: String, cell: [ReportValue])
     typealias CollectionCase = (scenario: String, type: String, elements: [[String: any Sendable]], text: String)
 
     /// The texts of the two values, without the cell.
@@ -197,10 +269,22 @@ struct FailedCheckTests {
         FailedCheck(statedBy: failure)?.comparedValues(among: [comparison])?.cell
     }
 
+    private static let twoOmitted = element(10, "(2 out of 12 elements omitted for brevity)", "Swift.String")
+
+    /// A failed `made == wanted` where `made` has twelve elements and `wanted` has none.
+    private func cutFailure(of example: CutCase) throws -> TestNode {
+        let type = "Swift.Array<\(example.type)>"
+        let shown = example.shown.enumerated().map { element($0, $1, example.type) }
+        return try failure(
+            message: "Expectation failed: made == wanted\n\(example.message)",
+            value("made : 11 elements", type, shown + [Self.twoOmitted]), value("wanted : 0 elements", type)
+        )
+    }
+
     /// The node of a failed check with the values that Xcode lists for it.
-    private func failure(_ values: [String: any Sendable]...) throws -> TestNode {
+    private func failure(message: String = "Expectation failed", _ values: [String: any Sendable]...) throws -> TestNode {
         try node([
-            "nodeType": "Test Case Run", "name": "Expectation failed", "result": "Failed",
+            "nodeType": "Test Case Run", "name": message, "result": "Failed",
             "children": [["nodeType": "Expression", "name": "Results", "children": values] as [String: any Sendable]],
         ])
     }

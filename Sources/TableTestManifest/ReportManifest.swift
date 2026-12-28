@@ -104,12 +104,29 @@ package struct ReportComparison: Codable, Equatable {
     package let actual: String
     /// The position of the column of the parameter in the table, from 1.
     package let column: Int
+    /// How a cell of the column writes a value, by the text that Swift Testing shows for it, as
+    /// `gluten-free` for `.glutenFree`. It has the values whose two texts can differ by more than
+    /// quotes and a dot, and none in a manifest of an earlier version.
+    package let cellTexts: [String: String]
 
-    package init(expected: String, actual: String, column: Int) {
+    package init(expected: String, actual: String, column: Int, cellTexts: [String: String] = [:]) {
         self.expected = expected
         self.actual = actual
         self.column = column
+        self.cellTexts = cellTexts
     }
+
+    package init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            expected: try container.decode(String.self, forKey: .expected),
+            actual: try container.decode(String.self, forKey: .actual),
+            column: try container.decode(Int.self, forKey: .column),
+            cellTexts: try container.decodeIfPresent([String: String].self, forKey: .cellTexts) ?? [:]
+        )
+    }
+
+    private enum CodingKeys: String, CodingKey { case expected, actual, column, cellTexts }
 }
 
 package struct ReportRow: Codable, Equatable {

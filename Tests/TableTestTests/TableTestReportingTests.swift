@@ -193,6 +193,48 @@ struct TableTestReportingTests {
         #expect(manifest.comparisons == [ReportComparison(expected: "leap", actual: "Year(year).isLeap", column: column)])
     }
 
+    @Test("States how a cell writes each case of an enum with text raw values", arguments: [
+        (scenario: "Every case of an enum with a case list", parameter: TableParameter(Allergen.self), cell: "tree nuts",
+         texts: [".treeNuts": "tree nuts", ".milk": "milk"]),
+        (scenario: "The cases of the table without a case list", parameter: TableParameter(Spot.self), cell: "top-shelf",
+         texts: [".topShelf": "top-shelf"]),
+        (scenario: "An optional", parameter: TableParameter(Spot?.self), cell: "top-shelf", texts: [".topShelf": "top-shelf"]),
+        (scenario: "The elements of a list", parameter: TableParameter([Spot].self), cell: "[top-shelf, floor]",
+         texts: [".topShelf": "top-shelf", ".floor": "floor"]),
+        (scenario: "The keys and values of a map", parameter: TableParameter([Spot: [Allergen]].self), cell: "[top-shelf: [milk]]",
+         texts: [".topShelf": "top-shelf", ".treeNuts": "tree nuts", ".milk": "milk"]),
+        (scenario: "A value set", parameter: TableParameter(Spot.self), cell: "{top-shelf, floor}",
+         texts: [".topShelf": "top-shelf", ".floor": "floor"]),
+        (scenario: "An enum with a text of its own", parameter: TableParameter(Storage.self), cell: "cold-room",
+         texts: ["Storage in the cold": "cold-room"]),
+        (scenario: "An enum with number raw values", parameter: TableParameter(Priority.self), cell: "2", texts: [".high": "2"]),
+        (scenario: "Two cases with one text", parameter: TableParameter(Alike.self), cell: "a", texts: [:]),
+        (scenario: "An enum that reads its case name", parameter: TableParameter(Rank.self), cell: "premierCru", texts: [:]),
+        (scenario: "An enum with a case list and number raw values", parameter: TableParameter(Level.self), cell: "low",
+         texts: [:]),
+        (scenario: "Another type", parameter: TableParameter(Int.self), cell: "4", texts: [:]),
+    ] as [CellTextsCase])
+    func statesHowACellWritesEachCase(_ example: CellTextsCase) throws {
+        let manifest = try TableTestReporting.manifest(
+            table: "Scenario | Given | Result?\nOne row | 1 | \(example.cell)",
+            parameters: [TableParameter(Int.self), example.parameter],
+            source: Self.source, suite: ["Module", "ShopTests"], methodName: "sorts", title: "Sorts",
+            comparisons: [TableComparison(expected: "result", actual: "sort(given)", parameter: 2)]
+        )
+
+        #expect(manifest.comparisons.map(\.cellTexts) == [example.texts])
+    }
+
+    typealias CellTextsCase = (scenario: String, parameter: TableParameter, cell: String, texts: [String: String])
+
+    @Test("Reads a comparison without cell texts as one with none")
+    func readsAComparisonWithoutCellTexts() throws {
+        let json = Data(#"{"expected": "leap", "actual": "Year(year).isLeap", "column": 2}"#.utf8)
+
+        #expect(try JSONDecoder().decode(ReportComparison.self, from: json)
+            == ReportComparison(expected: "leap", actual: "Year(year).isLeap", column: 2))
+    }
+
     @Test("Reads a manifest without comparisons as one with none")
     func readsAManifestWithoutComparisons() throws {
         let manifest = try TableTestReporting.manifest(
@@ -223,4 +265,27 @@ struct TableTestReportingTests {
 
         #expect(decoded.folders == [])
     }
+}
+
+private enum Allergen: String, Decodable, CaseIterable {
+    case treeNuts = "tree nuts"
+    case milk
+}
+
+private enum Spot: String, Decodable {
+    case topShelf = "top-shelf"
+    case floor
+}
+
+private enum Storage: String, Decodable, CustomStringConvertible {
+    case coldRoom = "cold-room"
+
+    var description: String { "Storage in the cold" }
+}
+
+private enum Alike: String, Decodable, CaseIterable, CustomStringConvertible {
+    case first = "a"
+    case second = "b"
+
+    var description: String { "Alike" }
 }
