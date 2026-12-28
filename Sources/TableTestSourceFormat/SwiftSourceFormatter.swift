@@ -122,6 +122,7 @@ extension Indentation {
     /// One indent level as text.
     var unit: String {
         String(repeating: style == .spaces ? " " : "\t", count: size)
+            + String(repeating: " ", count: extraSpaces)
     }
 }
 

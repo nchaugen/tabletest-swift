@@ -700,9 +700,13 @@ formatted, and 2 on wrong use.
 ### Indentation
 
 The formatter indents each table one level more than its `@TableTest` line. It takes the level
-from `.editorconfig` (`indent_style`, `indent_size`), else from `.swift-format`
+from `.editorconfig` (`indent_style`, `indent_size`, `tab_width`), else from `.swift-format`
 (`indentation`, 2 spaces by default), else 4 spaces. It does not change a table that does not
 parse.
+
+`indent_size` and `tab_width` are numbers of columns, as in EditorConfig. With
+`indent_style = tab`, the level has as many tabs as fit, and spaces for the rest. Without
+`tab_width` or without `indent_size`, it is one tab.
 
 ## Reports
 

@@ -7,7 +7,7 @@ import Foundation
 /// `root = true`. A section applies when its glob matches the file's path relative to the
 /// directory of its `.editorconfig`. A later section, and a nearer file, wins.
 enum EditorConfig {
-    /// The properties that decide an indent level.
+    /// The properties that decide an indent level. `indent_size` and `tab_width` are numbers of columns.
     struct IndentProperties: Equatable {
         var style: String?
         var size: String?
@@ -18,12 +18,25 @@ enum EditorConfig {
             guard style != nil || size != nil else {
                 return nil
             }
+            let columns = number(size, atLeast: 0)
+            let columnsOfTab = number(tabWidth, atLeast: 1)
             if style == "tab" {
-                return Indentation(style: .tabs, size: size.flatMap { Int($0) } ?? 1)
+                return columns.map { filledWithTabs($0, columnsOfTab: columnsOfTab) } ?? Indentation(style: .tabs, size: 1)
             }
-            let tabWidth = tabWidth.flatMap { Int($0) } ?? 4
-            let spaces = size == "tab" ? tabWidth : size.flatMap { Int($0) } ?? 4
-            return Indentation(style: .spaces, size: spaces)
+            return Indentation(style: .spaces, size: (size == "tab" ? columnsOfTab : columns) ?? 4)
+        }
+
+        /// The level with as many tabs as fit in its columns, and the rest in spaces. Without a
+        /// `tab_width`, a tab is as wide as the level.
+        private func filledWithTabs(_ columns: Int, columnsOfTab: Int?) -> Indentation {
+            let (tabs, spaces) = columns.quotientAndRemainder(dividingBy: columnsOfTab ?? max(columns, 1))
+            return tabs == 0 && spaces > 0
+                ? Indentation(style: .spaces, size: spaces)
+                : Indentation(style: .tabs, size: tabs, extraSpaces: spaces)
+        }
+
+        private func number(_ value: String?, atLeast minimum: Int) -> Int? {
+            value.flatMap { Int($0) }.flatMap { $0 >= minimum ? $0 : nil }
         }
     }
 

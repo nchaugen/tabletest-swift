@@ -7,6 +7,12 @@
   that the failure is about, when one side is a parameter of the function. See
   [What the report shows](https://github.com/nchaugen/tabletest-swift#what-the-report-shows).
 
+### Changed
+- **Breaking:** `tabletest-format` reads `indent_size` in `.editorconfig` as a number of columns, as
+  EditorConfig says, and `tab_width` for tabs. With `indent_style = tab` and `indent_size = 4`, a
+  table gets one tab where it got four. Run it once on a project that uses tabs. See
+  [Indentation](https://github.com/nchaugen/tabletest-swift#indentation).
+
 ### Fixed
 - `tabletest-format` no longer deletes the start of a row that has `"""` in a cell of a plain
   `"""` literal. It leaves that table unchanged. Use a raw literal `#"""…"""#` for such a cell.

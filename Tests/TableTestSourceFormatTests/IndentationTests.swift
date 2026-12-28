@@ -23,8 +23,6 @@ struct IndentationTests {
          file: "A.swift", indentation: Indentation(style: .spaces, size: 5)),
         (scenario: "Tabs with no size", files: [".editorconfig": "[*]\nindent_style = tab"],
          file: "A.swift", indentation: Indentation(style: .tabs, size: 1)),
-        (scenario: "Tabs counted by size", files: [".editorconfig": "[*]\nindent_style = tab\nindent_size = 2"],
-         file: "A.swift", indentation: Indentation(style: .tabs, size: 2)),
         (scenario: "A size of one tab width", files: [".editorconfig": "[*]\nindent_size = tab\ntab_width = 3"],
          file: "A.swift", indentation: Indentation(style: .spaces, size: 3)),
         (scenario: "A nearer file wins", files: [".editorconfig": "[*]\nindent_size = 2", "Sources/.editorconfig": "[*]\nindent_size = 6"],
@@ -38,6 +36,26 @@ struct IndentationTests {
         let directory = try TemporaryDirectory(files: files)
 
         #expect(Indentation.forSwiftFile(at: directory.url(of: file)) == indentation)
+    }
+
+    /// EditorConfig gives `indent_size` and `tab_width` as a number of columns.
+    @Test("Fills the indent level with as many tabs as fit", arguments: [
+        (scenario: "No size", properties: "", indentation: Indentation(style: .tabs, size: 1)),
+        (scenario: "The size of a tab", properties: "indent_size = tab\ntab_width = 8", indentation: Indentation(style: .tabs, size: 1)),
+        (scenario: "One tab wide by default", properties: "indent_size = 4", indentation: Indentation(style: .tabs, size: 1)),
+        (scenario: "As wide as a tab", properties: "indent_size = 4\ntab_width = 4", indentation: Indentation(style: .tabs, size: 1)),
+        (scenario: "Two tabs wide", properties: "indent_size = 8\ntab_width = 4", indentation: Indentation(style: .tabs, size: 2)),
+        (scenario: "Wider than a tab, but not by two", properties: "indent_size = 6\ntab_width = 4",
+         indentation: Indentation(style: .tabs, size: 1, extraSpaces: 2)),
+        (scenario: "Narrower than a tab", properties: "indent_size = 4\ntab_width = 8", indentation: Indentation(style: .spaces, size: 4)),
+        (scenario: "No indent", properties: "indent_size = 0", indentation: Indentation(style: .tabs, size: 0)),
+        (scenario: "A tab width that is no width", properties: "indent_size = 4\ntab_width = 0",
+         indentation: Indentation(style: .tabs, size: 1)),
+    ])
+    func fillsTheIndentWithTabs(scenario: String, properties: String, indentation: Indentation) throws {
+        let directory = try TemporaryDirectory(files: [".editorconfig": "[*]\nindent_style = tab\n\(properties)"])
+
+        #expect(Indentation.forSwiftFile(at: directory.url(of: "A.swift")) == indentation)
     }
 
     @Test("Reads the indent level of swift-format when .editorconfig sets none", arguments: [
