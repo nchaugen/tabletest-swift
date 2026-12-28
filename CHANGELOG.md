@@ -8,14 +8,13 @@
   [What the report shows](https://github.com/nchaugen/tabletest-swift#what-the-report-shows).
 
 ### Changed
-- **Breaking:** `tabletest-format` reads `indent_size` in `.editorconfig` as a number of columns, as
-  EditorConfig says, and `tab_width` for tabs. With `indent_style = tab` and `indent_size = 4`, a
-  table gets one tab where it got four. Run it once on a project that uses tabs. See
-  [Indentation](https://github.com/nchaugen/tabletest-swift#indentation).
+- **Breaking:** `tabletest-format` now follows the [EditorConfig specification](https://spec.editorconfig.org)
+  for tabs: `indent_size` is a number of columns, so an indent is usually one tab. Run it once on a
+  project that uses tabs. See [Indentation](https://github.com/nchaugen/tabletest-swift#indentation).
 
 ### Fixed
-- `tabletest-format` no longer deletes the start of a row that has `"""` in a cell of a plain
-  `"""` literal. It leaves that table unchanged. Use a raw literal `#"""…"""#` for such a cell.
+- `tabletest-format` no longer deletes part of a row that has `"""` in a cell of a `"""` literal. It
+  leaves that table unchanged. Use a raw literal `#"""…"""#` for such a cell.
 
 ## [0.5.1] - 2026-12-24
 
