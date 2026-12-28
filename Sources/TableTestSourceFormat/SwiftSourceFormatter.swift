@@ -39,14 +39,18 @@ private struct TableLiteral {
     let closingQuote: Int
 
     /// The replacement of the content and the closing line's indentation, or `nil` when the
-    /// content is not a table or is already formatted.
+    /// content is not a table or is already formatted. The closing `"""` must start its line:
+    /// three quotes inside a cell of a plain literal close it in the middle of a row, and an
+    /// edit up to there would delete the start of that row.
     func edit(in bytes: [UInt8], indentation: Indentation, lineEnding: String) -> (range: Range<Int>, text: String)? {
         guard let firstNewline = bytes[contentStart..<closingQuote].firstIndex(of: UInt8(ascii: "\n")) else {
             return nil
         }
         let start = firstNewline + 1
         let closingLineStart = (bytes[start..<closingQuote].lastIndex(of: UInt8(ascii: "\n")) ?? (start - 1)) + 1
-        guard closingLineStart > start else {
+        guard closingLineStart > start,
+              bytes[closingLineStart..<closingQuote].allSatisfy(\.isIndentation)
+        else {
             return nil
         }
         let content = String(decoding: bytes[start..<closingLineStart], as: UTF8.self)
@@ -71,8 +75,15 @@ private struct TableLiteral {
     /// The spaces and tabs that start the line where the attribute starts.
     private func baseIndentation(in bytes: [UInt8]) -> String {
         let lineStart = (bytes[..<attributeStart].lastIndex(of: UInt8(ascii: "\n")) ?? -1) + 1
-        let indentation = bytes[lineStart..<attributeStart].prefix { $0 == UInt8(ascii: " ") || $0 == UInt8(ascii: "\t") }
+        let indentation = bytes[lineStart..<attributeStart].prefix(while: \.isIndentation)
         return String(decoding: indentation, as: UTF8.self)
+    }
+}
+
+private extension UInt8 {
+    /// A space or a tab, the characters that indent a line.
+    var isIndentation: Bool {
+        self == UInt8(ascii: " ") || self == UInt8(ascii: "\t")
     }
 }
 

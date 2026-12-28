@@ -121,6 +121,13 @@ struct SwiftSourceFormatterTests {
                 a|b\tc
                 """)
             """#),
+        (scenario: "Three quotes in a cell, which close the literal", source: #"""
+                @TableTest("""
+                a|b
+                x|'"""'
+                y|z
+                """)
+            """#),
         (scenario: "A one-line literal", source: #"""
                 @TableTest("a|b\nx|y")
             """#),

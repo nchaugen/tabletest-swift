@@ -7,6 +7,10 @@
   that the failure is about, when one side is a parameter of the function. See
   [What the report shows](https://github.com/nchaugen/tabletest-swift#what-the-report-shows).
 
+### Fixed
+- `tabletest-format` no longer deletes the start of a row that has `"""` in a cell of a plain
+  `"""` literal. It leaves that table unchanged. Use a raw literal `#"""…"""#` for such a cell.
+
 ## [0.5.1] - 2026-12-24
 
 ### Changed
